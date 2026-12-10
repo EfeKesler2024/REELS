@@ -164,6 +164,15 @@ if __name__ == "__main__":
 
 
 
+class MusicTests(unittest.TestCase):
+    def test_offset_skips_intro_but_fills_the_video(self):
+        from bot import render
+        self.assertEqual(render.music_offset(180, 25, 40), 40)   # long track: start at 0:40
+        self.assertEqual(render.music_offset(50, 25, 40), 25)    # short track: latest start that still fills 25 s
+        self.assertEqual(render.music_offset(20, 25, 40), 0)     # shorter than the video: from the start (loops)
+        self.assertEqual(render.music_offset(0, 25, 40), 0)      # unknown length
+
+
 class SpecTests(unittest.TestCase):
     def test_spec_keeps_known_visuals_and_picks_palette(self):
         from bot import render

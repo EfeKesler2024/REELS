@@ -68,5 +68,9 @@ DRY_RUN = flag("DRY_RUN")
 PUBLISH_AT = env("PUBLISH_AT", "18:00")
 TIMEZONE = env("TIMEZONE", "Europe/Istanbul")
 
+# Music starts this many seconds into each track (skips slow intros). If a track is
+# too short, the bot starts as late as possible while still filling the whole video.
+MUSIC_START = float(env("MUSIC_START", "40"))
+
 # Rendering
 WIDTH, HEIGHT, FPS = 1080, 1920, 30

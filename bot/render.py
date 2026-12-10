@@ -43,6 +43,24 @@ def pick_music(recent, rng=random):
     return rng.choice(fresh)
 
 
+def track_length(path):
+    result = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                             "-of", "default=nw=1:nk=1", str(path)], capture_output=True, text=True)
+    try:
+        return float(result.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def music_offset(length, video_length=None, start=None):
+    """Seconds to skip into the track: MUSIC_START, pulled back so the music lasts the whole video."""
+    start = config.MUSIC_START if start is None else start
+    video_length = video_length or TOTAL
+    if length <= 0:
+        return 0.0
+    return max(0.0, min(start, length - video_length))
+
+
 def clean_visual(visual):
     if isinstance(visual, dict) and visual.get("type") in VISUAL_TYPES:
         return visual
@@ -113,7 +131,9 @@ def render(script, workdir, out_path, music=None, frames=None):
     else:
         graph += ";[base]null[v]"
     if music:
-        cmd += ["-stream_loop", "-1", "-i", str(music)]
+        offset = music_offset(track_length(music), duration)
+        log.info("Music %s from %.0f s", Path(music).name, offset)
+        cmd += ["-ss", f"{offset}", "-stream_loop", "-1", "-i", str(music)]
         graph += (f";[{inputs}:a]atrim=0:{duration},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,"
                   f"afade=t=out:st={max(0, duration - 1.8)}:d=1.8,aresample=48000[a]")
     else:
