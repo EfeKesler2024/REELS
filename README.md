@@ -5,7 +5,9 @@ Her gün kendiliğinden:
    28 saniyelik senaryoyu (**İngilizce metin + Türkçe altyazı**), açıklamayı ve hashtag'leri yazar
    ve repoya `data/today.json` olarak kaydeder. (Claude Pro limitlerinden kullanır, ek ücret yok.)
 2. **17:35** – GitHub Actions bu dosyayı okuyup videoyu hazırlar.
-3. Telifsiz spor görüntüleri (Pixabay) ve telifsiz müzikle videoyu hazırlar.
+3. Videonun görselleri tamamen **Claude tasarımı animasyon**: her sahne için Claude sayaç, skor tabelası,
+   grafik, kronometre, nabız çizgisi, kontrol listesi gibi animasyonları ve renk temasını seçer;
+   GitHub bunu tarayıcıda kare kare çizip videoya çevirir. Dış görüntü kaynağı yok.
    Videonun ortasında 5 saniyelik FitnessTracker anı olur: **her gün farklı bir özellik** sırayla gösterilir
    (kalori fotoğrafı → AI koç → program → istatistik → antrenman kaydı). Sonda "FitnessTracker – Google Play Store'da" kartı çıkar.
 4. Instagram Reels ve TikTok'a paylaşır.
@@ -21,13 +23,13 @@ Ek masraf yok (OpenAI anahtarı isteğe bağlı: Claude görevi bir gün çalı�
 2. Bu klasördeki her şeyi repoya yükle (Add file → Upload files, klasörleri sürükle bırak).
    `.github` klasörünün de yüklendiğinden emin ol.
 3. `assets/music/` içine 20–30 telifsiz parça koy (bkz. o klasördeki README).
-4. `assets/app/` içine uygulamanın 4 dikey ekran kaydını koy (bkz. o klasördeki README).
+4. `assets/app/` içine uygulamanın dikey ekran kayıtlarını koy (bkz. o klasördeki README).
+   İstersen `assets/app/logo.png` (kare uygulama ikonu) da ekle; kapanış kartında görünür.
 
 ## 2. Anahtarlar (Settings → Secrets and variables → Actions → New repository secret)
 
 | Secret | Nereden | Zorunlu mu |
 |---|---|---|
-| `PIXABAY_API_KEY` | pixabay.com/api/docs → giriş yapınca "key" satırında görünür, ücretsiz | Evet |
 | `OPENAI_API_KEY` | platform.openai.com → API keys | Hayır (yedek) |
 | `YOUTUBE_API_KEY` | console.cloud.google.com → YouTube Data API v3 → API key | Hayır (sadece OpenAI yedeğiyle kullanılır) |
 | `IG_USER_ID`, `IG_ACCESS_TOKEN` | Meta geliştirici uygulaması (birlikte kuracağız) | Instagram için |

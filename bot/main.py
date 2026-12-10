@@ -1,4 +1,4 @@
-"""Daily run: trend -> script -> footage -> render -> wait until PUBLISH_AT -> post."""
+"""Daily run: script (data/today.json) -> animation render -> wait until PUBLISH_AT -> post."""
 import datetime as dt
 import json
 import logging
@@ -6,7 +6,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-from . import config, footage, instagram, render, script, tiktok, trends
+from . import config, instagram, render, script, tiktok, trends
 
 log = logging.getLogger("reels-bot")
 
@@ -82,9 +82,8 @@ def run():
     (out / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "caption.txt").write_text(caption, encoding="utf-8")
 
-    clips = footage.download(data["footage_queries"], out / "footage")
     music = render.pick_music(recent_music)
-    video = render.render(data, clips, out / "work", out / "reel.mp4", music)
+    video = render.render(data, out / "work", out / "reel.mp4", music)
     log.info("Rendered %s (music: %s)", video, music.name if music else "none")
 
     entry = {"date": today, "topic": data["topic"],

@@ -26,8 +26,6 @@ def flag(name, default=False):
 YOUTUBE_API_KEY = env("YOUTUBE_API_KEY")
 # Countries scanned for the "worldwide" sports trend.
 TREND_REGIONS = env("TREND_REGIONS", "US,GB,BR,IN,ES,DE,FR,IT,MX,TR,AR,NG,ID,JP").split(",")
-PIXABAY_API_KEY = env("PIXABAY_API_KEY")
-PEXELS_API_KEY = env("PEXELS_API_KEY")
 OPENAI_API_KEY = env("OPENAI_API_KEY")
 OPENAI_MODEL = env("OPENAI_MODEL", "gpt-6-luna")
 
@@ -72,5 +70,3 @@ TIMEZONE = env("TIMEZONE", "Europe/Istanbul")
 
 # Rendering
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
-FONT_BOLD = env("FONT_BOLD", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-FONT_REGULAR = env("FONT_REGULAR", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")

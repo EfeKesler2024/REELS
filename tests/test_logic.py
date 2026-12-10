@@ -19,7 +19,7 @@ SCRIPT = {
     "topic": "T", "hook": {"en": "h", "tr": "h"},
     "beats": [{"en": str(i), "tr": str(i)} for i in range(4)],
     "bridge": {"en": "b", "tr": "b"}, "feature": "stats",
-    "footage_queries": ["a", "b", "c"], "caption_en": "Hello?", "caption_tr": "Merhaba?",
+    "caption_en": "Hello?", "caption_tr": "Merhaba?",
     "hashtags": ["#fitness", "running man", "sport", "gym", "run"],
 }
 
@@ -59,7 +59,6 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("Hello?", text)
         self.assertIn("Merhaba?", text)
         self.assertIn(config.FEATURES["stats"]["en"], text)
-        self.assertIn("Footage:", text)
         self.assertIn("#fitness #runningman", text)
         self.assertLessEqual(len(text), 2200)
 
@@ -164,17 +163,15 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class FootageTests(unittest.TestCase):
-    def test_pixabay_prefers_vertical_and_sharp(self):
-        from bot import footage
-        hits = {"hits": [
-            {"id": 1, "duration": 10, "videos": {"large": {"url": "u1", "width": 1920, "height": 1080}}},
-            {"id": 2, "duration": 10, "videos": {"large": {"url": "", "width": 0, "height": 0},
-                                                 "medium": {"url": "u2", "width": 720, "height": 1280}}},
-            {"id": 3, "duration": 2, "videos": {"large": {"url": "u3", "width": 1080, "height": 1920}}},
-            {"id": 4, "duration": 10, "videos": {"medium": {"url": "u4", "width": 640, "height": 360}}},
-        ]}
-        session = mock.Mock(get=mock.Mock(return_value=Resp(hits)))
-        with mock.patch.multiple(config, PIXABAY_API_KEY="k"):
-            found = footage.search("running", session)
-        self.assertEqual([v["url"] for v in found], ["u2", "u1"])
+
+class SpecTests(unittest.TestCase):
+    def test_spec_keeps_known_visuals_and_picks_palette(self):
+        from bot import render
+        data = dict(SCRIPT, hook={"en": "h", "tr": "h", "visual": {"type": "counter", "to": 42}},
+                    beats=[{"en": "a", "tr": "a", "visual": {"type": "hologram"}}] + SCRIPT["beats"][1:])
+        spec = render.build_spec(data, True, dt.date(2026, 12, 11))
+        self.assertEqual(spec["hook"]["visual"]["type"], "counter")
+        self.assertIsNone(spec["beats"][0]["visual"])
+        self.assertIn(spec["palette"], render.PALETTES)
+        self.assertEqual(spec["feature_title"], config.FEATURES["stats"])
+        self.assertTrue(spec["has_app_clip"])

@@ -20,12 +20,11 @@ SCHEMA = {
         "hook": LINE,
         "beats": {"type": "array", "items": LINE, "minItems": 4, "maxItems": 4},
         "bridge": LINE,
-        "footage_queries": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3},
         "caption_en": {"type": "string"},
         "caption_tr": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}, "minItems": 5, "maxItems": 12},
     },
-    "required": ["topic", "hook", "beats", "bridge", "footage_queries",
+    "required": ["topic", "hook", "beats", "bridge",
                  "caption_en", "caption_tr", "hashtags"],
 }
 
@@ -41,11 +40,9 @@ It must feel like a normal, watchable sports/fitness video, not an ad.
 4. bridge: one natural line that links the topic to today's app feature, shown while the
    app is on screen (max 10 words). Today's feature: "{feature}".
    Example: "Pros track everything. I use {app} for that."
-5. footage_queries: 3 English stock-video searches (2-3 words each) for generic sports
-   footage that fits (no team names, logos or real people's names).
-6. caption_en: 1-2 engaging sentences + a question to drive comments.
+5. caption_en: 1-2 engaging sentences + a question to drive comments.
    caption_tr: the same caption in natural Turkish.
-7. hashtags: 5-12 lowercase hashtags without '#', trending + fitness mix.
+6. hashtags: 5-12 lowercase hashtags without '#', trending + fitness mix.
 Every "tr" field is a natural Turkish translation of its "en" field (used as subtitles).
 No medical or weight-loss promises. Do not mention prices."""
 
@@ -99,8 +96,6 @@ def validate(data):
         raise ValueError(f"Script is missing: {', '.join(missing)}")
     if len(data["beats"]) != 4:
         raise ValueError("Script must have exactly 4 beats")
-    if len(data["footage_queries"]) < 3:
-        raise ValueError("Script needs 3 footage queries")
     for line in [data["hook"], data["bridge"], *data["beats"]]:
         if not line.get("en") or not line.get("tr"):
             raise ValueError("Every line needs 'en' and 'tr'")
@@ -109,13 +104,9 @@ def validate(data):
     return data
 
 
-def footage_credit():
-    return "Pixabay" if config.PIXABAY_API_KEY else "Pexels"
-
-
 def caption(data):
     tags = " ".join("#" + t.strip().lstrip("#").replace(" ", "") for t in data["hashtags"] if t.strip())
     text = (f'{data["caption_en"]}\n\n🇹🇷 {data["caption_tr"]}\n\n'
             f"📲 {config.APP_NAME}: {config.FEATURES[data['feature']]['en']}. "
-            f"{config.STORE_LINE} (link in bio)\n🎬 Footage: {footage_credit()}\n\n{tags}")
+            f"{config.STORE_LINE} (link in bio)\n\n{tags}")
     return text[:2200]
