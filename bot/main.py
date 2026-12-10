@@ -87,7 +87,7 @@ def run():
     log.info("Rendered %s (music: %s)", video, music.name if music else "none")
 
     entry = {"date": today, "topic": data["topic"],
-             "feature": data["feature"], "music": music.name if music else None, "posted": []}
+             "feature": data["feature"], "palette": data.get("palette"), "music": music.name if music else None, "posted": []}
 
     if config.DRY_RUN:
         log.info("DRY_RUN: not publishing. Download the video from the run's artifacts.")
