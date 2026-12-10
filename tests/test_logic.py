@@ -59,6 +59,7 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("Hello?", text)
         self.assertIn("Merhaba?", text)
         self.assertIn(config.FEATURES["stats"]["en"], text)
+        self.assertIn("Footage:", text)
         self.assertIn("#fitness #runningman", text)
         self.assertLessEqual(len(text), 2200)
 
@@ -161,3 +162,19 @@ class TikTokTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FootageTests(unittest.TestCase):
+    def test_pixabay_prefers_vertical_and_sharp(self):
+        from bot import footage
+        hits = {"hits": [
+            {"id": 1, "duration": 10, "videos": {"large": {"url": "u1", "width": 1920, "height": 1080}}},
+            {"id": 2, "duration": 10, "videos": {"large": {"url": "", "width": 0, "height": 0},
+                                                 "medium": {"url": "u2", "width": 720, "height": 1280}}},
+            {"id": 3, "duration": 2, "videos": {"large": {"url": "u3", "width": 1080, "height": 1920}}},
+            {"id": 4, "duration": 10, "videos": {"medium": {"url": "u4", "width": 640, "height": 360}}},
+        ]}
+        session = mock.Mock(get=mock.Mock(return_value=Resp(hits)))
+        with mock.patch.multiple(config, PIXABAY_API_KEY="k"):
+            found = footage.search("running", session)
+        self.assertEqual([v["url"] for v in found], ["u2", "u1"])

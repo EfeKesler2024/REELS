@@ -5,7 +5,7 @@ Her gün kendiliğinden:
    28 saniyelik senaryoyu (**İngilizce metin + Türkçe altyazı**), açıklamayı ve hashtag'leri yazar
    ve repoya `data/today.json` olarak kaydeder. (Claude Pro limitlerinden kullanır, ek ücret yok.)
 2. **17:35** – GitHub Actions bu dosyayı okuyup videoyu hazırlar.
-3. Telifsiz spor görüntüleri (Pexels) ve telifsiz müzikle videoyu hazırlar.
+3. Telifsiz spor görüntüleri (Pixabay) ve telifsiz müzikle videoyu hazırlar.
    Videonun ortasında 5 saniyelik FitnessTracker anı olur: **her gün farklı bir özellik** sırayla gösterilir
    (kalori fotoğrafı → AI koç → program → istatistik → antrenman kaydı). Sonda "FitnessTracker – Google Play Store'da" kartı çıkar.
 4. Instagram Reels ve TikTok'a paylaşır.
@@ -27,7 +27,7 @@ Ek masraf yok (OpenAI anahtarı isteğe bağlı: Claude görevi bir gün çalı�
 
 | Secret | Nereden | Zorunlu mu |
 |---|---|---|
-| `PEXELS_API_KEY` | pexels.com/api → ücretsiz | Evet |
+| `PIXABAY_API_KEY` | pixabay.com/api/docs → giriş yapınca "key" satırında görünür, ücretsiz | Evet |
 | `OPENAI_API_KEY` | platform.openai.com → API keys | Hayır (yedek) |
 | `YOUTUBE_API_KEY` | console.cloud.google.com → YouTube Data API v3 → API key | Hayır (sadece OpenAI yedeğiyle kullanılır) |
 | `IG_USER_ID`, `IG_ACCESS_TOKEN` | Meta geliştirici uygulaması (birlikte kuracağız) | Instagram için |

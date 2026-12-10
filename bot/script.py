@@ -109,9 +109,13 @@ def validate(data):
     return data
 
 
+def footage_credit():
+    return "Pixabay" if config.PIXABAY_API_KEY else "Pexels"
+
+
 def caption(data):
     tags = " ".join("#" + t.strip().lstrip("#").replace(" ", "") for t in data["hashtags"] if t.strip())
     text = (f'{data["caption_en"]}\n\n🇹🇷 {data["caption_tr"]}\n\n'
             f"📲 {config.APP_NAME}: {config.FEATURES[data['feature']]['en']}. "
-            f"{config.STORE_LINE} (link in bio)\n\n{tags}")
+            f"{config.STORE_LINE} (link in bio)\n🎬 Footage: {footage_credit()}\n\n{tags}")
     return text[:2200]
