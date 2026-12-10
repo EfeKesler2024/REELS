@@ -82,12 +82,9 @@ def generate(trend_digest, recent_topics, feature, session=requests):
 
 
 def pick_feature(history, available):
-    """Rotate: the feature shown longest ago (or never) comes next."""
-    options = [f for f in config.FEATURES if f in available] or list(config.FEATURES)
-    last_used = {}
-    for index, entry in enumerate(history):
-        last_used[entry.get("feature")] = index
-    return min(options, key=lambda f: (last_used.get(f, -1), options.index(f)))
+    """Next feature in FEATURE_CYCLE (AI features twice per cycle), skipping ones without a clip."""
+    cycle = [f for f in config.FEATURE_CYCLE if f in available] or list(config.FEATURE_CYCLE)
+    return cycle[len(history) % len(cycle)]
 
 
 def validate(data):

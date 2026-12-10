@@ -53,6 +53,11 @@ FEATURES = {
                     "tr": "Her seti saniyeler içinde kaydet"},
 }
 
+# Daily order of the promoted feature. AI features (AI coach, photo analysis,
+# AI program) appear twice per cycle, the others once; the cycle then repeats.
+FEATURE_CYCLE = ["ai_coach", "calorie_photo", "meal_log", "program", "ai_coach",
+                 "calorie_photo", "workout_log", "program", "stats"]
+
 # Publishing
 IG_USER_ID = env("IG_USER_ID")
 IG_ACCESS_TOKEN = env("IG_ACCESS_TOKEN")

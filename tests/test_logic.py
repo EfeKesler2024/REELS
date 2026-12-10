@@ -62,18 +62,21 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("#fitness #runningman", text)
         self.assertLessEqual(len(text), 2200)
 
-    def test_features_rotate_daily(self):
-        available = {"calorie_photo", "ai_coach", "program", "stats"}
+    def test_ai_features_come_twice_as_often(self):
+        available = set(config.FEATURES)
         history, shown = [], []
-        for _ in range(6):
+        for _ in range(18):
             feature = script.pick_feature(history, available)
             shown.append(feature)
             history.append({"feature": feature})
-        self.assertEqual(shown[:4], ["calorie_photo", "ai_coach", "program", "stats"])
-        self.assertEqual(shown[4:], ["calorie_photo", "ai_coach"])
-        # Features without a recording are skipped; with no recordings at all, every feature is allowed.
+        self.assertEqual(shown[:9], config.FEATURE_CYCLE)
+        for f in ("ai_coach", "calorie_photo", "program"):
+            self.assertEqual(shown.count(f), 4)
+        for f in ("meal_log", "workout_log", "stats"):
+            self.assertEqual(shown.count(f), 2)
+        self.assertTrue(all(a != b for a, b in zip(shown, shown[1:])))
+        # Features without a clip are skipped.
         self.assertEqual(script.pick_feature([], {"stats"}), "stats")
-        self.assertEqual(script.pick_feature([], set()), "calorie_photo")
 
 
 class TodayFileTests(unittest.TestCase):
