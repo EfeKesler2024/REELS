@@ -160,10 +160,12 @@
     const svg = canvas();
     const bgLights = lights(svg);
     const crowdT = crowd(svg, 250, 4, 7);
-    sv("rect", { x: 0, y: 360, width: VW, height: 420, fill: "#b4442f" }, svg);
-    const lanes = [430, 520, 610, 700].map((y) => sv("line", { x1: -200, y1: y, x2: VW + 200, y2: y, stroke: "#fff", "stroke-width": 5, opacity: 0.7 }, svg));
+    const pitch = p.ground === "pitch";
+    if (pitch) for (let i = 0; i < 6; i++) sv("rect", { x: 0, y: 360 + i * 70, width: VW, height: 70, fill: i % 2 ? "#15803d" : "#16a34a" }, svg);
+    else sv("rect", { x: 0, y: 360, width: VW, height: 420, fill: "#b4442f" }, svg);
+    const lanes = (pitch ? [700] : [430, 520, 610, 700]).map((y) => sv("line", { x1: -200, y1: y, x2: VW + 200, y2: y, stroke: "#fff", "stroke-width": 5, opacity: pitch ? 0.5 : 0.7 }, svg));
     const marks = [];
-    for (let i = 0; i < 8; i++) marks.push(sv("rect", { y: 580, width: 60, height: 10, fill: "#fff", opacity: 0.85 }, svg));
+    for (let i = 0; i < (pitch ? 0 : 8); i++) marks.push(sv("rect", { y: 580, width: 60, height: 10, fill: "#fff", opacity: 0.85 }, svg));
     const speedLines = [];
     for (let i = 0; i < 6; i++) speedLines.push(sv("line", { y1: 200 + i * 40, y2: 200 + i * 40, stroke: "#fff", "stroke-width": 6, "stroke-linecap": "round", opacity: 0.35 }, svg));
     const tapeL = sv("line", { stroke: "#fff", "stroke-width": 8 }, svg), tapeR = sv("line", { stroke: "#fff", "stroke-width": 8 }, svg);

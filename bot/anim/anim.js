@@ -137,6 +137,7 @@
       } };
     },
     timer(v) {
+      const minutes = v.minutes != null ? Math.max(0, Number(v.minutes)) : null;
       const seconds = Math.max(0, Number(v.seconds || 0));
       const box = el("div", "col");
       const clock = el("div", "clock");
@@ -146,7 +147,11 @@
         const pad = (n) => String(n).padStart(2, "0");
         return h ? `${h}:${pad(m)}:${pad(x)}` : `${pad(m)}:${pad(x)}`;
       };
-      return { node: box, update(l) { clock.textContent = fmt(seconds * easeOut((l - 0.2) / 2.0)); } };
+      return { node: box, update(l) {
+        const p = easeOut((l - 0.2) / 2.0);
+        // Match minute ("89'") or a clock time ("1:59:40").
+        clock.textContent = minutes != null ? Math.round(minutes * p) + "'" : fmt(seconds * p);
+      } };
     },
     pulse(v) {
       const bpm = Number(v.bpm || 150);
