@@ -1,4 +1,4 @@
-/* Deterministic 28-second reel animation.
+/* Deterministic 25-second reel animation.
  * setup(spec) builds the scenes once; renderAt(t) draws the frame at time t (seconds).
  * Nothing depends on the wall clock, so every frame can be captured exactly.
  */
@@ -9,11 +9,12 @@
     { id: "beat0", start: 4, end: 7.5 },
     { id: "beat1", start: 7.5, end: 11 },
     { id: "app", start: 11, end: 16 },
-    { id: "beat2", start: 16, end: 19.5 },
-    { id: "beat3", start: 19.5, end: 23 },
-    { id: "cta", start: 23, end: 28 },
+    { id: "beat2", start: 16, end: 20 },
+    { id: "beat3", start: 20, end: 25 },
   ];
-  const TOTAL = 28;
+  const TOTAL = 25;
+  // Inside the app moment: the recording plays first, then the brand card.
+  const BRAND_AT = 3.2;
   // Phone screen where the renderer overlays the app recording (keep in sync with render.py).
   const SCREEN = { x: 360, y: 560, w: 360, h: 780 };
   const PALETTES = {
@@ -248,7 +249,14 @@
     Object.assign(phone.style, { left: SCREEN.x - pad + "px", top: SCREEN.y - pad + "px", width: SCREEN.w + pad * 2 + "px", height: SCREEN.h + pad * 2 + "px" });
     const screen = el("div", "screen", spec.has_app_clip ? "" : `<div class="t">${esc(spec.app_name)}</div>`);
     Object.assign(screen.style, { left: SCREEN.x + "px", top: SCREEN.y + "px", width: SCREEN.w + "px", height: SCREEN.h + "px" });
-    node.append(head, sub, phone, screen, feature);
+    const brand = el("div", "col");
+    brand.style.cssText = "position:absolute;left:60px;right:60px;top:760px;";
+    const logo = el("img", "logo"); logo.src = "../../assets/app/logo.png"; logo.onerror = () => logo.remove();
+    const name = el("div", "cta-name", esc(spec.app_name));
+    const store = el("div", "store", `<div class="play"></div><div>${esc(spec.store.en)}</div>`);
+    const storeTr = el("div", "cta-tr", esc(spec.store.tr));
+    brand.append(logo, name, store, storeTr);
+    node.append(head, sub, phone, screen, feature, brand);
     node._layout = () => {
       const bottom = head._fit(); sub.style.top = bottom + 20 + "px";
       feature.style.top = SCREEN.y + SCREEN.h + pad + 34 + "px";
@@ -259,29 +267,17 @@
       const p = easeBack((l - 0.15) / 0.6);
       // The phone settles before the recording appears (renderer starts the overlay at +0.6 s).
       const lift = (1 - p) * 900;
-      phone.style.transform = screen.style.transform = `translateY(${lift}px)`;
-      feature.style.opacity = clamp((l - 0.8) / 0.3);
+      const out = easeOut((l - BRAND_AT) / 0.35);
+      phone.style.transform = screen.style.transform = `translateY(${lift + out * 1500}px)`;
+      feature.style.opacity = clamp((l - 0.8) / 0.3) * (1 - clamp((l - BRAND_AT) / 0.2));
       feature.style.transform = `translateY(${(1 - easeOut((l - 0.8) / 0.4)) * 40}px)`;
-    };
-    return node;
-  }
-
-  function ctaScene() {
-    const node = el("div", "scene");
-    const wrap = el("div", "col"); wrap.style.cssText = "position:absolute;left:60px;right:60px;top:560px;";
-    const logo = el("img", "logo"); logo.src = "../../assets/app/logo.png"; logo.onerror = () => logo.remove();
-    const name = el("div", "cta-name", esc(spec.app_name));
-    const store = el("div", "store", `<div class="play"></div><div>${esc(spec.store.en)}</div>`);
-    const tr = el("div", "cta-tr", esc(spec.store.tr));
-    const small = el("div", "cta-small", "Link in bio");
-    wrap.append(logo, name, store, tr, small); node.append(wrap);
-    node._layout = () => {};
-    node._update = (l) => {
-      logo.style.transform = `scale(${easeBack(l / 0.5)})`;
-      name.style.transform = `scale(${0.7 + 0.3 * easeBack((l - 0.15) / 0.5)})`; name.style.opacity = clamp((l - 0.15) / 0.2);
-      store.style.transform = `translateY(${(1 - easeOut((l - 0.5) / 0.4)) * 120}px) scale(${1 + 0.03 * Math.sin(l * 6)})`;
-      store.style.opacity = clamp((l - 0.5) / 0.25);
-      tr.style.opacity = clamp((l - 0.8) / 0.3); small.style.opacity = clamp((l - 1.1) / 0.3) * 0.8;
+      const b = l - BRAND_AT - 0.15;
+      brand.style.opacity = clamp(b / 0.2);
+      logo.style.transform = `scale(${easeBack(b / 0.4)})`;
+      name.style.transform = `scale(${0.7 + 0.3 * easeBack((b - 0.05) / 0.4)})`;
+      store.style.transform = `translateY(${(1 - easeOut((b - 0.2) / 0.35)) * 100}px)`;
+      store.style.opacity = clamp((b - 0.2) / 0.2);
+      storeTr.style.opacity = clamp((b - 0.4) / 0.25);
     };
     return node;
   }
@@ -299,12 +295,12 @@
       hook: () => textScene(spec.hook, spec.hook.visual),
       beat0: () => textScene(beats[0], beats[0].visual), beat1: () => textScene(beats[1], beats[1].visual),
       beat2: () => textScene(beats[2], beats[2].visual), beat3: () => textScene(beats[3], beats[3].visual),
-      app: appScene, cta: ctaScene,
+      app: appScene,
     };
     scenes = TIMELINE.map((slot) => { const node = build[slot.id](); holder.appendChild(node); return { slot, node }; });
     await document.fonts.ready;
     scenes.forEach((s) => s.node._layout());
-    return { screen: SCREEN, total: TOTAL, appStart: 11, appEnd: 16 };
+    return { screen: SCREEN, total: TOTAL, appStart: 11, appEnd: 11 + BRAND_AT };
   };
 
   window.renderAt = function (t) {
@@ -313,11 +309,11 @@
     const o1 = document.getElementById("orb1"), o2 = document.getElementById("orb2");
     o1.style.transform = `translate(${-200 + Math.sin(t * 0.6) * 260}px, ${100 + Math.cos(t * 0.5) * 220}px)`;
     o2.style.transform = `translate(${600 + Math.cos(t * 0.45) * 240}px, ${1250 + Math.sin(t * 0.55) * 260}px)`;
-    document.getElementById("tag").style.opacity = t < 23 ? 1 : clamp(1 - (t - 23) / 0.3);
     scenes.forEach(({ slot, node }) => {
       const l = t - slot.start, dur = slot.end - slot.start;
       if (l < -0.01 || l > dur + 0.01) { node.style.opacity = 0; return; }
-      const fadeIn = clamp(l / 0.25), fadeOut = slot.id === "cta" ? 1 : clamp((dur - l) / 0.25);
+      const last = slot === TIMELINE[TIMELINE.length - 1];
+      const fadeIn = clamp(l / 0.25), fadeOut = last ? 1 : clamp((dur - l) / 0.25);
       node.style.opacity = Math.min(fadeIn, fadeOut);
       node.style.transform = `translateY(${(1 - easeOut(l / 0.35)) * 60}px) scale(${1 - (1 - fadeOut) * 0.04})`;
       node._update(l);

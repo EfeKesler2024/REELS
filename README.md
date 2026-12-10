@@ -8,8 +8,9 @@ Her gün kendiliğinden:
 3. Videonun görselleri tamamen **Claude tasarımı animasyon**: her sahne için Claude sayaç, skor tabelası,
    grafik, kronometre, nabız çizgisi, kontrol listesi gibi animasyonları ve renk temasını seçer;
    GitHub bunu tarayıcıda kare kare çizip videoya çevirir. Dış görüntü kaynağı yok.
-   Videonun ortasında 5 saniyelik FitnessTracker anı olur: **her gün farklı bir özellik** sırayla gösterilir
-   (kalori fotoğrafı → AI koç → program → istatistik → antrenman kaydı). Sonda "FitnessTracker – Google Play Store'da" kartı çıkar.
+   Video 25 saniye. Ortadaki 5 saniyelik reklam anında önce **her gün farklı bir özellik** gösterilir
+   (kalori fotoğrafı → AI koç → program → istatistik → antrenman kaydı), ardından "FitnessTracker – Google Play Store'da" kartı çıkar.
+   Videonun geri kalanı tamamen günün haberi; video haberle biter.
 4. Instagram Reels ve TikTok'a paylaşır.
 
 Çalıştığı yer: **GitHub Actions** (ücretsiz, bilgisayarının açık olması gerekmez).

@@ -1,7 +1,8 @@
 """Render the reel: the Claude-designed animation (bot/anim) is captured frame by frame
 in headless Chromium, the app recording is placed on the phone screen, music is added.
 
-Timeline (seconds): 0-4 hook · 4-11 beats 1-2 · 11-16 app moment · 16-23 beats 3-4 · 23-28 end card
+Timeline (seconds): 0-4 hook · 4-11 beats 1-2 · 11-16 app moment (feature, then
+"FitnessTracker – Now on Google Play Store") · 16-25 beats 3-4: the video ends on the story
 """
 import datetime as dt
 import json
@@ -15,9 +16,9 @@ from . import config
 log = logging.getLogger(__name__)
 ANIM_PAGE = Path(__file__).resolve().parent / "anim" / "index.html"
 FPS = config.FPS
-TOTAL = 28.0
-# The recording shows once the phone has settled and hides before the scene fades.
-APP_SHOW = (11.8, 15.75)
+TOTAL = 25.0
+# The recording shows once the phone has settled and hides when the brand card comes in (anim.js BRAND_AT).
+APP_SHOW = (11.8, 14.2)
 VISUAL_TYPES = {"counter", "scoreboard", "bars", "timer", "pulse", "versus", "checklist", "progress",
                 "runner", "football", "basketball", "lifter", "trophy"}
 PALETTES = ["volt", "ocean", "sunset", "neon", "gold"]
