@@ -4,6 +4,7 @@ Uygulamanın dikey ekran kayıtları (4–6 saniye, .mp4):
 - program.mp4        → AI'ın hazırladığı antrenman programı
 - stats.mp4          → kilo / su / kalori grafikleri
 - workout_log.mp4    → antrenman/set kaydetme
+- meal_log.mp4       → öğün ve makro kaydetme
 Bot her gün sıradaki özelliği gösterir; kaydı olmayan özellik atlanır.
 İsteğe bağlı:
 - cta.mp4  → videonun son 5 saniyesi için (yoksa koyu arka planlı bir kapanış kartı çıkar)

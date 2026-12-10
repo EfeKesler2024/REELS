@@ -45,6 +45,8 @@ FEATURES = {
                  "tr": "AI koçun saniyeler içinde cevaplıyor"},
     "program": {"en": "AI builds your weekly workout plan",
                 "tr": "AI haftalık antrenman programını hazırlıyor"},
+    "meal_log": {"en": "Log meals and macros in seconds",
+                 "tr": "Öğünlerini ve makrolarını saniyeler içinde kaydet"},
     "stats": {"en": "Weight, water, calories: all in one chart",
               "tr": "Kilo, su, kalori: hepsi tek grafikte"},
     "workout_log": {"en": "Log every set in seconds",
