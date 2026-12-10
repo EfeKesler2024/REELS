@@ -1,0 +1,66 @@
+# FitnessTracker Reels Bot
+
+Her gün **18:00'de (Türkiye saati)** kendiliğinden:
+1. Dünyada birden çok ülkede trend olan spor konusunu bulur (YouTube spor trendleri).
+2. Yapay zekâ ile 28 saniyelik senaryo yazar: **İngilizce metin + Türkçe altyazı**.
+3. Telifsiz spor görüntüleri (Pexels) ve telifsiz müzikle videoyu hazırlar.
+   Videonun ortasında 5 saniyelik FitnessTracker anı olur: **her gün farklı bir özellik** sırayla gösterilir
+   (kalori fotoğrafı → AI koç → program → istatistik → antrenman kaydı). Sonda "FitnessTracker – Google Play Store'da" kartı çıkar.
+4. Instagram Reels ve TikTok'a paylaşır.
+
+Çalıştığı yer: **GitHub Actions** (ücretsiz, bilgisayarının açık olması gerekmez).
+Tek masraf: senaryo için OpenAI, günde 1 kuruş civarı.
+
+---
+
+## 1. Kurulum
+
+1. GitHub'da **özel (Private)** yeni bir repo aç, örneğin `reels-bot`.
+2. Bu klasördeki her şeyi repoya yükle (Add file → Upload files, klasörleri sürükle bırak).
+   `.github` klasörünün de yüklendiğinden emin ol.
+3. `assets/music/` içine 20–30 telifsiz parça koy (bkz. o klasördeki README).
+4. `assets/app/` içine uygulamanın 4 dikey ekran kaydını koy (bkz. o klasördeki README).
+
+## 2. Anahtarlar (Settings → Secrets and variables → Actions → New repository secret)
+
+| Secret | Nereden | Zorunlu mu |
+|---|---|---|
+| `OPENAI_API_KEY` | platform.openai.com → API keys (bot için ayrı bir anahtar aç) | Evet |
+| `PEXELS_API_KEY` | pexels.com/api → ücretsiz | Evet |
+| `YOUTUBE_API_KEY` | console.cloud.google.com → YouTube Data API v3'ü aç → Credentials → API key | Önerilir (yoksa genel fitness konuları seçer) |
+| `IG_USER_ID`, `IG_ACCESS_TOKEN` | Meta geliştirici uygulaması (birlikte kuracağız) | Instagram için |
+| `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | developers.tiktok.com + `tools/tiktok_auth.py` | TikTok için |
+| `SECRETS_PAT` | GitHub → Settings → Developer settings → Fine-grained token (bu repo, "Secrets: Read and write") | Önerilir: TikTok anahtarını otomatik yeniler |
+
+Instagram veya TikTok anahtarları yoksa bot o platformu atlar, diğerine paylaşmaya devam eder.
+
+## 3. İlk test (hiçbir şey paylaşmadan)
+
+Actions → **Daily reel** → **Run workflow** → `dry_run` işaretli bırak → Run.
+Birkaç dakika sonra çalışmanın sayfasında **Artifacts** altında `reel-…` dosyası çıkar:
+video (`reel.mp4`), açıklama metni (`caption.txt`) ve senaryo (`script.json`).
+
+Beğenince `dry_run` işaretini kaldırıp tekrar çalıştırırsan hemen paylaşır.
+Sonrasında her gün 17:35'te kendisi başlar ve 18:00'de paylaşır.
+
+## 4. Bilmen gerekenler
+
+- **TikTok:** TikTok geliştirici uygulamasını inceleyip onaylayana kadar videolar
+  **sadece sana görünür (gizli)** paylaşılır. Onaydan sonra otomatik olarak herkese açık olur.
+  Videolar TikTok'ta "Your brand" (kendi markan) etiketiyle çıkar; kendi uygulamanı tanıttığın için gerekli.
+- **Instagram:** Hesap Professional (Business veya Creator) olmalı ve bir Facebook sayfasına bağlı olmalı.
+  Erişim anahtarının süresiz olması için Meta Business ayarlarında "System user" anahtarı kullanacağız.
+- **Geçmiş:** Paylaşılan konular `data/history.json` dosyasına yazılır; bot son 14 günün konusunu
+  ve son 5 günün müziğini tekrar etmez.
+- **Saat:** GitHub yoğunken başlatmayı birkaç dakika geciktirebilir; bot 18:00'i bekler,
+  geç başlarsa hemen paylaşır.
+- Her çalışmanın videosu 14 gün boyunca Actions sayfasında saklanır.
+
+## Ayarlar (isteğe bağlı, Settings → Variables)
+
+`OPENAI_MODEL` değişkeniyle model değiştirilebilir. Diğer ayarlar `bot/config.py` içinde
+(ülke listesi, uygulama sloganı, mağaza satırı, paylaşım saati).
+
+## Geliştirici notu
+
+Testler: `python -m unittest discover -s tests`

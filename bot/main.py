@@ -1,0 +1,116 @@
+"""Daily run: trend -> script -> footage -> render -> wait until PUBLISH_AT -> post."""
+import datetime as dt
+import json
+import logging
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+from . import config, footage, instagram, render, script, tiktok, trends
+
+log = logging.getLogger("reels-bot")
+
+
+def load_history():
+    try:
+        return json.loads(config.HISTORY_FILE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_history(history):
+    config.HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    config.HISTORY_FILE.write_text(json.dumps(history[-60:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def seconds_until(publish_at, tz_name, now=None):
+    if not publish_at or publish_at.lower() == "now":
+        return 0
+    tz = ZoneInfo(tz_name)
+    now = now or dt.datetime.now(tz)
+    hour, minute = map(int, publish_at.split(":"))
+    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    wait = (target - now).total_seconds()
+    # Only wait for a target later today and at most 45 minutes away;
+    # a late or manual run publishes right away.
+    return wait if 0 < wait <= 45 * 60 else 0
+
+
+def run():
+    out = config.OUT_DIR
+    out.mkdir(parents=True, exist_ok=True)
+    history = load_history()
+    recent_topics = [h["topic"] for h in history[-14:]]
+    recent_music = [h.get("music") for h in history[-5:]]
+
+    items = trends.collect()
+    log.info("Collected %d trending sports videos", len(items))
+    available = {p.stem for p in config.APP_CLIPS.glob("*.mp4")}
+    feature = script.pick_feature(history, available)
+    data = script.generate(trends.digest(items), recent_topics, feature)
+    log.info("Topic: %s | feature: %s", data["topic"], data["feature"])
+    caption = script.caption(data)
+    (out / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "caption.txt").write_text(caption, encoding="utf-8")
+
+    clips = footage.download(data["footage_queries"], out / "footage")
+    music = render.pick_music(recent_music)
+    video = render.render(data, clips, out / "work", out / "reel.mp4", music)
+    log.info("Rendered %s (music: %s)", video, music.name if music else "none")
+
+    entry = {"date": dt.date.today().isoformat(), "topic": data["topic"],
+             "feature": data["feature"], "music": music.name if music else None, "posted": []}
+
+    if config.DRY_RUN:
+        log.info("DRY_RUN: not publishing. Download the video from the run's artifacts.")
+        return entry, history
+
+    container = None
+    if instagram.enabled():
+        container = instagram.prepare(video, caption)
+    else:
+        log.warning("Instagram secrets missing: skipping Instagram")
+
+    wait = seconds_until(config.PUBLISH_AT, config.TIMEZONE)
+    if wait:
+        log.info("Waiting %.0f s to publish at %s", wait, config.PUBLISH_AT)
+        time.sleep(wait)
+
+    failures = []
+    if container:
+        try:
+            instagram.publish(container)
+            entry["posted"].append("instagram")
+        except Exception as error:  # keep going so TikTok still posts
+            failures.append(f"instagram: {error}")
+    if tiktok.enabled():
+        try:
+            result = tiktok.post(video, caption)
+            entry["posted"].append(f"tiktok:{result['privacy']}")
+            if result.get("refresh_token") and result["refresh_token"] != config.TIKTOK_REFRESH_TOKEN:
+                # Picked up by the workflow and stored back into the repository secret.
+                (out / "tiktok_refresh_token").write_text(result["refresh_token"])
+        except Exception as error:
+            failures.append(f"tiktok: {error}")
+    else:
+        log.warning("TikTok secrets missing: skipping TikTok")
+
+    history.append(entry)
+    save_history(history)
+    if failures:
+        raise RuntimeError("; ".join(failures))
+    return entry, history
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    try:
+        entry, _ = run()
+        log.info("Done: %s", entry)
+    except Exception:
+        log.exception("Run failed")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

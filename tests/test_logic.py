@@ -1,0 +1,146 @@
+import datetime as dt
+import json
+import unittest
+from unittest import mock
+from zoneinfo import ZoneInfo
+
+from bot import config, instagram, main, script, tiktok, trends
+
+
+class Resp:
+    def __init__(self, body, status=200, text=""):
+        self.body, self.status_code, self.text = body, status, text or json.dumps(body)
+
+    def json(self):
+        return self.body
+
+
+SCRIPT = {
+    "topic": "T", "hook": {"en": "h", "tr": "h"},
+    "beats": [{"en": str(i), "tr": str(i)} for i in range(4)],
+    "bridge": {"en": "b", "tr": "b"}, "feature": "stats",
+    "footage_queries": ["a", "b", "c"], "caption_en": "Hello?", "caption_tr": "Merhaba?",
+    "hashtags": ["#fitness", "running man", "sport", "gym", "run"],
+}
+
+
+class TrendTests(unittest.TestCase):
+    def test_collect_skips_failing_regions_and_sorts(self):
+        def get(url, params, timeout):
+            if params["regionCode"] == "XX":
+                return Resp({}, 400)
+            return Resp({"items": [{"snippet": {"title": f"{params['regionCode']} final", "channelTitle": "c"},
+                                    "statistics": {"viewCount": "5" if params["regionCode"] == "US" else "9"}}]})
+        session = mock.Mock(get=get)
+        items = trends.collect(["US", "XX", "BR"], "key", session)
+        self.assertEqual([i["region"] for i in items], ["US", "BR"])
+        self.assertTrue(trends.digest(items).startswith("[BR] BR final"))
+
+    def test_no_key_returns_empty(self):
+        with mock.patch.object(config, "YOUTUBE_API_KEY", None):
+            self.assertEqual(trends.collect(["US"]), [])
+
+
+class ScriptTests(unittest.TestCase):
+    def test_parses_responses_api_output(self):
+        body = {"output": [{"type": "reasoning"}, {"type": "message", "content": [
+            {"type": "output_text", "text": json.dumps(SCRIPT)}]}]}
+        session = mock.Mock(post=mock.Mock(return_value=Resp(body)))
+        with mock.patch.object(config, "OPENAI_API_KEY", "k"):
+            data = script.generate("digest", ["old"], "program", session)
+        self.assertEqual(data["feature"], "program")
+        sent = session.post.call_args.kwargs["json"]
+        self.assertIn("old", sent["input"])
+        self.assertIn(config.FEATURES["program"]["en"], sent["input"])
+        self.assertTrue(sent["text"]["format"]["strict"])
+
+    def test_caption_has_both_languages_and_clean_tags(self):
+        text = script.caption(SCRIPT)
+        self.assertIn("Hello?", text)
+        self.assertIn("Merhaba?", text)
+        self.assertIn(config.FEATURES["stats"]["en"], text)
+        self.assertIn("#fitness #runningman", text)
+        self.assertLessEqual(len(text), 2200)
+
+    def test_features_rotate_daily(self):
+        available = {"calorie_photo", "ai_coach", "program", "stats"}
+        history, shown = [], []
+        for _ in range(6):
+            feature = script.pick_feature(history, available)
+            shown.append(feature)
+            history.append({"feature": feature})
+        self.assertEqual(shown[:4], ["calorie_photo", "ai_coach", "program", "stats"])
+        self.assertEqual(shown[4:], ["calorie_photo", "ai_coach"])
+        # Features without a recording are skipped; with no recordings at all, every feature is allowed.
+        self.assertEqual(script.pick_feature([], {"stats"}), "stats")
+        self.assertEqual(script.pick_feature([], set()), "calorie_photo")
+
+
+class ScheduleTests(unittest.TestCase):
+    tz = ZoneInfo("Europe/Istanbul")
+
+    def test_waits_until_six(self):
+        now = dt.datetime(2026, 12, 11, 17, 41, tzinfo=self.tz)
+        self.assertEqual(main.seconds_until("18:00", "Europe/Istanbul", now), 19 * 60)
+
+    def test_late_or_manual_runs_post_now(self):
+        late = dt.datetime(2026, 12, 11, 18, 5, tzinfo=self.tz)
+        early = dt.datetime(2026, 12, 11, 9, 0, tzinfo=self.tz)
+        self.assertEqual(main.seconds_until("18:00", "Europe/Istanbul", late), 0)
+        self.assertEqual(main.seconds_until("18:00", "Europe/Istanbul", early), 0)
+        self.assertEqual(main.seconds_until("now", "Europe/Istanbul", early), 0)
+
+
+class InstagramTests(unittest.TestCase):
+    def test_resumable_upload_then_publish(self):
+        calls = []
+
+        def post(url, **kw):
+            calls.append(url)
+            if url.endswith("/media"):
+                return Resp({"id": "C1", "uri": "https://rupload.facebook.com/ig-api-upload/v23.0/C1"})
+            if "rupload" in url:
+                self.assertEqual(kw["headers"]["offset"], "0")
+                self.assertEqual(kw["headers"]["file_size"], "4")
+                return Resp({"success": True})
+            return Resp({"id": "M1"})
+        statuses = iter([Resp({"status_code": "IN_PROGRESS"}), Resp({"status_code": "FINISHED"})])
+        session = mock.Mock(post=post, get=lambda *a, **k: next(statuses))
+        with mock.patch.object(config, "IG_USER_ID", "U"), mock.patch.object(config, "IG_ACCESS_TOKEN", "T"), \
+                mock.patch("builtins.open"), mock.patch("pathlib.Path.read_bytes", return_value=b"abcd"):
+            container = instagram.prepare("v.mp4", "cap", session, poll_seconds=0)
+            self.assertEqual(instagram.publish(container, session), "M1")
+        self.assertTrue(calls[-1].endswith("U/media_publish"))
+
+
+class TikTokTests(unittest.TestCase):
+    def test_unaudited_app_falls_back_to_private(self):
+        inits = []
+
+        def post(url, **kw):
+            if url.endswith("oauth/token/"):
+                return Resp({"access_token": "A", "refresh_token": "R2"})
+            if "creator_info" in url:
+                return Resp({"data": {"privacy_level_options": ["PUBLIC_TO_EVERYONE", "SELF_ONLY"]},
+                             "error": {"code": "ok"}})
+            if "video/init" in url:
+                inits.append(kw["json"]["post_info"]["privacy_level"])
+                self.assertTrue(kw["json"]["post_info"]["brand_organic_toggle"])
+                if len(inits) == 1:
+                    return Resp({"error": {"code": "unaudited_client_can_only_post_to_private_accounts"}}, 403)
+                return Resp({"data": {"publish_id": "P", "upload_url": "https://up"}, "error": {"code": "ok"}})
+            return Resp({"data": {"status": "PUBLISH_COMPLETE"}, "error": {"code": "ok"}})
+        session = mock.Mock(post=post, put=mock.Mock(return_value=Resp({}, 201)))
+        with mock.patch.multiple(config, TIKTOK_CLIENT_KEY="k", TIKTOK_CLIENT_SECRET="s",
+                                 TIKTOK_REFRESH_TOKEN="R1", TIKTOK_PRIVACY="PUBLIC_TO_EVERYONE"), \
+                mock.patch("pathlib.Path.read_bytes", return_value=b"x" * 10):
+            result = tiktok.post("v.mp4", "cap", session, poll_seconds=0)
+        self.assertEqual(inits, ["PUBLIC_TO_EVERYONE", "SELF_ONLY"])
+        self.assertEqual(result["privacy"], "SELF_ONLY")
+        self.assertEqual(result["refresh_token"], "R2")
+        headers = session.put.call_args.kwargs["headers"]
+        self.assertEqual(headers["Content-Range"], "bytes 0-9/10")
+
+
+if __name__ == "__main__":
+    unittest.main()
