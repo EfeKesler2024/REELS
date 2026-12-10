@@ -61,7 +61,8 @@ FEATURE_CYCLE = ["ai_coach", "calorie_photo", "meal_log", "program", "ai_coach",
 # Publishing
 IG_USER_ID = env("IG_USER_ID")
 IG_ACCESS_TOKEN = env("IG_ACCESS_TOKEN")
-IG_GRAPH_HOST = env("IG_GRAPH_HOST", "graph.facebook.com")
+# "Instagram API with Instagram Login" (no Facebook page needed)
+IG_GRAPH_HOST = env("IG_GRAPH_HOST", "graph.instagram.com")
 IG_GRAPH_VERSION = env("IG_GRAPH_VERSION", "v23.0")
 
 TIKTOK_CLIENT_KEY = env("TIKTOK_CLIENT_KEY")

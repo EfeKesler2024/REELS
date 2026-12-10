@@ -25,12 +25,38 @@ def _check(response, what):
 
 
 def enabled():
-    return bool(config.IG_USER_ID and config.IG_ACCESS_TOKEN)
+    return bool(config.IG_ACCESS_TOKEN)
+
+
+def refresh_token(session=requests):
+    """Instagram Login tokens last 60 days; refreshing daily keeps them alive.
+    Returns the new token (the workflow stores it back into the secret), or None."""
+    if config.IG_GRAPH_HOST != "graph.instagram.com":
+        return None
+    response = session.get("https://graph.instagram.com/refresh_access_token", params={
+        "grant_type": "ig_refresh_token", "access_token": config.IG_ACCESS_TOKEN}, timeout=30)
+    if response.status_code != 200:
+        log.warning("Instagram token refresh failed: HTTP %s %s", response.status_code, response.text[:200])
+        return None
+    token = response.json().get("access_token")
+    if token:
+        config.IG_ACCESS_TOKEN = token
+    return token
+
+
+def user_id(session=requests):
+    if config.IG_USER_ID:
+        return config.IG_USER_ID
+    me = _check(session.get(_url("me"), params={"fields": "user_id,username",
+                                                "access_token": config.IG_ACCESS_TOKEN}, timeout=30), "me")
+    config.IG_USER_ID = str(me.get("user_id") or me.get("id"))
+    log.info("Instagram account: @%s (%s)", me.get("username"), config.IG_USER_ID)
+    return config.IG_USER_ID
 
 
 def prepare(video_path, caption, session=requests, poll_seconds=10, timeout=900):
     token = config.IG_ACCESS_TOKEN
-    container = _check(session.post(_url(f"{config.IG_USER_ID}/media"), data={
+    container = _check(session.post(_url(f"{user_id(session)}/media"), data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption,
         "share_to_feed": "true", "access_token": token}, timeout=60), "create container")
     container_id = container["id"]
@@ -56,7 +82,7 @@ def prepare(video_path, caption, session=requests, poll_seconds=10, timeout=900)
 
 
 def publish(container_id, session=requests):
-    result = _check(session.post(_url(f"{config.IG_USER_ID}/media_publish"), data={
+    result = _check(session.post(_url(f"{user_id(session)}/media_publish"), data={
         "creation_id": container_id, "access_token": config.IG_ACCESS_TOKEN}, timeout=60), "publish")
     log.info("Instagram reel published: %s", result.get("id"))
     return result.get("id")

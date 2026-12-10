@@ -67,6 +67,18 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Store the renewed Instagram token
+        if: always() && hashFiles('out/ig_access_token') != ''
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < out/ig_access_token
+          else
+            echo "::warning::SECRETS_PAT is not set: the Instagram token will expire 60 days after it was created."
+          fi
+          rm -f out/ig_access_token
+
       - name: Store the renewed TikTok token
         if: always() && hashFiles('out/tiktok_refresh_token') != ''
         env:

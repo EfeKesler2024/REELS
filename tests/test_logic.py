@@ -133,6 +133,19 @@ class InstagramTests(unittest.TestCase):
         self.assertTrue(calls[-1].endswith("U/media_publish"))
 
 
+class InstagramLoginTests(unittest.TestCase):
+    def test_refresh_and_lookup_user(self):
+        def get(url, params=None, timeout=None):
+            if url.endswith("refresh_access_token"):
+                return Resp({"access_token": "NEW", "expires_in": 5184000})
+            return Resp({"user_id": "1789", "username": "fitnesstracker"})
+        session = mock.Mock(get=get)
+        with mock.patch.multiple(config, IG_GRAPH_HOST="graph.instagram.com", IG_ACCESS_TOKEN="OLD", IG_USER_ID=None):
+            self.assertEqual(instagram.refresh_token(session), "NEW")
+            self.assertEqual(config.IG_ACCESS_TOKEN, "NEW")
+            self.assertEqual(instagram.user_id(session), "1789")
+
+
 class TikTokTests(unittest.TestCase):
     def test_unaudited_app_falls_back_to_private(self):
         inits = []

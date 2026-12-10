@@ -95,6 +95,10 @@ def run():
 
     container = None
     if instagram.enabled():
+        new_token = instagram.refresh_token()
+        if new_token:
+            # Picked up by the workflow and stored back into the IG_ACCESS_TOKEN secret.
+            (out / "ig_access_token").write_text(new_token)
         container = instagram.prepare(video, caption)
     else:
         log.warning("Instagram secrets missing: skipping Instagram")
