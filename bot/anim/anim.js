@@ -217,12 +217,18 @@
   /* ---------- scenes ---------- */
   function textScene(line, visual) {
     const node = el("div", "scene");
-    const hasVisual = visual && VISUALS[visual.type];
-    const head = headline(line.en, hasVisual ? 220 : 560, hasVisual ? 360 : 560, hasVisual ? 104 : 150);
+    const SC = window.REEL_SCENES || {};
+    const illus = visual && SC[visual.type];
+    const hasVisual = visual && (VISUALS[visual.type] || illus);
+    const head = illus ? headline(line.en, 190, 270, 92)
+      : headline(line.en, hasVisual ? 220 : 560, hasVisual ? 360 : 560, hasVisual ? 104 : 150);
     const sub = subtitle(line.tr, 0);
     node.append(head, sub);
     let vis = null;
-    if (hasVisual) { vis = VISUALS[visual.type](visual); const holder = el("div", "visual"); holder.append(vis.node); node.append(holder); }
+    if (hasVisual) {
+      vis = illus ? illus(visual) : VISUALS[visual.type](visual);
+      const holder = el("div", illus ? "visual illus" : "visual"); holder.append(vis.node); node.append(holder);
+    }
     node._layout = () => { const bottom = head._fit(); sub.style.top = bottom + 30 + "px"; };
     node._update = (l) => {
       revealWords(head, l);

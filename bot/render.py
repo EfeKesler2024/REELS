@@ -18,7 +18,8 @@ FPS = config.FPS
 TOTAL = 28.0
 # The recording shows once the phone has settled and hides before the scene fades.
 APP_SHOW = (11.8, 15.75)
-VISUAL_TYPES = {"counter", "scoreboard", "bars", "timer", "pulse", "versus", "checklist", "progress"}
+VISUAL_TYPES = {"counter", "scoreboard", "bars", "timer", "pulse", "versus", "checklist", "progress",
+                "runner", "football", "basketball", "lifter", "trophy"}
 PALETTES = ["volt", "ocean", "sunset", "neon", "gold"]
 
 
