@@ -79,9 +79,9 @@ def generate(trend_digest, recent_topics, feature, session=requests):
     )
     if response.status_code != 200:
         raise RuntimeError(f"OpenAI HTTP {response.status_code}: {response.text[:300]}")
-    data = validate(json.loads(output_text(response.json())))
+    data = json.loads(output_text(response.json()))
     data["feature"] = feature
-    return data
+    return validate(data)
 
 
 def pick_feature(history, available):
@@ -94,8 +94,18 @@ def pick_feature(history, available):
 
 
 def validate(data):
-    if len(data.get("beats", [])) != 4:
+    missing = [key for key in SCHEMA["required"] if key not in data]
+    if missing:
+        raise ValueError(f"Script is missing: {', '.join(missing)}")
+    if len(data["beats"]) != 4:
         raise ValueError("Script must have exactly 4 beats")
+    if len(data["footage_queries"]) < 3:
+        raise ValueError("Script needs 3 footage queries")
+    for line in [data["hook"], data["bridge"], *data["beats"]]:
+        if not line.get("en") or not line.get("tr"):
+            raise ValueError("Every line needs 'en' and 'tr'")
+    if data.get("feature") not in config.FEATURES:
+        data["feature"] = "calorie_photo"
     return data
 
 

@@ -76,6 +76,23 @@ class ScriptTests(unittest.TestCase):
         self.assertEqual(script.pick_feature([], set()), "calorie_photo")
 
 
+class TodayFileTests(unittest.TestCase):
+    def test_uses_todays_file_only(self):
+        import tempfile, pathlib
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "today.json"
+            path.write_text(json.dumps(dict(SCRIPT, date="2026-12-11")), encoding="utf-8")
+            self.assertEqual(main.load_today_script("2026-12-11", path)["topic"], "T")
+            self.assertIsNone(main.load_today_script("2026-12-12", path))
+            self.assertIsNone(main.load_today_script("2026-12-11", pathlib.Path(tmp) / "none.json"))
+
+    def test_incomplete_file_is_rejected(self):
+        broken = dict(SCRIPT)
+        del broken["bridge"]
+        with self.assertRaises(ValueError):
+            script.validate(broken)
+
+
 class ScheduleTests(unittest.TestCase):
     tz = ZoneInfo("Europe/Istanbul")
 

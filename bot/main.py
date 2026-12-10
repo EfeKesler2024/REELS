@@ -23,6 +23,24 @@ def save_history(history):
     config.HISTORY_FILE.write_text(json.dumps(history[-60:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+TODAY_FILE = config.ROOT / "data" / "today.json"
+
+
+def local_today():
+    return dt.datetime.now(ZoneInfo(config.TIMEZONE)).date().isoformat()
+
+
+def load_today_script(today, path=TODAY_FILE):
+    """Script written by the daily Claude task (data/today.json), if it is for today."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+    if data.get("date") != today:
+        return None
+    return script.validate(data)
+
+
 def seconds_until(publish_at, tz_name, now=None):
     if not publish_at or publish_at.lower() == "now":
         return 0
@@ -43,11 +61,22 @@ def run():
     recent_topics = [h["topic"] for h in history[-14:]]
     recent_music = [h.get("music") for h in history[-5:]]
 
-    items = trends.collect()
-    log.info("Collected %d trending sports videos", len(items))
+    today = local_today()
+    if not config.DRY_RUN and any(h.get("date") == today and h.get("posted") for h in history):
+        log.info("Already posted today (%s): nothing to do", today)
+        return {"date": today, "skipped": True}, history
+
     available = {p.stem for p in config.APP_CLIPS.glob("*.mp4")}
-    feature = script.pick_feature(history, available)
-    data = script.generate(trends.digest(items), recent_topics, feature)
+    data = load_today_script(today)
+    if data:
+        log.info("Using data/today.json written by the daily Claude task")
+    elif config.OPENAI_API_KEY:
+        items = trends.collect()
+        log.info("Collected %d trending sports videos", len(items))
+        feature = script.pick_feature(history, available)
+        data = script.generate(trends.digest(items), recent_topics, feature)
+    else:
+        raise RuntimeError(f"data/today.json for {today} is missing (the daily Claude task did not run?)")
     log.info("Topic: %s | feature: %s", data["topic"], data["feature"])
     caption = script.caption(data)
     (out / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -58,7 +87,7 @@ def run():
     video = render.render(data, clips, out / "work", out / "reel.mp4", music)
     log.info("Rendered %s (music: %s)", video, music.name if music else "none")
 
-    entry = {"date": dt.date.today().isoformat(), "topic": data["topic"],
+    entry = {"date": today, "topic": data["topic"],
              "feature": data["feature"], "music": music.name if music else None, "posted": []}
 
     if config.DRY_RUN:

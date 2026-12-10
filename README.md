@@ -1,15 +1,17 @@
 # FitnessTracker Reels Bot
 
-Her gün **18:00'de (Türkiye saati)** kendiliğinden:
-1. Dünyada birden çok ülkede trend olan spor konusunu bulur (YouTube spor trendleri).
-2. Yapay zekâ ile 28 saniyelik senaryo yazar: **İngilizce metin + Türkçe altyazı**.
+Her gün kendiliğinden:
+1. **17:15** – Claude'daki zamanlanmış görev webde dünya genelindeki spor trendini bulur,
+   28 saniyelik senaryoyu (**İngilizce metin + Türkçe altyazı**), açıklamayı ve hashtag'leri yazar
+   ve repoya `data/today.json` olarak kaydeder. (Claude Pro limitlerinden kullanır, ek ücret yok.)
+2. **17:35** – GitHub Actions bu dosyayı okuyup videoyu hazırlar.
 3. Telifsiz spor görüntüleri (Pexels) ve telifsiz müzikle videoyu hazırlar.
    Videonun ortasında 5 saniyelik FitnessTracker anı olur: **her gün farklı bir özellik** sırayla gösterilir
    (kalori fotoğrafı → AI koç → program → istatistik → antrenman kaydı). Sonda "FitnessTracker – Google Play Store'da" kartı çıkar.
 4. Instagram Reels ve TikTok'a paylaşır.
 
 Çalıştığı yer: **GitHub Actions** (ücretsiz, bilgisayarının açık olması gerekmez).
-Tek masraf: senaryo için OpenAI, günde 1 kuruş civarı.
+Ek masraf yok (OpenAI anahtarı isteğe bağlı: Claude görevi bir gün çalışmazsa yedek olarak kullanılır).
 
 ---
 
@@ -25,9 +27,9 @@ Tek masraf: senaryo için OpenAI, günde 1 kuruş civarı.
 
 | Secret | Nereden | Zorunlu mu |
 |---|---|---|
-| `OPENAI_API_KEY` | platform.openai.com → API keys (bot için ayrı bir anahtar aç) | Evet |
 | `PEXELS_API_KEY` | pexels.com/api → ücretsiz | Evet |
-| `YOUTUBE_API_KEY` | console.cloud.google.com → YouTube Data API v3'ü aç → Credentials → API key | Önerilir (yoksa genel fitness konuları seçer) |
+| `OPENAI_API_KEY` | platform.openai.com → API keys | Hayır (yedek) |
+| `YOUTUBE_API_KEY` | console.cloud.google.com → YouTube Data API v3 → API key | Hayır (sadece OpenAI yedeğiyle kullanılır) |
 | `IG_USER_ID`, `IG_ACCESS_TOKEN` | Meta geliştirici uygulaması (birlikte kuracağız) | Instagram için |
 | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | developers.tiktok.com + `tools/tiktok_auth.py` | TikTok için |
 | `SECRETS_PAT` | GitHub → Settings → Developer settings → Fine-grained token (bu repo, "Secrets: Read and write") | Önerilir: TikTok anahtarını otomatik yeniler |
