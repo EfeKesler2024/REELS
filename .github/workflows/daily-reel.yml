@@ -1,0 +1,86 @@
+name: Daily reel
+
+on:
+  schedule:
+    # 14:35 UTC = 17:35 Istanbul. The bot renders, then waits and publishes at 18:00.
+    - cron: "35 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test only: make the video, do not post"
+        type: boolean
+        default: true
+      publish_now:
+        description: "Post immediately instead of waiting for 18:00"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Make and post the reel
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          PUBLISH_AT: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish_now) && 'now' || '18:00' }}
+        run: python -m bot.main
+
+      - name: Keep the video for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_number }}
+          path: |
+            out/reel.mp4
+            out/caption.txt
+            out/script.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Store the renewed TikTok token
+        if: always() && hashFiles('out/tiktok_refresh_token') != ''
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < out/tiktok_refresh_token
+          else
+            echo "::warning::TikTok gave a new refresh token but SECRETS_PAT is not set; update TIKTOK_REFRESH_TOKEN by hand."
+          fi
+          rm -f out/tiktok_refresh_token
+
+      - name: Save posting history
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet || (git commit -m "Reel history $(date -u +%F)" && git push)
