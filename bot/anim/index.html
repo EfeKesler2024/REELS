@@ -18,6 +18,9 @@ body { font-family: "Body", "DejaVu Sans", sans-serif; color: var(--text); }
   background-size: 120px 120px; }
 .orb { position: absolute; width: 700px; height: 700px; border-radius: 50%; filter: blur(120px); opacity: .35; }
 #orb1 { background: var(--accent); } #orb2 { background: var(--accent2); }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; z-index: 45; pointer-events: none; }
+#vignette { position: absolute; inset: 0; z-index: 44; pointer-events: none;
+  background: radial-gradient(130% 85% at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); }
 #progress { position: absolute; top: 0; left: 0; height: 10px; background: var(--accent); z-index: 50; }
 #tag { position: absolute; top: 70px; left: 60px; right: 60px; display: flex; gap: 18px; align-items: center; z-index: 40;
   font: 700 34px "Display", sans-serif; letter-spacing: 4px; text-transform: uppercase; }
@@ -85,6 +88,8 @@ body { font-family: "Body", "DejaVu Sans", sans-serif; color: var(--text); }
   <div id="progress"></div>
   <div id="tag"><div class="dot"></div><div>Trending</div><div class="topic" id="topic"></div></div>
   <div id="scenes"></div>
+  <svg id="grain" width="1080" height="1920"><filter id="noise"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#noise)"/></svg>
+  <div id="vignette"></div>
 </div>
 <script src="scenes.js"></script>
 <script src="anim.js"></script>

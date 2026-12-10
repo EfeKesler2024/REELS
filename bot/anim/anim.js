@@ -240,6 +240,8 @@
       revealWords(head, l);
       sub.style.opacity = clamp((l - 0.35) / 0.3);
       if (vis) vis.update(l - 0.3);
+      // slow camera push on illustrated scenes
+      if (illus) vis.node.style.transform = `scale(${1 + 0.07 * clamp(l / 4)})`;
     };
     return node;
   }
@@ -309,6 +311,7 @@
   };
 
   window.renderAt = function (t) {
+    document.getElementById("turb").setAttribute("seed", Math.floor(t * 30) % 50);
     document.getElementById("progress").style.width = (t / TOTAL) * 100 + "%";
     document.getElementById("grid").style.transform = `translate(${(t * 40) % 120}px, ${(t * 60) % 120}px)`;
     const o1 = document.getElementById("orb1"), o2 = document.getElementById("orb2");

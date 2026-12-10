@@ -32,34 +32,37 @@
   }
 
   /* ---------- the athlete ---------- */
-  function figure(parent, p) {
+  function figure(parent, p, opts = {}) {
     const skin = SKIN[p.skin] || SKIN.medium;
     const kit = safeColor(p.kit, "#e11d48"), kit2 = safeColor(p.kit2, "#111827");
     const g = sv("g", {}, parent);
+    if (opts.ghost) g.setAttribute("opacity", opts.ghost);
+    // Cinematic look: low-key shading with a rim glow in the team colour.
+    else g.style.filter = `drop-shadow(0 0 3px ${kit}) drop-shadow(0 0 26px ${kit}99)`;
+    const sk = shade(skin, 0.72), skB = shade(skin, 0.5), kt = shade(kit, 0.85), ktB = shade(kit, 0.55);
     const line = (color, w) => sv("line", { stroke: color, "stroke-width": w, "stroke-linecap": "round" }, g);
     const parts = {
-      backArm: [line(shade(skin, 0.8), 30), line(shade(skin, 0.8), 28)],
-      backSleeve: line(shade(kit, 0.75), 38),
-      backLeg: [line(shade(skin, 0.8), 38), line(shade(skin, 0.8), 34)],
-      backShorts: line(shade(kit2, 0.8), 52),
-      backShoe: line("#e5e7eb", 26),
-      torso: line(kit, 70),
-      neck: line(skin, 26),
+      backArm: [line(skB, 28), line(skB, 24)], backDelt: line(ktB, 40),
+      backLeg: [line(skB, 34), line(skB, 28)], backThigh: line(skB, 44), backCalf: line(skB, 36),
+      backShorts: line(shade(kit2, 0.5), 50), backShoe: line("#94a3b8", 24),
+      torso: sv("path", { fill: kt, stroke: kt, "stroke-width": 18, "stroke-linejoin": "round" }, g),
+      neck: line(sk, 28),
     };
-    const number = sv("text", { fill: "#fff", "font-family": "Display, sans-serif", "font-weight": 900, "font-size": 40, "text-anchor": "middle", "dominant-baseline": "middle" }, g);
+    const number = sv("text", { fill: "rgba(255,255,255,.85)", "font-family": "Display, sans-serif", "font-weight": 900, "font-size": 38, "text-anchor": "middle", "dominant-baseline": "middle" }, g);
     number.textContent = String(p.number || "").slice(0, 3);
     Object.assign(parts, {
-      frontLeg: [line(skin, 40), line(skin, 36)],
-      frontShorts: line(kit2, 54),
-      frontShoe: line("#ffffff", 28),
-      head: sv("circle", { r: 36, fill: skin }, g),
+      frontLeg: [line(sk, 36), line(sk, 30)], frontThigh: line(sk, 48), frontCalf: line(sk, 40),
+      frontShorts: line(shade(kit2, 0.8), 54), frontShoe: line("#e2e8f0", 26),
+      head: sv("ellipse", { rx: 33, ry: 38, fill: sk }, g),
     });
     const hairStyle = p.hair || "short";
-    parts.hair = hairStyle === "none" ? null : sv("path", { fill: "#1b1310" }, g);
-    parts.bun = hairStyle === "bun" ? sv("circle", { r: 16, fill: "#1b1310" }, g) : null;
-    parts.pony = hairStyle === "long" ? line("#1b1310", 18) : null;
-    parts.frontArm = [line(skin, 32), line(skin, 30)];
-    parts.frontSleeve = line(kit, 40);
+    const hairColor = "#0b0806";
+    parts.hair = hairStyle === "none" ? null : sv("path", { fill: hairColor }, g);
+    parts.bun = hairStyle === "bun" ? sv("circle", { r: 16, fill: hairColor }, g) : null;
+    parts.pony = hairStyle === "long" ? line(hairColor, 18) : null;
+    parts.frontArm = [line(sk, 30), line(sk, 26)];
+    parts.frontDelt = line(kt, 44);
+    parts.frontSleeve = parts.frontDelt; parts.backSleeve = parts.backDelt;
     const set = (l, x1, y1, x2, y2) => { l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2); };
     const dir = (a) => [Math.sin(a), Math.cos(a)];
 
@@ -69,20 +72,26 @@
       pose(hx, hy, q) {
         const T = 150, L = 112, UA = 86, FA = 80;
         const sx = hx + Math.sin(q.lean) * T, sy = hy - Math.cos(q.lean) * T;
-        set(parts.torso, hx, hy, sx, sy);
+        // athletic torso: broad shoulders, narrow waist
+        const px = Math.cos(q.lean), py = Math.sin(q.lean);
+        parts.torso.setAttribute("d", `M ${hx - px * 30} ${hy - py * 30} L ${sx - px * 46} ${sy - py * 46} ` +
+          `Q ${sx} ${sy - 14} ${sx + px * 46} ${sy + py * 46} L ${hx + px * 30} ${hy + py * 30} Z`);
         number.setAttribute("x", (hx + sx) / 2); number.setAttribute("y", (hy + sy) / 2 + 6);
         number.setAttribute("transform", `rotate(${q.lean * 57.3} ${(hx + sx) / 2} ${(hy + sy) / 2})`);
         const nx = sx + Math.sin(q.lean) * 26, ny = sy - Math.cos(q.lean) * 26;
         set(parts.neck, sx, sy, nx, ny);
         const cx = sx + Math.sin(q.lean + 0.1) * 56, cy = sy - Math.cos(q.lean + 0.1) * 56;
         parts.head.setAttribute("cx", cx); parts.head.setAttribute("cy", cy);
+        parts.head.setAttribute("transform", `rotate(${q.lean * 40} ${cx} ${cy})`);
         if (parts.hair) parts.hair.setAttribute("d", `M ${cx - 37} ${cy + 2} A 37 37 0 0 1 ${cx + 37} ${cy - 4} Q ${cx + 8} ${cy - 24} ${cx - 37} ${cy + 2} Z`);
         if (parts.bun) { parts.bun.setAttribute("cx", cx - 30); parts.bun.setAttribute("cy", cy - 26); }
         if (parts.pony) set(parts.pony, cx - 28, cy - 10, cx - 58 - Math.sin(q.bob || 0) * 8, cy + 36);
-        const leg = (seg, shorts, shoe, th, kn) => {
+        const leg = (seg, shorts, shoe, th, kn, thigh, calf) => {
           const [a1, b1] = dir(th), kx = hx + a1 * L, ky = hy + b1 * L;
           const s = th - kn, [a2, b2] = dir(s), ax = kx + a2 * L, ay = ky + b2 * L;
           set(seg[0], hx, hy, kx, ky); set(seg[1], kx, ky, ax, ay);
+          set(thigh, hx + a1 * 20, hy + b1 * 20, hx + a1 * 70, hy + b1 * 70);
+          set(calf, kx + a2 * 18, ky + b2 * 18, kx + a2 * 52, ky + b2 * 52);
           set(shorts, hx, hy, hx + a1 * 48, hy + b1 * 48);
           set(shoe, ax - Math.cos(s) * 4, ay, ax + Math.cos(s) * 30, ay - Math.sin(s) * 30);
           return [ax, ay];
@@ -91,11 +100,11 @@
           const [a1, b1] = dir(a), ex = sx + a1 * UA, ey = sy + b1 * UA;
           const [a2, b2] = dir(a + e), wx = ex + a2 * FA, wy = ey + b2 * FA;
           set(seg[0], sx, sy, ex, ey); set(seg[1], ex, ey, wx, wy);
-          set(sleeve, sx, sy, sx + a1 * 34, sy + b1 * 34);
+          set(sleeve, sx, sy, sx + a1 * 26, sy + b1 * 26);
           return [wx, wy];
         };
-        const footB = leg(parts.backLeg, parts.backShorts, parts.backShoe, q.thighB, q.kneeB);
-        const footF = leg(parts.frontLeg, parts.frontShorts, parts.frontShoe, q.thighF, q.kneeF);
+        const footB = leg(parts.backLeg, parts.backShorts, parts.backShoe, q.thighB, q.kneeB, parts.backThigh, parts.backCalf);
+        const footF = leg(parts.frontLeg, parts.frontShorts, parts.frontShoe, q.thighF, q.kneeF, parts.frontThigh, parts.frontCalf);
         const handB = arm(parts.backArm, parts.backSleeve, q.armB, q.elbowB);
         const handF = arm(parts.frontArm, parts.frontSleeve, q.armF, q.elbowF);
         return { footB, footF, handB, handF, head: [cx, cy], shoulder: [sx, sy] };
@@ -115,18 +124,48 @@
   }
 
   /* ---------- shared backgrounds ---------- */
+  let uid = 0;
+  function defs(svg) {
+    const d = sv("defs", {}, svg);
+    const id = "f" + (++uid);
+    const blur = sv("filter", { id: id + "b", x: "-50%", y: "-50%", width: "200%", height: "200%" }, d);
+    sv("feGaussianBlur", { stdDeviation: 9 }, blur);
+    const haze = sv("filter", { id: id + "h", x: "-50%", y: "-50%", width: "200%", height: "200%" }, d);
+    sv("feGaussianBlur", { stdDeviation: 60 }, haze);
+    const grad = (name, stops) => {
+      const lg = sv("linearGradient", { id: id + name, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+      stops.forEach(([o, c]) => sv("stop", { offset: o, "stop-color": c }, lg));
+      return `url(#${id + name})`;
+    };
+    return { blur: `url(#${id}b)`, haze: `url(#${id}h)`, grad };
+  }
+  // Out-of-focus stadium crowd and lights (bokeh) instead of cartoon dots.
   function crowd(parent, y, rows, seed) {
-    const r = rand(seed), dots = [];
-    for (let row = 0; row < rows; row++) {
-      for (let x = 10 + (row % 2) * 18; x < VW; x += 36) {
-        dots.push(sv("circle", { cx: x, cy: y + row * 30, r: 11, fill: `hsl(${Math.floor(r() * 360)},45%,${30 + r() * 25}%)` }, parent));
-      }
+    const r = rand(seed), f = defs(parent.ownerSVGElement || parent), dots = [];
+    const g = sv("g", { filter: f.blur }, parent);
+    sv("rect", { x: -50, y: y - 60, width: VW + 100, height: rows * 34 + 90, fill: "#05070b", opacity: 0.9 }, g);
+    for (let i = 0; i < rows * 30; i++) {
+      const warm = r() < 0.5;
+      dots.push({ n: sv("circle", { cx: r() * VW, cy: y + r() * rows * 30, r: 6 + r() * 16,
+        fill: warm ? "#ffd8a8" : "#cfe3ff", opacity: 0.12 + r() * 0.35 }, g), k: r() * 10 });
     }
-    return (t) => dots.forEach((d, i) => d.setAttribute("transform", `translate(0 ${Math.sin(t * 9 + i * 1.7) > 0.85 ? -10 : 0})`));
+    return (t) => dots.forEach((d) => d.n.setAttribute("opacity", 0.12 + 0.3 * Math.abs(Math.sin(t * 1.3 + d.k))));
+  }
+  function haze(parent) {
+    const f = defs(parent.ownerSVGElement || parent);
+    const e = sv("ellipse", { cx: VW / 2, cy: 360, rx: 520, ry: 120, fill: "#ffffff", opacity: 0.08, filter: f.haze }, parent);
+    return (t) => e.setAttribute("cx", VW / 2 + Math.sin(t * 0.7) * 60);
   }
   function lights(parent) {
-    const beams = [120, 470, 820].map((x) => sv("path", { d: `M ${x - 30} 0 L ${x + 30} 0 L ${x + 200} 780 L ${x - 200} 780 Z`, fill: "#ffffff", opacity: 0.05 }, parent));
-    return (t) => beams.forEach((b, i) => b.setAttribute("opacity", 0.04 + 0.03 * Math.sin(t * 2 + i)));
+    const f = defs(parent);
+    const beams = [120, 470, 820].map((x) => sv("path", { d: `M ${x - 20} 0 L ${x + 20} 0 L ${x + 260} 780 L ${x - 260} 780 Z`, fill: "#ffffff", opacity: 0.06, filter: f.blur }, parent));
+    const flares = [120, 470, 820].map((x) => sv("circle", { cx: x, cy: 10, r: 46, fill: "#ffffff", opacity: 0.5, filter: f.blur }, parent));
+    const hz = haze(parent);
+    return (t) => {
+      beams.forEach((b, i) => b.setAttribute("opacity", 0.05 + 0.035 * Math.sin(t * 2 + i)));
+      flares.forEach((b, i) => b.setAttribute("r", 40 + 8 * Math.sin(t * 3 + i)));
+      hz(t);
+    };
   }
   function confetti(parent, seed, count = 60) {
     const r = rand(seed), bits = [];
@@ -161,8 +200,11 @@
     const bgLights = lights(svg);
     const crowdT = crowd(svg, 250, 4, 7);
     const pitch = p.ground === "pitch";
-    if (pitch) for (let i = 0; i < 6; i++) sv("rect", { x: 0, y: 360 + i * 70, width: VW, height: 70, fill: i % 2 ? "#15803d" : "#16a34a" }, svg);
-    else sv("rect", { x: 0, y: 360, width: VW, height: 420, fill: "#b4442f" }, svg);
+    const gf = defs(svg);
+    if (pitch) {
+      sv("rect", { x: 0, y: 360, width: VW, height: 420, fill: gf.grad("p", [[0, "#0b3d1f"], [1, "#061a0e"]]) }, svg);
+      for (let i = 0; i < 6; i++) sv("rect", { x: 0, y: 360 + i * 70, width: VW, height: 70, fill: "#ffffff", opacity: i % 2 ? 0.0 : 0.04 }, svg);
+    } else sv("rect", { x: 0, y: 360, width: VW, height: 420, fill: gf.grad("t", [[0, "#6b2417"], [1, "#2a0d08"]]) }, svg);
     const lanes = (pitch ? [700] : [430, 520, 610, 700]).map((y) => sv("line", { x1: -200, y1: y, x2: VW + 200, y2: y, stroke: "#fff", "stroke-width": 5, opacity: pitch ? 0.5 : 0.7 }, svg));
     const marks = [];
     for (let i = 0; i < (pitch ? 0 : 8); i++) marks.push(sv("rect", { y: 580, width: 60, height: 10, fill: "#fff", opacity: 0.85 }, svg));
@@ -170,6 +212,7 @@
     for (let i = 0; i < 6; i++) speedLines.push(sv("line", { y1: 200 + i * 40, y2: 200 + i * 40, stroke: "#fff", "stroke-width": 6, "stroke-linecap": "round", opacity: 0.35 }, svg));
     const tapeL = sv("line", { stroke: "#fff", "stroke-width": 8 }, svg), tapeR = sv("line", { stroke: "#fff", "stroke-width": 8 }, svg);
     const post = sv("rect", { width: 16, height: 300, y: 300, fill: "#e5e7eb" }, svg);
+    const ghosts = [figure(svg, p, { ghost: 0.12 }), figure(svg, p, { ghost: 0.22 })];
     const fig = figure(svg, p);
     const finish = p.finish !== false;
     const conf = finish ? confetti(svg, 11, 40) : null;
@@ -182,6 +225,7 @@
       speedLines.forEach((s, i) => { const x = ((i * 190 - l * 1400) % 1200 + 1200) % 1200 - 150; s.setAttribute("x1", x); s.setAttribute("x2", x + 120 + (i % 3) * 40); });
       const q = runPose(phase);
       const hy = 450 - 14 * Math.abs(Math.cos(phase));
+      ghosts.forEach((gh, i) => { const ph = phase - (2 - i) * 0.35; gh.pose(430 - (2 - i) * 46, 450 - 14 * Math.abs(Math.cos(ph)), runPose(ph)); });
       fig.pose(430, hy, q);
       // finish line arrives at 1.6 s and breaks
       const fx = finish ? lerp(VW + 120, 520, ease((l - 0.6) / 1.0)) : -999;
@@ -203,7 +247,9 @@
     const svg = canvas();
     const bgLights = lights(svg);
     const crowdT = crowd(svg, 160, 4, 3);
-    for (let i = 0; i < 6; i++) sv("rect", { x: 0, y: 300 + i * 80, width: VW, height: 80, fill: i % 2 ? "#15803d" : "#16a34a" }, svg);
+    const gf = defs(svg);
+    sv("rect", { x: 0, y: 300, width: VW, height: 480, fill: gf.grad("p", [[0, "#0b3d1f"], [1, "#061a0e"]]) }, svg);
+    for (let i = 0; i < 6; i++) sv("rect", { x: 0, y: 300 + i * 80, width: VW, height: 80, fill: "#ffffff", opacity: i % 2 ? 0 : 0.04 }, svg);
     sv("line", { x1: 0, y1: 690, x2: VW, y2: 690, stroke: "#fff", "stroke-width": 4, opacity: 0.5 }, svg);
     // goal (right)
     const goal = sv("g", {}, svg);
@@ -239,8 +285,9 @@
     const svg = canvas();
     const bgLights = lights(svg);
     crowd(svg, 160, 3, 9);
-    sv("rect", { x: 0, y: 620, width: VW, height: 160, fill: "#c2853f" }, svg);
-    for (let i = 0; i < 12; i++) sv("line", { x1: i * 80, y1: 620, x2: i * 80 - 40, y2: 780, stroke: "#a86f31", "stroke-width": 4 }, svg);
+    const gf = defs(svg);
+    sv("rect", { x: 0, y: 620, width: VW, height: 160, fill: gf.grad("c", [[0, "#7a4a1d"], [1, "#2b1708"]]) }, svg);
+    for (let i = 0; i < 12; i++) sv("line", { x1: i * 80, y1: 620, x2: i * 80 - 40, y2: 780, stroke: "#000", "stroke-width": 3, opacity: 0.25 }, svg);
     sv("rect", { x: 860, y: 140, width: 18, height: 480, fill: "#9ca3af" }, svg);
     sv("rect", { x: 770, y: 150, width: 100, height: 150, fill: "#fff", stroke: "#ef4444", "stroke-width": 8 }, svg);
     const rim = sv("ellipse", { cx: 735, cy: 270, rx: 52, ry: 10, fill: "none", stroke: "#f97316", "stroke-width": 8 }, svg);
@@ -284,8 +331,9 @@
   SCENES.lifter = function (p) {
     const svg = canvas();
     const bgLights = lights(svg);
-    sv("rect", { x: 0, y: 640, width: VW, height: 140, fill: "#1f2937" }, svg);
-    sv("rect", { x: 180, y: 620, width: 580, height: 24, rx: 6, fill: "#7c4a1e" }, svg);
+    const gf = defs(svg);
+    sv("rect", { x: 0, y: 640, width: VW, height: 140, fill: gf.grad("g", [[0, "#1f2937"], [1, "#05070a"]]) }, svg);
+    sv("rect", { x: 180, y: 620, width: 580, height: 24, rx: 6, fill: "#3b2410" }, svg);
     const fig = figure(svg, p);
     const bar = sv("g", {}, svg);
     sv("line", { x1: -230, y1: 0, x2: 230, y2: 0, stroke: "#d1d5db", "stroke-width": 12, "stroke-linecap": "round" }, bar);
@@ -314,8 +362,9 @@
     const svg = canvas();
     const bgLights = lights(svg);
     const crowdT = crowd(svg, 170, 4, 21);
-    sv("rect", { x: 290, y: 600, width: 360, height: 180, fill: "#e5e7eb" }, svg);
-    sv("text", { x: 470, y: 715, fill: "#111827", "font-family": "Display, sans-serif", "font-weight": 900, "font-size": 96, "text-anchor": "middle" }, svg).textContent = "1";
+    const gf = defs(svg);
+    sv("rect", { x: 290, y: 600, width: 360, height: 180, fill: gf.grad("d", [[0, "#cbd5e1"], [1, "#334155"]]) }, svg);
+    sv("text", { x: 470, y: 715, fill: "#0f172a", "font-family": "Display, sans-serif", "font-weight": 900, "font-size": 96, "text-anchor": "middle" }, svg).textContent = "1";
     const fig = figure(svg, p);
     const cup = sv("g", {}, svg);
     sv("path", { d: "M -60 -150 L 60 -150 L 48 -70 Q 0 -20 -48 -70 Z", fill: "#f5c518" }, cup);
