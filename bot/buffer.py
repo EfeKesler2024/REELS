@@ -79,23 +79,27 @@ CREATE = """mutation Create($input: CreatePostInput!) {
 }"""
 
 
-def post_input(channel, text, asset_id):
+def post_input(channel, text, asset_id, thumbnail_ms=None):
     metadata = {}
+    video = {"id": asset_id}
+    if thumbnail_ms is not None:
+        # Cover = the frame at this offset (Instagram / TikTok); our designed cover is baked in there.
+        video["metadata"] = {"thumbnailOffset": int(thumbnail_ms)}
     if channel["service"] == "instagram":
         metadata["instagram"] = {"type": "reel", "shouldShareToFeed": True}
     elif channel["service"] == "tiktok":
         # We promote our own app in the middle of the video: disclose it as "Your brand".
         metadata["tiktok"] = {"isBrandOrganic": True}
     return {"channelId": channel["id"], "text": text, "schedulingType": "automatic", "mode": "shareNow",
-            "needsApproval": False, "assets": [{"video": {"id": asset_id}}], "metadata": metadata}
+            "needsApproval": False, "assets": [{"video": video}], "metadata": metadata}
 
 
-def publish(channel, text, asset_id, session=requests, attempts=6, pause=20):
+def publish(channel, text, asset_id, session=requests, attempts=6, pause=20, thumbnail_ms=None):
     """Share now on one channel. Retries while the uploaded video is still processing."""
     last = None
     for attempt in range(attempts):
         try:
-            result = gql(CREATE, {"input": post_input(channel, text, asset_id)}, session=session)["createPost"]
+            result = gql(CREATE, {"input": post_input(channel, text, asset_id, thumbnail_ms)}, session=session)["createPost"]
             if result.get("__typename") == "PostActionSuccess":
                 post_id = (result.get("post") or {}).get("id")
                 log.info("Buffer: shared on %s (%s), post %s", channel["service"], channel["name"], post_id)

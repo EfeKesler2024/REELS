@@ -265,3 +265,18 @@ class BufferTest(unittest.TestCase):
             self.assertEqual(inp["metadata"], {"tiktok": {"isBrandOrganic": True}})
             ig = buffer.post_input({"id": "c3", "service": "instagram", "name": "ig"}, "t", "a")
             self.assertEqual(ig["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True})
+
+
+class CoverTest(unittest.TestCase):
+    def test_cover_text_and_highlight(self):
+        from bot import cover
+        self.assertEqual(cover.cover_text({"hook": {"en": "A *b*", "tr": "x"}}), ("A *b*", "x"))
+        self.assertEqual(cover.cover_text({"hook": {"en": "h", "tr": "t"}, "cover": {"en": "C", "tr": "K"}}), ("C", "K"))
+        self.assertEqual(cover._words("Could *you* run"), [("COULD", False), ("YOU", True), ("RUN", False)])
+        self.assertEqual(cover._words("no stars")[-1], ("STARS", True))
+
+    def test_thumbnail_offset_in_post(self):
+        from bot import buffer
+        video = buffer.post_input({"id": "c", "service": "tiktok"}, "t", "a", 50)["assets"][0]["video"]
+        self.assertEqual(video["metadata"], {"thumbnailOffset": 50})
+        self.assertNotIn("metadata", buffer.post_input({"id": "c", "service": "tiktok"}, "t", "a")["assets"][0]["video"])

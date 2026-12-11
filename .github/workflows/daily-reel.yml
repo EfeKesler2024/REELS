@@ -85,6 +85,7 @@ jobs:
             out/reel.mp4
             out/caption.txt
             out/script.json
+            out/cover.jpg
           if-no-files-found: ignore
           retention-days: 14
 

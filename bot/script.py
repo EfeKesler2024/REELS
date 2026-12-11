@@ -50,13 +50,14 @@ SCHEMA = {
     "properties": {
         "topic": {"type": "string"},
         "hook": SCENE_LINE,
+        "cover": LINE,
         "beats": {"type": "array", "items": SCENE_LINE, "minItems": 4, "maxItems": 4},
         "bridge": LINE,
         "caption_en": {"type": "string"},
         "caption_tr": {"type": "string"},
         "hashtags": {"type": "array", "items": {"type": "string"}, "minItems": 5, "maxItems": 12},
     },
-    "required": ["topic", "hook", "beats", "bridge",
+    "required": ["topic", "hook", "cover", "beats", "bridge",
                  "caption_en", "caption_tr", "hashtags"],
 }
 
@@ -75,7 +76,10 @@ It must feel like a normal, watchable sports/fitness video, not an ad.
    Example: "Pros track everything. I use {app} for that."
 5. caption_en: 1-2 engaging sentences + a question to drive comments.
    caption_tr: the same caption in natural Turkish.
-6. hashtags: 5-12 lowercase hashtags without '#', trending + fitness mix.
+6. cover: the thumbnail text (max 5 words) that makes people tap: a curiosity question or a bold
+   claim that the video answers, e.g. "Could *you* run this fast?", "Why nobody *stops* him". It must
+   be true to the video (no clickbait the video doesn't pay off). cover.tr: natural Turkish.
+7. hashtags: 5-12 lowercase hashtags without '#', trending + fitness mix.
 Every "tr" field is a natural Turkish translation of its "en" field (used as subtitles).
 Wrap 1-3 key words of each "en" line in *asterisks* to highlight them.
 scene (hook and every beat): what the cartoon shows while that line is on screen.
@@ -130,7 +134,7 @@ def pick_feature(history, available):
 
 
 def validate(data):
-    missing = [key for key in SCHEMA["required"] if key not in data]
+    missing = [key for key in SCHEMA["required"] if key not in data and key != "cover"]  # cover is optional
     if missing:
         raise ValueError(f"Script is missing: {', '.join(missing)}")
     if len(data["beats"]) != 4:

@@ -6,7 +6,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-from . import buffer, config, instagram, render, script, tiktok, trends
+from . import buffer, config, cover, instagram, render, script, tiktok, trends
 
 log = logging.getLogger("reels-bot")
 
@@ -89,6 +89,8 @@ def run():
     music = render.pick_music(recent_music)
     video = render.render(data, out / "work", out / "reel.mp4", music)
     log.info("Rendered %s (music: %s)", video, music.name if music else "none")
+    has_cover = cover.add_cover(video, data, out / "cover_work") is not None
+    thumbnail_ms = cover.THUMBNAIL_OFFSET_MS if has_cover else None
 
     entry = {"date": today, "topic": data["topic"],
              "feature": data["feature"], "palette": data.get("palette"), "music": music.name if music else None, "posted": []}
@@ -128,7 +130,7 @@ def run():
     failures = []
     for channel in buffer_targets:
         try:
-            buffer.publish(channel, caption, asset_id)
+            buffer.publish(channel, caption, asset_id, thumbnail_ms=thumbnail_ms)
             entry["posted"].append(f"{channel['service']}:buffer")
         except Exception as error:  # keep going with the other channels
             failures.append(f"{channel['service']} (buffer): {error}")
