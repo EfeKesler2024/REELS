@@ -1,4 +1,4 @@
-Uygulama özelliklerinin temsili klipleri (Remotion). Fontlar için önce:
+Uygulama özelliklerinin temsili klipleri (Remotion, İngilizce arayüz). calorie_photo.html: kalori fotoğrafı klibi (tarayıcıda renderAt(t) ile kare kare kaydedilir). Fontlar için önce:
   mkdir -p public && cp ../../assets/fonts/Inter-Medium.otf ../../assets/fonts/InterDisplay-*.otf public/
 Kurulum ve çıktı:
   npm install

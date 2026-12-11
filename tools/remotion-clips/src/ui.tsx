@@ -25,11 +25,11 @@ export const Screen: React.FC<{ title: string; tab: number; children: React.Reac
     </div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 110, bottom: 120 }}>{children}</div>
     <TabBar active={tab} />
-    <div style={{ position: "absolute", right: 30, bottom: 130, font: "500 22px Inter", color: "#a3a3a3" }}>Temsili görüntü</div>
+    <div style={{ position: "absolute", right: 30, bottom: 130, font: "500 22px Inter", color: "#a3a3a3" }}>Illustrative footage</div>
   </AbsoluteFill>
 );
 
-const TABS = ["Ana Sayfa", "Egzersiz", "AI Koç", "İstatistik", "Profil"];
+const TABS = ["Home", "Workout", "AI Coach", "Stats", "Profile"];
 const ICONS = ["⌂", "⇆", "✦", "▮▮", "●"];
 const TabBar: React.FC<{ active: number }> = ({ active }) => (
   <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 120, background: C.card, borderTop: `1px solid ${C.line}`,
