@@ -1,0 +1,5 @@
+[
+  {"name": "test_strike", "seed": 11, "prompt": "a footballer in a plain white kit with number 10 seen from behind, striking the ball with a powerful volley in a packed night stadium, floodlights flaring, ball flying toward the goal, motion blur, crowd as colorful bokeh"},
+  {"name": "test_celebration", "seed": 12, "prompt": "two footballers in plain white kits celebrating a goal with arms raised, seen from behind and the side, faces not visible, confetti and camera flashes in a night stadium"},
+  {"name": "test_scoreboard", "seed": 13, "prompt": "empty football stadium big screen glowing at night above the stands, dramatic floodlights, mist, green pitch below, cinematic wide shot"}
+]
