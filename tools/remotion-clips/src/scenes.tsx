@@ -119,45 +119,86 @@ export const AiCoach: React.FC = () => {
   );
 };
 
+/* Program generation, complete flow (6.8 s): goal -> days -> place -> AI builds -> full plan -> save. */
+const Step: React.FC<{ f: number; from: number; to: number; n: number; q: string; options: string[]; pick: number; pickAt: number }> = ({ f, from, to, n, q, options, pick, pickAt }) => {
+  const enter = ease(f, from, from + 8), leave = ease(f, to - 8, to);
+  if (f < from - 1 || f > to + 1) return null;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: enter * (1 - leave), transform: `translateX(${(1 - enter) * 120 - leave * 120}px)` }}>
+      <div style={{ display: "flex", gap: 10, margin: "14px 34px 0" }}>
+        {[1, 2, 3].map((k) => <div key={k} style={{ flex: 1, height: 10, borderRadius: 5, background: k <= n ? C.ink : "#ddd" }} />)}
+      </div>
+      <div style={{ margin: "40px 34px 0", font: "500 26px Inter", color: C.sub }}>Step {n} of 3</div>
+      <div style={{ margin: "10px 34px 34px", font: "900 50px Inter", lineHeight: 1.1 }}>{q}</div>
+      {options.map((o, i) => {
+        const on = i === pick && f >= pickAt;
+        const pp = usePopAt(f, from + 4 + i * 3);
+        return (
+          <div key={o} style={{ height: 104, borderRadius: 26, margin: "0 34px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 32px",
+            font: "700 34px Inter", background: on ? C.ink : C.card, color: on ? "#fff" : C.ink, boxShadow: "0 6px 28px rgba(0,0,0,.05)",
+            opacity: pp, transform: `translateY(${(1 - pp) * 30}px) scale(${on && f < pickAt + 5 ? 0.97 : 1})` }}>
+            <span>{o}</span><span style={{ font: "900 34px Inter" }}>{on ? "✓" : ""}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+const usePopAt = (f: number, at: number) => ease(f, at, at + 8);
+
 export const Program: React.FC = () => {
   const f = useCurrentFrame();
-  const stage = f < 22 ? 0 : f < 42 ? 1 : 2;
-  const prog = ease(f, 22, 42);
-  const days = [["Day 1 · Upper body", "Bench press 4×8 · Row 3×10"], ["Day 2 · Lower body", "Squat 4×6 · Lunge 3×10"],
-    ["Day 3 · Cardio + core", "Run 25 min · Plank 3×45 s"], ["Day 4 · Full body", "Deadlift 3×5 · Push-ups 3×12"]];
+  const gen = f >= 112 && f < 152;
+  const res = f >= 150;
+  const bar = ease(f, 114, 148);
+  const msgs = ["Analyzing your goal…", "Balancing muscle groups…", "Building your week…"];
+  const msg = msgs[Math.min(2, Math.floor((f - 112) / 13))];
+  const days = [["Day 2 · Lower body", "Squat 4×6 · Romanian deadlift 3×8 · Lunges 3×10"], ["Day 3 · Push", "Overhead press 4×8 · Dips 3×10 · Lateral raise 3×12"],
+    ["Day 4 · Pull + core", "Deadlift 3×5 · Pull-ups 3×8 · Plank 3×45 s"]];
+  const day1 = ["Bench press 4×8", "Incline dumbbell press 3×10", "Barbell row 4×10", "Lat pulldown 3×12", "Biceps curl 3×12"];
+  const press = f > 186 && f < 192 ? 1 : 0;
   return (
-    <Screen title="Create program" tab={2}>
-      {stage === 0 && (
-        <div style={{ margin: "20px 34px" }}>
-          <div style={{ font: "900 46px Inter", marginBottom: 30 }}>How many days a week can you train?</div>
-          {["2 days", "3 days", "4 days", "5 days"].map((d, i) => (
-            <div key={d} style={{ height: 96, borderRadius: 24, marginBottom: 16, display: "flex", alignItems: "center", padding: "0 30px", font: "700 32px Inter",
-              background: i === 2 && f > 8 ? C.ink : C.card, color: i === 2 && f > 8 ? "#fff" : C.ink }}>{d}</div>
-          ))}
+    <Screen title={res ? "Your program" : "Create program"} tab={2}>
+      <Step f={f} from={0} to={40} n={1} q="What's your goal?" options={["Build muscle", "Lose fat", "Get stronger", "Improve endurance"]} pick={0} pickAt={16} />
+      <Step f={f} from={38} to={76} n={2} q="How many days a week?" options={["2 days", "3 days", "4 days", "5 days"]} pick={2} pickAt={54} />
+      <Step f={f} from={74} to={114} n={3} q="Where do you train?" options={["Gym", "Home", "Dumbbells only"]} pick={0} pickAt={90} />
+      {gen && (
+        <div style={{ position: "absolute", inset: 0, textAlign: "center", paddingTop: 300, opacity: ease(f, 112, 118) * (1 - ease(f, 146, 152)) }}>
+          <div style={{ font: "900 130px Inter", transform: `rotate(${f * 12}deg) scale(${1 + 0.08 * Math.sin(f / 3)})`, display: "inline-block" }}>✦</div>
+          <div style={{ font: "700 40px Inter", marginTop: 34 }}>{msg}</div>
+          <div style={{ margin: "34px 120px 0" }}><Bar value={bar} /></div>
+          <div style={{ font: "500 26px Inter", color: C.sub, marginTop: 18 }}>{Math.round(bar * 100)}%</div>
         </div>
       )}
-      {stage === 1 && (
-        <div style={{ textAlign: "center", marginTop: 260 }}>
-          <div style={{ font: "900 120px Inter", transform: `rotate(${f * 12}deg)`, display: "inline-block" }}>✦</div>
-          <div style={{ font: "700 40px Inter", marginTop: 30 }}>Building your program…</div>
-          <div style={{ margin: "30px 120px 0" }}><Bar value={prog} /></div>
-        </div>
-      )}
-      {stage === 2 && (
-        <div>
-          <Card style={{ marginTop: 10 }}>
-            <div style={{ font: "900 40px Inter" }}>✦ Strength & Conditioning</div>
-            <div style={{ font: "500 26px Inter", color: C.sub, marginTop: 8 }}>4 days / week · 50 min · Gym</div>
+      {res && (
+        <div style={{ position: "absolute", inset: 0 }}>
+          <Card style={{ marginTop: 10, padding: 28, opacity: ease(f, 150, 158), transform: `translateY(${(1 - ease(f, 150, 158)) * 40}px)` }}>
+            <div style={{ font: "900 40px Inter" }}>✦ Muscle Building Plan</div>
+            <div style={{ font: "500 26px Inter", color: C.sub, marginTop: 8 }}>4 days / week · 60 min · Gym · Intermediate</div>
+          </Card>
+          <Card style={{ marginTop: 16, padding: 26, opacity: ease(f, 154, 162), transform: `translateY(${(1 - ease(f, 154, 162)) * 40}px)` }}>
+            <div style={{ display: "flex", justifyContent: "space-between", font: "700 32px Inter" }}><span>Day 1 · Upper body</span><span style={{ color: C.sub }}>▾</span></div>
+            {day1.map((e, i) => {
+              const p = ease(f, 158 + i * 3, 164 + i * 3);
+              return (
+                <div key={e} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14, font: "500 28px Inter", opacity: p, transform: `translateX(${(1 - p) * 30}px)` }}>
+                  <div style={{ width: 34, height: 34, borderRadius: 17, background: C.green, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", font: "900 20px Inter" }}>✓</div>
+                  {e}
+                </div>
+              );
+            })}
           </Card>
           {days.map(([t, d], i) => {
-            const p = ease(f, 44 + i * 5, 54 + i * 5);
+            const p = ease(f, 166 + i * 4, 174 + i * 4);
             return (
-              <Card key={t} style={{ marginTop: 16, padding: 26, opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
-                <div style={{ font: "700 32px Inter" }}>{t}</div>
-                <div style={{ font: "500 26px Inter", color: C.sub, marginTop: 6 }}>{d}</div>
+              <Card key={t} style={{ marginTop: 14, padding: 24, opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
+                <div style={{ font: "700 30px Inter" }}>{t}</div>
+                <div style={{ font: "500 24px Inter", color: C.sub, marginTop: 6 }}>{d}</div>
               </Card>
             );
           })}
+          <Button label="Save program" pressed={press} style={{ marginTop: 20, opacity: ease(f, 178, 184) }} />
+          <Toast text="✓ Program saved · starts Monday" at={190} />
         </div>
       )}
     </Screen>

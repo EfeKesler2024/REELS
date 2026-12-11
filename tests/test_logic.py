@@ -208,7 +208,13 @@ class SpecTests(unittest.TestCase):
         self.assertEqual((bad["cast"][0]["action"], bad["cast"][0]["kit"], bad["cast"][0]["hair"], bad["cast"][0]["outfit"]),
                          ("talk", "#2563eb", "short", "jersey"))
         self.assertEqual(spec["beats"][1]["scene"]["cast"][0]["action"], "talk")  # missing scene -> default
+
         self.assertIn(spec["palette"], render.PALETTES)
         self.assertEqual(spec["feature_title"], config.FEATURES["stats"])
         self.assertEqual(spec["app_clip"], "app/stats.mp4")
         self.assertIsNone(spec["music"])
+
+    def test_longer_feature_clip_extends_the_video(self):
+        from bot import render
+        self.assertEqual(render.video_length(3.2), 30)
+        self.assertAlmostEqual(render.video_length(6.8), 33.5)

@@ -9,7 +9,7 @@ export const Root: React.FC = () => (
     <Composition id="meal-log" component={MealLog} {...common} />
     <Composition id="workout-log" component={WorkoutLog} {...common} />
     <Composition id="ai-coach" component={AiCoach} {...common} />
-    <Composition id="program" component={Program} {...common} />
+    <Composition id="program" component={Program} {...common} durationInFrames={204} />
     <Composition id="stats" component={Stats} {...common} />
   </>
 );

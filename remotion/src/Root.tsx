@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { CartoonReel } from "./cartoon/CartoonReel";
-import { FPS, H, ReelProps, TOTAL, W } from "./lib";
+import { FPS, H, ReelProps, TOTAL, W, timeline } from "./lib";
 
 // Example props for previews; the bot passes real ones with --props.
 const blue = { kit: "#1d4ed8", kit2: "#ffffff", hair: "short", outfit: "jersey" };
@@ -33,5 +33,6 @@ const sample: ReelProps = {
 
 export const Root: React.FC = () => (
   <Composition id="Reel" component={CartoonReel as unknown as React.FC<Record<string, unknown>>} durationInFrames={TOTAL * FPS} fps={FPS} width={W} height={H}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.round(timeline((props as unknown as ReelProps).app_clip_seconds).total * FPS) })}
     defaultProps={sample as unknown as Record<string, unknown>} />
 );

@@ -61,15 +61,24 @@ export type ReelProps = {
   logo: string | null; // e.g. "app/logo.png"
   music: string | null; // e.g. "music/track.mp3"
   music_offset: number; // seconds into the track
+  app_clip_seconds?: number; // length of the feature clip
 };
 
-// Timeline (seconds): the ad sits in the middle, the video ends on the story
-export const SLOTS = [
-  { id: "hook", start: 0, end: 4.5 },
-  { id: "beat0", start: 4.5, end: 8.5 },
-  { id: "beat1", start: 8.5, end: 12.5 },
-  { id: "app", start: 12.5, end: 18.5 },
-  { id: "beat2", start: 18.5, end: 24 },
-  { id: "beat3", start: 24, end: 30 },
-] as const;
-export const BRAND_AT = 3.9; // inside the app moment: feature clip first, then the brand card
+// Timeline (seconds): the ad sits in the middle, the video ends on the story. The app moment
+// grows when the feature clip is longer than 3.3 s (e.g. the full program-builder flow).
+export function timeline(clipSeconds?: number) {
+  const brandAt = Math.max(3.9, 0.6 + (clipSeconds || 3.2));
+  const app = brandAt + 2.1;
+  const a = 12.5, b = a + app;
+  const slots = [
+    { id: "hook", start: 0, end: 4.5 },
+    { id: "beat0", start: 4.5, end: 8.5 },
+    { id: "beat1", start: 8.5, end: a },
+    { id: "app", start: a, end: b },
+    { id: "beat2", start: b, end: b + 5.5 },
+    { id: "beat3", start: b + 5.5, end: b + 11.5 },
+  ];
+  return { slots, brandAt, total: b + 11.5 };
+}
+export const SLOTS = timeline().slots;
+export const BRAND_AT = timeline().brandAt;

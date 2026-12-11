@@ -56,6 +56,11 @@ def track_length(path):
         return 0.0
 
 
+def video_length(clip_seconds=None):
+    """Total length: 30 s, longer when the feature clip needs more than 3.3 s (mirrors lib.ts timeline)."""
+    return TOTAL + max(0.0, 0.6 + (clip_seconds or 3.2) - 3.9)
+
+
 def music_offset(length, video_length=None, start=None):
     """Seconds to skip into the track: MUSIC_START, pulled back so the music lasts the whole video."""
     start = config.MUSIC_START if start is None else start
@@ -101,7 +106,7 @@ def _asset_path(path):
     return Path(path).resolve().relative_to(config.ASSETS.resolve()).as_posix() if path else None
 
 
-def build_spec(script, has_app_clip=None, today=None, clip=None, music=None, offset=0.0):
+def build_spec(script, has_app_clip=None, today=None, clip=None, music=None, offset=0.0, clip_seconds=None):
     today = today or dt.date.today()
     palette = script.get("palette")
     if palette not in PALETTES:
@@ -121,6 +126,7 @@ def build_spec(script, has_app_clip=None, today=None, clip=None, music=None, off
         "logo": _asset_path(logo) if logo.exists() else None,
         "music": _asset_path(music),
         "music_offset": round(float(offset), 2),
+        "app_clip_seconds": round(float(clip_seconds or 3.2), 2),
     }
 
 
@@ -128,8 +134,9 @@ def render(script, workdir, out_path, music=None):
     workdir, out_path = Path(workdir), Path(out_path).resolve()
     workdir.mkdir(parents=True, exist_ok=True)
     clip = app_clip_for(script["feature"])
-    offset = music_offset(track_length(music)) if music else 0.0
-    spec = build_spec(script, clip=clip, music=music, offset=offset)
+    clip_seconds = (track_length(clip) or 3.2) if clip else 3.2
+    offset = music_offset(track_length(music), video_length(clip_seconds)) if music else 0.0
+    spec = build_spec(script, clip=clip, music=music, offset=offset, clip_seconds=clip_seconds)
     props = (workdir / "props.json").resolve()
     props.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
     if music:

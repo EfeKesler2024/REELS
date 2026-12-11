@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { BRAND_AT, Line, ReelProps, SLOTS, Scene, clamp, easeBack, easeOut, plain } from "../lib";
+import { Line, ReelProps, Scene, clamp, easeBack, easeOut, plain, timeline } from "../lib";
 import { ACTIONS, Action, CastMember, Character, HAIRS, OUTFITS } from "./character";
 import { Burst, INK } from "./kit";
 import { SETS, SetBack, SetFront, SetName, spots } from "./sets";
@@ -108,7 +108,7 @@ const StoryScene: React.FC<{ line: Line; dur: number; seed: number }> = ({ line,
 };
 
 /* ---------- app moment ---------- */
-const AppMoment: React.FC<{ props: ReelProps; host: CastMember }> = ({ props, host }) => {
+const AppMoment: React.FC<{ props: ReelProps; host: CastMember; BRAND_AT: number }> = ({ props, host, BRAND_AT }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -116,7 +116,7 @@ const AppMoment: React.FC<{ props: ReelProps; host: CastMember }> = ({ props, ho
   const away = easeOut((t - BRAND_AT) / 0.3);
   const b = t - BRAND_AT;
   const clipFrom = Math.round(0.6 * fps), clipTo = Math.round(BRAND_AT * fps);
-  const SW = 400, SH = 784, SX = 340, SY = 500;
+  const SW = 580, SH = 1136, SX = 250, SY = 290; // big and straight so the app screen is readable
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
@@ -126,19 +126,19 @@ const AppMoment: React.FC<{ props: ReelProps; host: CastMember }> = ({ props, ho
       </svg>
       {b < 0.3 ? (
         <>
-          <div style={{ position: "absolute", left: SX - 24, top: SY - 24, width: SW + 48, height: SH + 48, borderRadius: 64, background: "#111827", border: `14px solid ${INK}`,
-            boxShadow: `16px 16px 0 ${INK}`, boxSizing: "border-box", transform: `translateY(${(1 - clamp(pop, 0, 2)) * 1200 + away * 1500}px) rotate(-3deg)` }} />
+          <div style={{ position: "absolute", left: SX - 22, top: SY - 22, width: SW + 44, height: SH + 44, borderRadius: 70, background: "#111827", border: `14px solid ${INK}`,
+            boxShadow: `16px 16px 0 ${INK}`, boxSizing: "border-box", transform: `translateY(${(1 - clamp(pop, 0, 2)) * 1400 + away * 1700}px)` }} />
           <div style={{ position: "absolute", left: SX, top: SY, width: SW, height: SH, borderRadius: 26, overflow: "hidden", background: "#000",
-            transform: `translateY(${(1 - clamp(pop, 0, 2)) * 1200 + away * 1500}px) rotate(-3deg)` }}>
+            transform: `translateY(${(1 - clamp(pop, 0, 2)) * 1400 + away * 1700}px)` }}>
             {props.app_clip ? (
               <Sequence from={clipFrom} durationInFrames={clipTo - clipFrom} layout="none">
                 <OffthreadVideo src={staticFile(props.app_clip)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </Sequence>
             ) : null}
           </div>
-          <div style={{ position: "absolute", left: 50, right: 50, top: SY + SH + 60, textAlign: "center", opacity: clamp((t - 0.7) / 0.3) * (1 - away) }}>
-            <div style={{ font: "900 58px Display", color: YELLOW, WebkitTextStroke: `12px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.1, textTransform: "uppercase" }}>{props.feature_title.en}</div>
-            <div style={{ font: "700 42px Display", color: "#fff", WebkitTextStroke: `9px ${INK}`, paintOrder: "stroke fill", marginTop: 10 }}>{props.feature_title.tr}</div>
+          <div style={{ position: "absolute", left: 50, right: 50, top: SY + SH + 44, textAlign: "center", opacity: clamp((t - 0.7) / 0.3) * (1 - away) }}>
+            <div style={{ font: "900 46px Display", color: YELLOW, WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill", lineHeight: 1.1, textTransform: "uppercase" }}>{props.feature_title.en}</div>
+            <div style={{ font: "700 36px Display", color: "#fff", WebkitTextStroke: `8px ${INK}`, paintOrder: "stroke fill", marginTop: 6 }}>{props.feature_title.tr}</div>
           </div>
         </>
       ) : null}
@@ -155,7 +155,7 @@ const AppMoment: React.FC<{ props: ReelProps; host: CastMember }> = ({ props, ho
           <div style={{ marginTop: 26, font: "700 44px Display", color: INK, opacity: clamp((b - 0.4) / 0.25) }}>{props.store.tr}</div>
         </div>
       ) : null}
-      {b < 0.3 ? <Headline text={props.bridge.en} t={t} top={90} maxH={300} maxSize={84} /> : null}
+      {b < 0.3 ? <Headline text={props.bridge.en} t={t} top={40} maxH={220} maxSize={66} /> : null}
       <Subtitle text={b < 0 ? props.bridge.tr : ""} t={t} />
     </AbsoluteFill>
   );
@@ -171,12 +171,13 @@ export const CartoonReel: React.FC<ReelProps> = (props) => {
   const { fps, durationInFrames } = useVideoConfig();
   const lines: Record<string, Line> = { hook: props.hook, beat0: props.beats[0], beat1: props.beats[1], beat2: props.beats[2], beat3: props.beats[3] };
   const host = cleanScene(props.hook.scene).cast[0];
+  const tl = timeline(props.app_clip_seconds);
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <style>{fonts}</style>
-      {SLOTS.map((s, i) => (
+      {tl.slots.map((s, i) => (
         <Sequence key={s.id} from={Math.round(s.start * fps)} durationInFrames={Math.round((s.end - s.start) * fps)}>
-          {s.id === "app" ? <AppMoment props={props} host={host} /> : <StoryScene line={lines[s.id]} dur={s.end - s.start} seed={i * 3} />}
+          {s.id === "app" ? <AppMoment props={props} host={host} BRAND_AT={tl.brandAt} /> : <StoryScene line={lines[s.id]} dur={s.end - s.start} seed={i * 3} />}
           {i > 0 ? <Flash /> : null}
         </Sequence>
       ))}
