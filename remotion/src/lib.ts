@@ -3,7 +3,7 @@ import { Easing, interpolate } from "remotion";
 export const W = 1080;
 export const H = 1920;
 export const FPS = 30;
-export const TOTAL = 25;
+export const TOTAL = 30;
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const easeOut = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -45,7 +45,9 @@ export const PALETTES: Record<string, { bg1: string; bg2: string; accent: string
 
 export const SUB = "#ffe14d";
 
-export type Line = { en: string; tr: string; visual?: Record<string, any> | null };
+export type CastSpec = { action: string; kit: string; kit2: string; number?: string; hair: string; outfit: string };
+export type Scene = { set: string; cast: CastSpec[]; badge?: string; score?: string };
+export type Line = { en: string; tr: string; scene?: Scene | null };
 export type ReelProps = {
   palette: string;
   topic: string;
@@ -61,14 +63,13 @@ export type ReelProps = {
   music_offset: number; // seconds into the track
 };
 
-// Timeline (seconds)
+// Timeline (seconds): the ad sits in the middle, the video ends on the story
 export const SLOTS = [
-  { id: "hook", start: 0, end: 4 },
-  { id: "beat0", start: 4, end: 7.5 },
-  { id: "beat1", start: 7.5, end: 11 },
-  { id: "app", start: 11, end: 16 },
-  { id: "beat2", start: 16, end: 20 },
-  { id: "beat3", start: 20, end: 25 },
+  { id: "hook", start: 0, end: 4.5 },
+  { id: "beat0", start: 4.5, end: 8.5 },
+  { id: "beat1", start: 8.5, end: 12.5 },
+  { id: "app", start: 12.5, end: 18.5 },
+  { id: "beat2", start: 18.5, end: 24 },
+  { id: "beat3", start: 24, end: 30 },
 ] as const;
-export const BRAND_AT = 3.2; // inside the app moment: clip first, then the brand card
-export const SCREEN = { x: 360, y: 560, w: 360, h: 780 };
+export const BRAND_AT = 3.9; // inside the app moment: feature clip first, then the brand card

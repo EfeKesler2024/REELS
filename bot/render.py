@@ -1,8 +1,10 @@
 """Render the reel with Remotion (remotion/ folder): the whole video, including the app clip,
 the brand card and the music, is one Remotion composition fed with today's script as props.
+Style: thumbnail-like cartoon (round white heads, bold outlines); every line carries a scene
+(set + up to 3 cast members with an action) drawn by remotion/src/cartoon.
 
-Timeline (seconds): 0-4 hook · 4-11 beats 1-2 · 11-16 app moment (feature clip, then
-"FitnessTracker – Now on Google Play Store") · 16-25 beats 3-4: the video ends on the story.
+Timeline (seconds): 0-4.5 hook · 4.5-12.5 beats 1-2 · 12.5-18.5 app moment (feature clip, then
+"FitnessTracker – Now on Google Play Store") · 18.5-30 beats 3-4: the video ends on the story.
 """
 import datetime as dt
 import json
@@ -16,9 +18,13 @@ from . import config
 
 log = logging.getLogger(__name__)
 REMOTION_DIR = config.ROOT / "remotion"
-TOTAL = 25.0
-VISUAL_TYPES = {"counter", "scoreboard", "bars", "timer", "pulse", "versus", "checklist", "progress",
-                "runner", "football", "basketball", "lifter", "trophy"}
+TOTAL = 30.0
+# Keep in sync with remotion/src/cartoon (sets.tsx, character.tsx)
+SETS = ["stadium", "court", "gym", "track", "living_room", "press", "podium", "street"]
+ACTIONS = ["idle", "talk", "point", "wave", "cheer", "celebrate", "clap", "shocked", "sad", "run", "kick",
+           "dribble", "shoot", "lift", "trophy", "phone", "mic"]
+HAIRS = ["none", "short", "curly", "long", "bun", "cap", "headband"]
+OUTFITS = ["jersey", "tank", "suit", "hoodie"]
 PALETTES = ["volt", "ocean", "sunset", "neon", "gold"]
 
 
@@ -59,10 +65,35 @@ def music_offset(length, video_length=None, start=None):
     return max(0.0, min(start, length - video_length))
 
 
-def clean_visual(visual):
-    if isinstance(visual, dict) and visual.get("type") in VISUAL_TYPES:
-        return visual
-    return None
+def _color(value, default):
+    value = str(value or "")
+    return value if len(value) == 7 and value.startswith("#") and all(c in "0123456789abcdefABCDEF" for c in value[1:]) else default
+
+
+def clean_scene(scene):
+    """Keep only known sets/actions/styles; at most 3 cast members. Unknown -> safe defaults."""
+    if not isinstance(scene, dict):
+        scene = {}
+    cast = []
+    for member in (scene.get("cast") or [])[:3]:
+        if not isinstance(member, dict):
+            continue
+        cast.append({
+            "action": member.get("action") if member.get("action") in ACTIONS else "talk",
+            "kit": _color(member.get("kit"), "#2563eb"),
+            "kit2": _color(member.get("kit2"), "#111827"),
+            "number": str(member.get("number") or "")[:2],
+            "hair": member.get("hair") if member.get("hair") in HAIRS else "short",
+            "outfit": member.get("outfit") if member.get("outfit") in OUTFITS else "jersey",
+        })
+    if not cast:
+        cast = [{"action": "talk", "kit": "#2563eb", "kit2": "#111827", "number": "", "hair": "short", "outfit": "jersey"}]
+    return {
+        "set": scene.get("set") if scene.get("set") in SETS else "stadium",
+        "cast": cast,
+        "badge": str(scene.get("badge") or "")[:12],
+        "score": str(scene.get("score") or "")[:12],
+    }
 
 
 def _asset_path(path):
@@ -75,7 +106,7 @@ def build_spec(script, has_app_clip=None, today=None, clip=None, music=None, off
     palette = script.get("palette")
     if palette not in PALETTES:
         palette = PALETTES[today.toordinal() % len(PALETTES)]
-    line = lambda item: {"en": item["en"], "tr": item["tr"], "visual": clean_visual(item.get("visual"))}
+    line = lambda item: {"en": item["en"], "tr": item["tr"], "scene": clean_scene(item.get("scene"))}
     logo = config.APP_CLIPS / "logo.png"
     return {
         "palette": palette,

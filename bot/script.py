@@ -12,13 +12,45 @@ LINE = {
     "required": ["en", "tr"],
 }
 
+MEMBER = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "action": {"type": "string", "enum": ["idle", "talk", "point", "wave", "cheer", "celebrate", "clap", "shocked", "sad",
+                                              "run", "kick", "dribble", "shoot", "lift", "trophy", "phone", "mic"]},
+        "kit": {"type": "string"}, "kit2": {"type": "string"}, "number": {"type": "string"},
+        "hair": {"type": "string", "enum": ["none", "short", "curly", "long", "bun", "cap", "headband"]},
+        "outfit": {"type": "string", "enum": ["jersey", "tank", "suit", "hoodie"]},
+    },
+    "required": ["action", "kit", "kit2", "number", "hair", "outfit"],
+}
+
+SCENE = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "set": {"type": "string", "enum": ["stadium", "court", "gym", "track", "living_room", "press", "podium", "street"]},
+        "cast": {"type": "array", "items": MEMBER, "minItems": 1, "maxItems": 3},
+        "badge": {"type": "string"},
+        "score": {"type": "string"},
+    },
+    "required": ["set", "cast", "badge", "score"],
+}
+
+SCENE_LINE = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {"en": {"type": "string"}, "tr": {"type": "string"}, "scene": SCENE},
+    "required": ["en", "tr", "scene"],
+}
+
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "properties": {
         "topic": {"type": "string"},
-        "hook": LINE,
-        "beats": {"type": "array", "items": LINE, "minItems": 4, "maxItems": 4},
+        "hook": SCENE_LINE,
+        "beats": {"type": "array", "items": SCENE_LINE, "minItems": 4, "maxItems": 4},
         "bridge": LINE,
         "caption_en": {"type": "string"},
         "caption_tr": {"type": "string"},
@@ -28,7 +60,8 @@ SCHEMA = {
                  "caption_en", "caption_tr", "hashtags"],
 }
 
-INSTRUCTIONS = """You write a 28-second vertical sports short for Instagram Reels and TikTok.
+INSTRUCTIONS = """You write a 30-second vertical sports short for Instagram Reels and TikTok, drawn as a
+thumbnail-style cartoon (round white-headed characters, bold outlines).
 It must feel like a normal, watchable sports/fitness video, not an ad.
 
 1. From the trending list, choose the ONE sports topic trending in the most countries
@@ -44,6 +77,15 @@ It must feel like a normal, watchable sports/fitness video, not an ad.
    caption_tr: the same caption in natural Turkish.
 6. hashtags: 5-12 lowercase hashtags without '#', trending + fitness mix.
 Every "tr" field is a natural Turkish translation of its "en" field (used as subtitles).
+Wrap 1-3 key words of each "en" line in *asterisks* to highlight them.
+scene (hook and every beat): what the cartoon shows while that line is on screen.
+  set: stadium | court | gym | track | living_room (fans watching TV) | press (press conference) | podium | street
+  cast: 1-3 characters. action: idle, talk, point, wave, cheer, celebrate, clap, shocked, sad, run, kick,
+  dribble, shoot, lift, trophy, phone, mic. kit/kit2: shirt/shorts colours as #rrggbb (team colours are fine,
+  but never logos or real names on shirts). number: shirt number or "". hair: none, short, curly, long, bun,
+  cap, headband. outfit: jersey, tank, suit (coaches, officials), hoodie (fans).
+  badge: a very short pop-up like "89'", "+3 KG", "RECORD" or "". score: scoreboard text like "2 - 1" or "".
+  Vary the sets and actions across the 5 scenes; make each one show what its line says.
 No medical or weight-loss promises. Do not mention prices."""
 
 

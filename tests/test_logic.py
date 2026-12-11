@@ -183,21 +183,31 @@ if __name__ == "__main__":
 class MusicTests(unittest.TestCase):
     def test_offset_skips_intro_but_fills_the_video(self):
         from bot import render
-        self.assertEqual(render.music_offset(180, 25, 40), 40)   # long track: start at 0:40
-        self.assertEqual(render.music_offset(50, 25, 40), 25)    # short track: latest start that still fills 25 s
-        self.assertEqual(render.music_offset(20, 25, 40), 0)     # shorter than the video: from the start (loops)
-        self.assertEqual(render.music_offset(0, 25, 40), 0)      # unknown length
+        self.assertEqual(render.music_offset(180, 30, 40), 40)   # long track: start at 0:40
+        self.assertEqual(render.music_offset(50, 30, 40), 20)    # short track: latest start that still fills 30 s
+        self.assertEqual(render.music_offset(20, 30, 40), 0)     # shorter than the video: from the start (loops)
+        self.assertEqual(render.music_offset(0, 30, 40), 0)      # unknown length
 
 
 class SpecTests(unittest.TestCase):
-    def test_spec_keeps_known_visuals_and_picks_palette(self):
+    def test_spec_cleans_cartoon_scenes(self):
         from bot import render
-        data = dict(SCRIPT, hook={"en": "h", "tr": "h", "visual": {"type": "counter", "to": 42}},
-                    beats=[{"en": "a", "tr": "a", "visual": {"type": "hologram"}}] + SCRIPT["beats"][1:])
+        hook_scene = {"set": "court", "score": "101 - 99", "badge": "BUZZER BEATER!!",
+                      "cast": [{"action": "shoot", "kit": "#ff0000", "kit2": "#000000", "number": "23", "hair": "cap", "outfit": "jersey"}]}
+        bad_scene = {"set": "moon", "cast": [{"action": "fly", "kit": "red", "hair": "mohawk", "outfit": "cape"}] * 5}
+        data = dict(SCRIPT, hook={"en": "h", "tr": "h", "scene": hook_scene},
+                    beats=[{"en": "a", "tr": "a", "scene": bad_scene}] + SCRIPT["beats"][1:])
         clip = config.APP_CLIPS / "stats.mp4"
         spec = render.build_spec(data, today=dt.date(2026, 12, 11), clip=clip, music=None, offset=0)
-        self.assertEqual(spec["hook"]["visual"]["type"], "counter")
-        self.assertIsNone(spec["beats"][0]["visual"])
+        hook = spec["hook"]["scene"]
+        self.assertEqual((hook["set"], hook["cast"][0]["action"], hook["score"]), ("court", "shoot", "101 - 99"))
+        self.assertEqual(hook["badge"], "BUZZER BEATE")  # capped at 12 characters
+        bad = spec["beats"][0]["scene"]
+        self.assertEqual(bad["set"], "stadium")
+        self.assertEqual(len(bad["cast"]), 3)
+        self.assertEqual((bad["cast"][0]["action"], bad["cast"][0]["kit"], bad["cast"][0]["hair"], bad["cast"][0]["outfit"]),
+                         ("talk", "#2563eb", "short", "jersey"))
+        self.assertEqual(spec["beats"][1]["scene"]["cast"][0]["action"], "talk")  # missing scene -> default
         self.assertIn(spec["palette"], render.PALETTES)
         self.assertEqual(spec["feature_title"], config.FEATURES["stats"])
         self.assertEqual(spec["app_clip"], "app/stats.mp4")
