@@ -1,12 +1,13 @@
-"""Render the reel: the Claude-designed animation (bot/anim) is captured frame by frame
-in headless Chromium, the app recording is placed on the phone screen, music is added.
+"""Render the reel with Remotion (remotion/ folder): the whole video, including the app clip,
+the brand card and the music, is one Remotion composition fed with today's script as props.
 
-Timeline (seconds): 0-4 hook · 4-11 beats 1-2 · 11-16 app moment (feature, then
-"FitnessTracker – Now on Google Play Store") · 16-25 beats 3-4: the video ends on the story
+Timeline (seconds): 0-4 hook · 4-11 beats 1-2 · 11-16 app moment (feature clip, then
+"FitnessTracker – Now on Google Play Store") · 16-25 beats 3-4: the video ends on the story.
 """
 import datetime as dt
 import json
 import logging
+import os
 import random
 import subprocess
 from pathlib import Path
@@ -14,11 +15,8 @@ from pathlib import Path
 from . import config
 
 log = logging.getLogger(__name__)
-ANIM_PAGE = Path(__file__).resolve().parent / "anim" / "index.html"
-FPS = config.FPS
+REMOTION_DIR = config.ROOT / "remotion"
 TOTAL = 25.0
-# The recording shows once the phone has settled and hides when the brand card comes in (anim.js BRAND_AT).
-APP_SHOW = (11.8, 14.2)
 VISUAL_TYPES = {"counter", "scoreboard", "bars", "timer", "pulse", "versus", "checklist", "progress",
                 "runner", "football", "basketball", "lifter", "trophy"}
 PALETTES = ["volt", "ocean", "sunset", "neon", "gold"]
@@ -67,12 +65,18 @@ def clean_visual(visual):
     return None
 
 
-def build_spec(script, has_app_clip, today=None):
+def _asset_path(path):
+    """Path relative to the assets folder (Remotion's public dir)."""
+    return Path(path).resolve().relative_to(config.ASSETS.resolve()).as_posix() if path else None
+
+
+def build_spec(script, has_app_clip=None, today=None, clip=None, music=None, offset=0.0):
     today = today or dt.date.today()
     palette = script.get("palette")
     if palette not in PALETTES:
         palette = PALETTES[today.toordinal() % len(PALETTES)]
     line = lambda item: {"en": item["en"], "tr": item["tr"], "visual": clean_visual(item.get("visual"))}
+    logo = config.APP_CLIPS / "logo.png"
     return {
         "palette": palette,
         "topic": script["topic"],
@@ -82,76 +86,31 @@ def build_spec(script, has_app_clip, today=None):
         "feature_title": config.FEATURES[script["feature"]],
         "app_name": config.APP_NAME,
         "store": {"en": config.STORE_LINE, "tr": config.STORE_LINE_TR},
-        "has_app_clip": has_app_clip,
+        "app_clip": _asset_path(clip),
+        "logo": _asset_path(logo) if logo.exists() else None,
+        "music": _asset_path(music),
+        "music_offset": round(float(offset), 2),
     }
 
 
-def capture_frames(spec, sink, frames=None):
-    """Draws every frame and writes it as JPEG to sink (ffmpeg's stdin). Returns the page layout."""
-    from playwright.sync_api import sync_playwright
-
-    frames = frames or int(TOTAL * FPS)
-    with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--allow-file-access-from-files", "--disable-gpu"])
-        page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT}, device_scale_factor=1)
-        errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(ANIM_PAGE.as_uri())
-        layout = page.evaluate("spec => window.setup(spec)", spec)
-        for i in range(frames):
-            page.evaluate("t => window.renderAt(t)", i / FPS)
-            sink.write(page.screenshot(type="jpeg", quality=92))
-        browser.close()
-    if errors:
-        raise RuntimeError(f"Animation error: {errors[0]}")
-    return layout
-
-
-def render(script, workdir, out_path, music=None, frames=None):
-    workdir, out_path = Path(workdir), Path(out_path)
+def render(script, workdir, out_path, music=None):
+    workdir, out_path = Path(workdir), Path(out_path).resolve()
     workdir.mkdir(parents=True, exist_ok=True)
     clip = app_clip_for(script["feature"])
-    spec = build_spec(script, bool(clip))
-    (workdir / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
-    duration = (frames / FPS) if frames else TOTAL
-
-    # Layout of the phone screen comes from anim.js (SCREEN).
-    screen = {"x": 360, "y": 560, "w": 360, "h": 780}
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-"]
-    graph = "[0:v]format=yuv420p,setsar=1[base]"
-    inputs = 1
-    if clip:
-        cmd += ["-stream_loop", "-1", "-i", str(clip)]
-        start, end = APP_SHOW
-        graph += (f";[1:v]trim=duration={end - start},setpts=PTS-STARTPTS+{start}/TB,fps={FPS},"
-                  f"scale={screen['w']}:{screen['h']}:force_original_aspect_ratio=decrease,"
-                  f"pad={screen['w']}:{screen['h']}:(ow-iw)/2:(oh-ih)/2:color=black,format=yuv420p[app];"
-                  f"[base][app]overlay={screen['x']}:{screen['y']}:enable='between(t,{start},{end})':eof_action=pass[v]")
-        inputs += 1
-    else:
-        graph += ";[base]null[v]"
+    offset = music_offset(track_length(music)) if music else 0.0
+    spec = build_spec(script, clip=clip, music=music, offset=offset)
+    props = (workdir / "props.json").resolve()
+    props.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
     if music:
-        offset = music_offset(track_length(music), duration)
         log.info("Music %s from %.0f s", Path(music).name, offset)
-        cmd += ["-ss", f"{offset}", "-stream_loop", "-1", "-i", str(music)]
-        graph += (f";[{inputs}:a]atrim=0:{duration},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,"
-                  f"afade=t=out:st={max(0, duration - 1.8)}:d=1.8,aresample=48000[a]")
-    else:
-        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-        graph += f";[{inputs}:a]atrim=0:{duration}[a]"
-    cmd += ["-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-t", f"{duration}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high", "-pix_fmt", "yuv420p",
-            "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out_path)]
 
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
-    try:
-        layout = capture_frames(spec, proc.stdin, frames)
-    finally:
-        proc.stdin.close()
-        stderr = proc.stderr.read().decode(errors="replace")
-        code = proc.wait()
-    if code != 0:
-        raise RuntimeError(f"ffmpeg failed: {stderr[-2000:]}")
-    if layout and layout.get("screen") != screen:
-        log.warning("Phone screen layout changed in anim.js: %s", layout.get("screen"))
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Reel", str(out_path),
+           f"--props={props}", f"--public-dir={config.ASSETS.resolve()}",
+           "--codec=h264", "--crf=19", "--audio-codec=aac", "--log=error"]
+    browser = os.environ.get("REMOTION_BROWSER")
+    if browser:
+        cmd.append(f"--browser-executable={browser}")
+    result = subprocess.run(cmd, cwd=REMOTION_DIR, capture_output=True, text=True)
+    if result.returncode != 0 or not out_path.exists():
+        raise RuntimeError(f"Remotion render failed:\n{(result.stderr or result.stdout)[-3000:]}")
     return out_path

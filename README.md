@@ -1,10 +1,10 @@
 # FitnessTracker Reels Bot
 
 Her gün kendiliğinden:
-1. **17:15** – Claude'daki zamanlanmış görev webde dünya genelindeki spor trendini bulur,
+1. **17:03** – Claude'daki zamanlanmış görev webde dünya genelindeki spor trendini bulur,
    28 saniyelik senaryoyu (**İngilizce metin + Türkçe altyazı**), açıklamayı ve hashtag'leri yazar
    ve repoya `data/today.json` olarak kaydeder. (Claude Pro limitlerinden kullanır, ek ücret yok.)
-2. **17:35** – GitHub Actions bu dosyayı okuyup videoyu hazırlar.
+2. **17:20** – GitHub Actions bu dosyayı okuyup videoyu **Remotion** ile hazırlar (`remotion/` klasörü: tüm animasyonlar React bileşenleri).
 3. Videonun görselleri tamamen **Claude tasarımı animasyon**: her sahne için Claude sayaç, skor tabelası,
    grafik, kronometre, nabız çizgisi, kontrol listesi gibi animasyonları ve renk temasını seçer;
    GitHub bunu tarayıcıda kare kare çizip videoya çevirir. Dış görüntü kaynağı yok.

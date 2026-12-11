@@ -2,8 +2,8 @@ name: Daily reel
 
 on:
   schedule:
-    # 14:35 UTC = 17:35 Istanbul. The bot renders, then waits and publishes at 18:00.
-    - cron: "35 14 * * *"
+    # 14:20 UTC = 17:20 Istanbul. Remotion renders (~10-15 min), then the bot waits and publishes at 18:00.
+    - cron: "20 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,10 +36,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python packages and Chromium
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install Python and Remotion packages
         run: |
           pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
+          npm ci --prefix remotion
 
       - name: Make and post the reel
         env:
@@ -53,6 +59,8 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           PUBLISH_AT: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish_now) && 'now' || '18:00' }}
+          MUSIC_START: ${{ vars.MUSIC_START }}
+          REMOTION_BROWSER: /usr/bin/google-chrome
         run: python -m bot.main
 
       - name: Keep the video for 14 days

@@ -194,9 +194,11 @@ class SpecTests(unittest.TestCase):
         from bot import render
         data = dict(SCRIPT, hook={"en": "h", "tr": "h", "visual": {"type": "counter", "to": 42}},
                     beats=[{"en": "a", "tr": "a", "visual": {"type": "hologram"}}] + SCRIPT["beats"][1:])
-        spec = render.build_spec(data, True, dt.date(2026, 12, 11))
+        clip = config.APP_CLIPS / "stats.mp4"
+        spec = render.build_spec(data, today=dt.date(2026, 12, 11), clip=clip, music=None, offset=0)
         self.assertEqual(spec["hook"]["visual"]["type"], "counter")
         self.assertIsNone(spec["beats"][0]["visual"])
         self.assertIn(spec["palette"], render.PALETTES)
         self.assertEqual(spec["feature_title"], config.FEATURES["stats"])
-        self.assertTrue(spec["has_app_clip"])
+        self.assertEqual(spec["app_clip"], "app/stats.mp4")
+        self.assertIsNone(spec["music"])
