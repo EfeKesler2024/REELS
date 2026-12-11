@@ -6,7 +6,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-from . import config, instagram, render, script, tiktok, trends
+from . import buffer, config, instagram, render, script, tiktok, trends
 
 log = logging.getLogger("reels-bot")
 
@@ -93,8 +93,21 @@ def run():
         log.info("DRY_RUN: not publishing. Download the video from the run's artifacts.")
         return entry, history
 
+    # Buffer posts publicly to the TikTok / Instagram channels connected there; the direct APIs
+    # are only used for a platform that is not connected in Buffer.
+    buffer_targets, asset_id = [], None
+    if buffer.enabled():
+        org = buffer.organization_id()
+        buffer_targets = buffer.channels(org)
+        if buffer_targets:
+            asset_id = buffer.upload(video, org)
+        log.info("Buffer channels: %s", ", ".join(f"{c['service']}:{c['name']}" for c in buffer_targets) or "none")
+    covered = {c["service"] for c in buffer_targets}
+
     container = None
-    if instagram.enabled():
+    if "instagram" in covered:
+        pass
+    elif instagram.enabled():
         new_token = instagram.refresh_token()
         if new_token:
             # Picked up by the workflow and stored back into the IG_ACCESS_TOKEN secret.
@@ -109,13 +122,21 @@ def run():
         time.sleep(wait)
 
     failures = []
+    for channel in buffer_targets:
+        try:
+            buffer.publish(channel, caption, asset_id)
+            entry["posted"].append(f"{channel['service']}:buffer")
+        except Exception as error:  # keep going with the other channels
+            failures.append(f"{channel['service']} (buffer): {error}")
     if container:
         try:
             instagram.publish(container)
             entry["posted"].append("instagram")
         except Exception as error:  # keep going so TikTok still posts
             failures.append(f"instagram: {error}")
-    if tiktok.enabled():
+    if "tiktok" in covered:
+        pass
+    elif tiktok.enabled():
         try:
             result = tiktok.post(video, caption)
             entry["posted"].append(f"tiktok:{result['privacy']}")

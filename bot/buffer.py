@@ -1,0 +1,109 @@
+"""Publish through Buffer (public posting on TikTok and Instagram without our own audited apps).
+
+Buffer API: GraphQL at https://api.buffer.com, media uploads at https://uploads.buffer.com.
+Auth: personal API key (BUFFER_API_KEY) as a Bearer token.
+"""
+import base64
+import logging
+import time
+from pathlib import Path
+
+import requests
+
+from . import config
+
+log = logging.getLogger(__name__)
+API = "https://api.buffer.com"
+UPLOADS = "https://uploads.buffer.com/uploads"
+SERVICES = ("tiktok", "instagram")
+
+
+def enabled():
+    return bool(config.BUFFER_API_KEY)
+
+
+def _headers():
+    return {"Authorization": f"Bearer {config.BUFFER_API_KEY}"}
+
+
+def gql(query, variables=None, session=requests):
+    response = session.post(API, json={"query": query, "variables": variables or {}},
+                            headers=_headers(), timeout=60)
+    if response.status_code != 200:
+        raise RuntimeError(f"Buffer HTTP {response.status_code}: {response.text[:300]}")
+    body = response.json()
+    if body.get("errors"):
+        raise RuntimeError(f"Buffer error: {body['errors'][0].get('message')}")
+    return body["data"]
+
+
+def organization_id(session=requests):
+    orgs = gql("query { account { organizations { id name } } }", session=session)["account"]["organizations"]
+    if not orgs:
+        raise RuntimeError("Buffer account has no organization")
+    return orgs[0]["id"]
+
+
+def channels(org_id, session=requests):
+    """Connected TikTok / Instagram channels: [{id, service, name}]."""
+    data = gql("query Channels($org: OrganizationId!) { channels(input: {organizationId: $org}) "
+               "{ id service name isDisconnected } }", {"org": org_id}, session=session)
+    return [c for c in data["channels"] if c["service"] in SERVICES and not c.get("isDisconnected")]
+
+
+def upload(path, org_id, session=requests):
+    """Upload the video file (single request, < 100 MB); returns the asset id."""
+    path = Path(path)
+    data = path.read_bytes()
+    meta = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}"
+                    for k, v in (("filename", path.name), ("organizationId", org_id)))
+    response = session.post(UPLOADS, data=data, timeout=300, headers={
+        **_headers(), "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream",
+        "Upload-Length": str(len(data)), "Upload-Metadata": meta})
+    if response.status_code not in (200, 201):
+        raise RuntimeError(f"Buffer upload HTTP {response.status_code}: {response.text[:300]}")
+    asset = response.json()
+    asset_id = asset.get("id") or (asset.get("asset") or {}).get("id")
+    if not asset_id:
+        raise RuntimeError(f"Buffer upload returned no asset id: {str(asset)[:300]}")
+    log.info("Uploaded video to Buffer (asset %s, status %s)", asset_id, asset.get("status"))
+    return asset_id
+
+
+CREATE = """mutation Create($input: CreatePostInput!) {
+  createPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def post_input(channel, text, asset_id):
+    metadata = {}
+    if channel["service"] == "instagram":
+        metadata["instagram"] = {"type": "reel", "shouldShareToFeed": True}
+    elif channel["service"] == "tiktok":
+        # We promote our own app in the middle of the video: disclose it as "Your brand".
+        metadata["tiktok"] = {"isBrandOrganic": True}
+    return {"channelId": channel["id"], "text": text, "schedulingType": "automatic", "mode": "shareNow",
+            "needsApproval": False, "assets": [{"video": {"id": asset_id}}], "metadata": metadata}
+
+
+def publish(channel, text, asset_id, session=requests, attempts=6, pause=20):
+    """Share now on one channel. Retries while the uploaded video is still processing."""
+    last = None
+    for attempt in range(attempts):
+        try:
+            result = gql(CREATE, {"input": post_input(channel, text, asset_id)}, session=session)["createPost"]
+            if result.get("__typename") == "PostActionSuccess":
+                post_id = (result.get("post") or {}).get("id")
+                log.info("Buffer: shared on %s (%s), post %s", channel["service"], channel["name"], post_id)
+                return post_id
+            last = result.get("message") or str(result)
+        except RuntimeError as error:
+            last = str(error)
+        if attempt < attempts - 1:
+            log.info("Buffer %s not ready yet (%s); retrying in %ss", channel["service"], last, pause)
+            time.sleep(pause)
+    raise RuntimeError(f"Buffer {channel['service']}: {last}")

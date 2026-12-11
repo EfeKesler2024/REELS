@@ -218,3 +218,50 @@ class SpecTests(unittest.TestCase):
         from bot import render
         self.assertEqual(render.video_length(3.2), 30)
         self.assertAlmostEqual(render.video_length(6.8), 33.5)
+
+class BufferTest(unittest.TestCase):
+    def test_upload_then_share_now_on_each_channel(self):
+        import base64, tempfile
+        from bot import buffer
+        calls = []
+
+        class Resp:
+            def __init__(self, status, body):
+                self.status_code, self._body, self.text = status, body, str(body)
+            def json(self):
+                return self._body
+
+        class Session:
+            def post(self, url, json=None, data=None, headers=None, timeout=None):
+                calls.append((url, json, headers))
+                if url == buffer.UPLOADS:
+                    return Resp(201, {"id": "asset1", "status": "ready"})
+                q = json["query"]
+                if "organizations" in q:
+                    return Resp(200, {"data": {"account": {"organizations": [{"id": "org1", "name": "x"}]}}})
+                if "channels" in q:
+                    return Resp(200, {"data": {"channels": [
+                        {"id": "c1", "service": "tiktok", "name": "fitnesstrackerree", "isDisconnected": False},
+                        {"id": "c2", "service": "linkedin", "name": "x", "isDisconnected": False},
+                        {"id": "c3", "service": "instagram", "name": "ig", "isDisconnected": True}]}})
+                return Resp(200, {"data": {"createPost": {"__typename": "PostActionSuccess", "post": {"id": "p1"}}}})
+
+        s = Session()
+        with mock.patch.object(config, "BUFFER_API_KEY", "k"):
+            org = buffer.organization_id(session=s)
+            chans = buffer.channels(org, session=s)
+            self.assertEqual([c["id"] for c in chans], ["c1"])  # only connected TikTok/Instagram
+            with tempfile.NamedTemporaryFile(suffix=".mp4") as f:
+                f.write(b"video")
+                f.flush()
+                asset = buffer.upload(f.name, org, session=s)
+            self.assertEqual(asset, "asset1")
+            up = [c for c in calls if c[0] == buffer.UPLOADS][0][2]
+            self.assertEqual(up["Upload-Length"], "5")
+            self.assertIn("organizationId " + base64.b64encode(b"org1").decode(), up["Upload-Metadata"])
+            self.assertEqual(buffer.publish(chans[0], "caption", asset, session=s), "p1")
+            inp = calls[-1][1]["variables"]["input"]
+            self.assertEqual((inp["mode"], inp["schedulingType"], inp["assets"]), ("shareNow", "automatic", [{"video": {"id": "asset1"}}]))
+            self.assertEqual(inp["metadata"], {"tiktok": {"isBrandOrganic": True}})
+            ig = buffer.post_input({"id": "c3", "service": "instagram", "name": "ig"}, "t", "a")
+            self.assertEqual(ig["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True})
