@@ -1,0 +1,68 @@
+name: Connect TikTok (one time)
+
+# Run 1 (leave "address" empty): the run summary shows a TikTok login link.
+# Open it, log in with the TikTok account that will post, allow access.
+# TikTok then opens the GitHub page of this repo; copy that whole address from the browser bar.
+# Run 2: paste the address into "address". The refresh token is saved as the secret
+# TIKTOK_REFRESH_TOKEN (needs SECRETS_PAT). Nothing secret is printed in the logs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: "Run 2: the full address TikTok sent you to (leave empty for run 1)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  connect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Login link or token exchange
+        env:
+          CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ADDRESS: ${{ inputs.address }}
+          REDIRECT: https://github.com/${{ github.repository }}
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess, sys, urllib.parse, urllib.request
+          key, secret, redirect = os.environ["CLIENT_KEY"], os.environ["CLIENT_SECRET"], os.environ["REDIRECT"]
+          summary = open(os.environ["GITHUB_STEP_SUMMARY"], "a")
+          if not key or not secret:
+              sys.exit("Add the secrets TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET first.")
+          address = os.environ.get("ADDRESS", "").strip()
+          if not address:
+              q = urllib.parse.urlencode({"client_key": key, "scope": "user.info.basic,video.publish",
+                                          "response_type": "code", "redirect_uri": redirect, "state": "reels"})
+              link = f"https://www.tiktok.com/v2/auth/authorize/?{q}"
+              summary.write(f"## 1. Open this link and allow access\n\n{link}\n\n"
+                            "## 2. Copy the whole address of the GitHub page TikTok opens, then run this workflow again and paste it into *address*.\n")
+              print("Login link written to the run summary.")
+              sys.exit(0)
+          if not os.environ.get("GH_TOKEN"):
+              sys.exit("Add the secret SECRETS_PAT first (it lets the bot save the TikTok token).")
+          params = urllib.parse.parse_qs(urllib.parse.urlparse(address).query)
+          code = (params.get("code") or [address if "://" not in address else ""])[0]
+          if not code:
+              sys.exit("No code in that address. Start again from run 1.")
+          data = urllib.parse.urlencode({"client_key": key, "client_secret": secret, "code": code,
+                                         "grant_type": "authorization_code", "redirect_uri": redirect}).encode()
+          req = urllib.request.Request("https://open.tiktokapis.com/v2/oauth/token/", data=data,
+                                       headers={"Content-Type": "application/x-www-form-urlencoded"})
+          try:
+              body = json.load(urllib.request.urlopen(req, timeout=30))
+          except Exception as exc:
+              sys.exit(f"TikTok request failed: {exc}")
+          token = body.get("refresh_token")
+          if not token:
+              sys.exit(f"TikTok refused: {body.get('error')} {body.get('error_description')}")
+          subprocess.run(["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "--repo", os.environ["GITHUB_REPOSITORY"]],
+                         input=token.encode(), check=True)
+          summary.write("## TikTok connected\n\nTIKTOK_REFRESH_TOKEN was saved. The daily reel will post to TikTok.\n")
+          print("TIKTOK_REFRESH_TOKEN saved.")
+          EOF
