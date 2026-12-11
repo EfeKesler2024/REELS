@@ -49,9 +49,9 @@ def seconds_until(publish_at, tz_name, now=None):
     hour, minute = map(int, publish_at.split(":"))
     target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
     wait = (target - now).total_seconds()
-    # Only wait for a target later today and at most 45 minutes away;
+    # Only wait for a target later today and at most 60 minutes away;
     # a late or manual run publishes right away.
-    return wait if 0 < wait <= 45 * 60 else 0
+    return wait if 0 < wait <= 60 * 60 else 0
 
 
 def run():

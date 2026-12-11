@@ -1,6 +1,11 @@
 name: Daily reel
 
 on:
+  # Main trigger: the daily Claude task pushes data/today.json around 17:05 Istanbul.
+  # GitHub's cron below is only a backup (GitHub can delay or drop scheduled runs).
+  push:
+    branches: [main]
+    paths: ["data/today.json"]
   schedule:
     # 14:20 UTC = 17:20 Istanbul. Remotion renders (~10-15 min), then the bot waits and publishes at 18:00.
     - cron: "20 14 * * *"
@@ -28,6 +33,8 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # latest history, so a second (backup) run sees today's post and skips
 
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
