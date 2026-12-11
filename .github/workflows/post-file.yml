@@ -1,0 +1,22 @@
+name: Post a ready video
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/manual/post.json"]
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Post through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python -m bot.post_file
