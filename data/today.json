@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "topic": "Mbappé double as Real Madrid win 4-2 at Arsenal",
+  "palette": "gold",
+  "hook": {
+    "en": "Mbappé scored at Arsenal in *83 seconds*",
+    "tr": "Mbappé, Arsenal deplasmanında 83. saniyede gol attı",
+    "visual": {"type": "football", "skin": "brown", "kit": "#f5f5f5", "kit2": "#f5f5f5", "hair": "short", "number": "10"}
+  },
+  "beats": [
+    {
+      "en": "Diomande made it *2-0* before minute four",
+      "tr": "Diomande dördüncü dakika dolmadan skoru 2-0 yaptı",
+      "visual": {"type": "timer", "minutes": 4, "label": "2-0 inside four minutes"}
+    },
+    {
+      "en": "Then Mbappé's *solo run* made it 3-1",
+      "tr": "Ardından Mbappé'nin tek başına koşusu skoru 3-1 yaptı",
+      "visual": {"type": "runner", "ground": "pitch", "finish": false, "skin": "brown", "kit": "#f5f5f5", "kit2": "#f5f5f5", "hair": "short", "number": "10"}
+    },
+    {
+      "en": "Bellingham made it *4-2* before half-time",
+      "tr": "Bellingham devre bitmeden skoru 4-2 yaptı",
+      "visual": {"type": "scoreboard", "left": "Arsenal", "right": "Real Madrid", "left_score": 2, "right_score": 4, "note": "FINAL"}
+    },
+    {
+      "en": "Six wins from six: Real Madrid *top* the table",
+      "tr": "Altıda altı galibiyet: Real Madrid zirvede",
+      "visual": {"type": "football", "skin": "brown", "kit": "#f5f5f5", "kit2": "#f5f5f5", "hair": "short", "number": "10"}
+    }
+  ],
+  "bridge": {
+    "en": "Elite players have coaches. I ask my AI coach daily.",
+    "tr": "Elit oyuncuların koçları var. Ben her gün AI koçuma soruyorum."
+  },
+  "feature": "ai_coach",
+  "caption_en": "Two goals in four minutes, an Mbappé double and a 4-2 win at the Emirates: Real Madrid are perfect in the Champions League. Is this the team to beat this season?",
+  "caption_tr": "Dört dakikada iki gol, Mbappé'den iki gol ve Emirates'te 4-2'lik galibiyet: Real Madrid Şampiyonlar Ligi'nde kusursuz. Bu sezon yenilmesi gereken takım bu mu?",
+  "hashtags": ["mbappe", "realmadrid", "arsenal", "championsleague", "ucl", "football", "halamadrid", "bellingham", "fitness", "training"]
+}
