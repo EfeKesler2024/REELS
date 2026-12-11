@@ -153,8 +153,9 @@ export const Program: React.FC = () => {
   const bar = ease(f, 114, 148);
   const msgs = ["Analyzing your goal…", "Balancing muscle groups…", "Building your week…"];
   const msg = msgs[Math.min(2, Math.floor((f - 112) / 13))];
-  const days = [["Day 2 · Lower body", "Squat 4×6 · Romanian deadlift 3×8 · Lunges 3×10"], ["Day 3 · Push", "Overhead press 4×8 · Dips 3×10 · Lateral raise 3×12"],
-    ["Day 4 · Pull + core", "Deadlift 3×5 · Pull-ups 3×8 · Plank 3×45 s"]];
+  const days = [["Day 2 · Lower body", "Squat 4×6 · Romanian deadlift 3×8 · Lunges 3×10 · Leg curl 3×12"],
+    ["Day 3 · Push", "Overhead press 4×8 · Dips 3×10 · Lateral raise 3×12 · Triceps pushdown 3×12"],
+    ["Day 4 · Pull + core", "Deadlift 3×5 · Pull-ups 3×8 · Face pull 3×12 · Plank 3×45 s"]];
   const day1 = ["Bench press 4×8", "Incline dumbbell press 3×10", "Barbell row 4×10", "Lat pulldown 3×12", "Biceps curl 3×12"];
   const press = f > 186 && f < 192 ? 1 : 0;
   return (
@@ -181,7 +182,7 @@ export const Program: React.FC = () => {
             {day1.map((e, i) => {
               const p = ease(f, 158 + i * 3, 164 + i * 3);
               return (
-                <div key={e} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 14, font: "500 28px Inter", opacity: p, transform: `translateX(${(1 - p) * 30}px)` }}>
+                <div key={e} style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 12, font: "500 28px Inter", opacity: p, transform: `translateX(${(1 - p) * 30}px)` }}>
                   <div style={{ width: 34, height: 34, borderRadius: 17, background: C.green, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", font: "900 20px Inter" }}>✓</div>
                   {e}
                 </div>
@@ -191,13 +192,13 @@ export const Program: React.FC = () => {
           {days.map(([t, d], i) => {
             const p = ease(f, 166 + i * 4, 174 + i * 4);
             return (
-              <Card key={t} style={{ marginTop: 14, padding: 24, opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
+              <Card key={t} style={{ marginTop: 12, padding: "20px 24px", opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
                 <div style={{ font: "700 30px Inter" }}>{t}</div>
-                <div style={{ font: "500 24px Inter", color: C.sub, marginTop: 6 }}>{d}</div>
+                <div style={{ font: "500 23px Inter", color: C.sub, marginTop: 6, lineHeight: 1.35 }}>{d.split(" · ").map((x, k, arr) => <React.Fragment key={k}><span style={{ whiteSpace: "nowrap" }}>{x}</span>{k < arr.length - 1 ? " · " : ""}</React.Fragment>)}</div>
               </Card>
             );
           })}
-          <Button label="Save program" pressed={press} style={{ marginTop: 20, opacity: ease(f, 178, 184) }} />
+          <Button label="Save program" pressed={press} style={{ marginTop: 16, height: 84, opacity: ease(f, 178, 184) }} />
           <Toast text="✓ Program saved · starts Monday" at={190} />
         </div>
       )}
