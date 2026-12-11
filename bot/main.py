@@ -62,9 +62,13 @@ def run():
     recent_music = [h.get("music") for h in history[-5:]]
 
     today = local_today()
-    if not config.DRY_RUN and any(h.get("date") == today and h.get("posted") for h in history):
+    # Platforms that already got today's reel ("tiktok:buffer" -> "tiktok").
+    done_today = {p.split(":")[0] for h in history if h.get("date") == today for p in h.get("posted") or []}
+    if not config.DRY_RUN and done_today and not config.POST_MISSING:
         log.info("Already posted today (%s): nothing to do", today)
         return {"date": today, "skipped": True}, history
+    if done_today:
+        log.info("Already posted today on %s: posting only to the other platforms", ", ".join(sorted(done_today)))
 
     available = {p.stem for p in config.APP_CLIPS.glob("*.mp4")}
     data = load_today_script(today)
@@ -98,11 +102,11 @@ def run():
     buffer_targets, asset_id = [], None
     if buffer.enabled():
         org = buffer.organization_id()
-        buffer_targets = buffer.channels(org)
+        buffer_targets = [c for c in buffer.channels(org) if c["service"] not in done_today]
         if buffer_targets:
             asset_id = buffer.upload(video, org)
         log.info("Buffer channels: %s", ", ".join(f"{c['service']}:{c['name']}" for c in buffer_targets) or "none")
-    covered = {c["service"] for c in buffer_targets}
+    covered = {c["service"] for c in buffer_targets} | done_today
 
     container = None
     if "instagram" in covered:

@@ -19,6 +19,10 @@ on:
         description: "Post immediately instead of waiting for 18:00"
         type: boolean
         default: true
+      post_missing:
+        description: "Already posted today? Post only to the platforms that did not get it yet"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -68,6 +72,7 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           PUBLISH_AT: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish_now) && 'now' || '18:00' }}
           MUSIC_START: ${{ vars.MUSIC_START }}
+          POST_MISSING: ${{ github.event_name == 'workflow_dispatch' && inputs.post_missing || 'false' }}
           REMOTION_BROWSER: /usr/bin/google-chrome
         run: python -m bot.main
 

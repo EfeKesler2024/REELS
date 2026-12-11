@@ -66,6 +66,8 @@ IG_GRAPH_HOST = env("IG_GRAPH_HOST", "graph.instagram.com")
 IG_GRAPH_VERSION = env("IG_GRAPH_VERSION", "v23.0")
 
 BUFFER_API_KEY = env("BUFFER_API_KEY")
+# Manual runs: post today's reel to platforms that did not get it yet (e.g. one connected later).
+POST_MISSING = (env("POST_MISSING", "false") or "").lower() == "true"
 
 TIKTOK_CLIENT_KEY = env("TIKTOK_CLIENT_KEY")
 TIKTOK_CLIENT_SECRET = env("TIKTOK_CLIENT_SECRET")
