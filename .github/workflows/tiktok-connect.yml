@@ -23,7 +23,9 @@ jobs:
     steps:
       - name: Login link or token exchange
         env:
-          CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          # The client key is a public app identifier (it is part of every TikTok login link), so it can
+          # be a repository variable; a secret value would be shown as *** in the login link.
+          CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY || secrets.TIKTOK_CLIENT_KEY }}
           CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           ADDRESS: ${{ inputs.address }}
           REDIRECT: https://github.com/${{ github.repository }}
