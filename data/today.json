@@ -1,153 +1,82 @@
 {
-  "date": "2026-12-11",
-  "topic": "Mbappé double as Real Madrid win 4-2 at Arsenal",
+  "date": "2026-12-12",
+  "topic": "Celtics beat Spurs 94-84 to win first NBA Cup",
   "palette": "gold",
   "hook": {
-    "en": "Mbappé scored at Arsenal in *83 seconds*",
-    "tr": "Mbappé, Arsenal deplasmanında 83. saniyede gol attı",
+    "en": "Wemby scored *30* and still lost",
+    "tr": "Wemby 30 sayı attı ama yine kaybetti",
     "scene": {
-      "set": "stadium",
+      "set": "court",
       "cast": [
-        {
-          "action": "kick",
-          "kit": "#f5f5f5",
-          "kit2": "#f5f5f5",
-          "number": "10",
-          "hair": "short",
-          "outfit": "jersey"
-        }
+        {"action": "shoot", "kit": "#111111", "kit2": "#111111", "number": "", "hair": "short", "outfit": "jersey"}
       ],
-      "score": "0 - 1",
-      "badge": "83 SEC"
+      "score": "94 - 84",
+      "badge": "30 PTS"
     }
+  },
+  "cover": {
+    "en": "*30 points* weren't enough",
+    "tr": "30 sayı yetmedi"
   },
   "beats": [
     {
-      "en": "Diomande made it *2-0* before minute four",
-      "tr": "Diomande dördüncü dakika dolmadan skoru 2-0 yaptı",
+      "en": "Boston led *53-40* at half-time in Indianapolis",
+      "tr": "Boston, Indianapolis'te devreyi 53-40 önde kapattı",
       "scene": {
-        "set": "stadium",
+        "set": "court",
         "cast": [
-          {
-            "action": "celebrate",
-            "kit": "#f5f5f5",
-            "kit2": "#f5f5f5",
-            "number": "",
-            "hair": "short",
-            "outfit": "jersey"
-          },
-          {
-            "action": "cheer",
-            "kit": "#f5f5f5",
-            "kit2": "#f5f5f5",
-            "number": "10",
-            "hair": "short",
-            "outfit": "jersey"
-          }
+          {"action": "dribble", "kit": "#007a33", "kit2": "#007a33", "number": "0", "hair": "short", "outfit": "jersey"}
         ],
-        "score": "0 - 2",
-        "badge": "4'"
+        "score": "53 - 40",
+        "badge": "HALF"
       }
     },
     {
-      "en": "Then Mbappé's *solo run* made it 3-1",
-      "tr": "Ardından Mbappé'nin tek başına koşusu skoru 3-1 yaptı",
-      "scene": {
-        "set": "stadium",
-        "cast": [
-          {
-            "action": "run",
-            "kit": "#f5f5f5",
-            "kit2": "#f5f5f5",
-            "number": "10",
-            "hair": "short",
-            "outfit": "jersey"
-          }
-        ],
-        "score": "1 - 3",
-        "badge": ""
-      }
-    },
-    {
-      "en": "Bellingham made it *4-2* before half-time",
-      "tr": "Bellingham devre bitmeden skoru 4-2 yaptı",
+      "en": "Then the Spurs cut it to *76-72*",
+      "tr": "Sonra Spurs farkı 76-72'ye indirdi",
       "scene": {
         "set": "living_room",
         "cast": [
-          {
-            "action": "shocked",
-            "kit": "#dc2626",
-            "kit2": "#1f2937",
-            "number": "",
-            "hair": "cap",
-            "outfit": "hoodie"
-          },
-          {
-            "action": "clap",
-            "kit": "#f5f5f5",
-            "kit2": "#1f2937",
-            "number": "",
-            "hair": "long",
-            "outfit": "hoodie"
-          }
+          {"action": "shocked", "kit": "#007a33", "kit2": "#1f2937", "number": "", "hair": "cap", "outfit": "hoodie"},
+          {"action": "cheer", "kit": "#111111", "kit2": "#9ca3af", "number": "", "hair": "long", "outfit": "hoodie"}
         ],
-        "score": "2 - 4",
-        "badge": ""
+        "score": "76 - 72",
+        "badge": "6:19"
       }
     },
     {
-      "en": "Six wins from six: Real Madrid *top* the table",
-      "tr": "Altıda altı galibiyet: Real Madrid zirvede",
+      "en": "Paul George answered with *22 points*",
+      "tr": "Paul George 22 sayıyla cevap verdi",
       "scene": {
-        "set": "stadium",
+        "set": "court",
         "cast": [
-          {
-            "action": "clap",
-            "kit": "#f5f5f5",
-            "kit2": "#f5f5f5",
-            "number": "",
-            "hair": "short",
-            "outfit": "jersey"
-          },
-          {
-            "action": "celebrate",
-            "kit": "#f5f5f5",
-            "kit2": "#f5f5f5",
-            "number": "10",
-            "hair": "short",
-            "outfit": "jersey"
-          },
-          {
-            "action": "cheer",
-            "kit": "#f5f5f5",
-            "kit2": "#f5f5f5",
-            "number": "",
-            "hair": "short",
-            "outfit": "jersey"
-          }
+          {"action": "shoot", "kit": "#007a33", "kit2": "#007a33", "number": "", "hair": "none", "outfit": "jersey"}
         ],
-        "score": "2 - 4",
-        "badge": "6/6"
+        "score": "87 - 73",
+        "badge": "22 PTS"
+      }
+    },
+    {
+      "en": "Celtics win their *first NBA Cup*, Tatum named MVP",
+      "tr": "Celtics ilk NBA Cup'ını kazandı, Tatum MVP seçildi",
+      "scene": {
+        "set": "podium",
+        "cast": [
+          {"action": "trophy", "kit": "#007a33", "kit2": "#007a33", "number": "0", "hair": "short", "outfit": "jersey"},
+          {"action": "celebrate", "kit": "#007a33", "kit2": "#007a33", "number": "", "hair": "none", "outfit": "jersey"},
+          {"action": "clap", "kit": "#007a33", "kit2": "#007a33", "number": "", "hair": "short", "outfit": "jersey"}
+        ],
+        "score": "94 - 84",
+        "badge": "MVP"
       }
     }
   ],
   "bridge": {
-    "en": "Elite players have coaches. I ask my AI coach daily.",
-    "tr": "Elit oyuncuların koçları var. Ben her gün AI koçuma soruyorum."
+    "en": "Champions track everything. I log my meals in seconds.",
+    "tr": "Şampiyonlar her şeyi takip eder. Ben öğünlerimi saniyeler içinde kaydediyorum."
   },
-  "feature": "ai_coach",
-  "caption_en": "Two goals in four minutes, an Mbappé double and a 4-2 win at the Emirates: Real Madrid are perfect in the Champions League. Is this the team to beat this season?",
-  "caption_tr": "Dört dakikada iki gol, Mbappé'den iki gol ve Emirates'te 4-2'lik galibiyet: Real Madrid Şampiyonlar Ligi'nde kusursuz. Bu sezon yenilmesi gereken takım bu mu?",
-  "hashtags": [
-    "mbappe",
-    "realmadrid",
-    "arsenal",
-    "championsleague",
-    "ucl",
-    "football",
-    "halamadrid",
-    "bellingham",
-    "fitness",
-    "training"
-  ]
+  "feature": "meal_log",
+  "caption_en": "Victor Wembanyama dropped 30 points, but Paul George's 22 and Boston's defense won the Celtics their first NBA Cup, 94-84. Was Tatum the right MVP pick?",
+  "caption_tr": "Victor Wembanyama 30 sayı attı ama Paul George'un 22 sayısı ve Boston savunması Celtics'e 94-84'lük skorla ilk NBA Cup'ını getirdi. Sence MVP Tatum'a mı verilmeliydi?",
+  "hashtags": ["nbacup", "celtics", "spurs", "wembanyama", "jaysontatum", "paulgeorge", "nba", "basketball", "fitness", "nutrition"]
 }
