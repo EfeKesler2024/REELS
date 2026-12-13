@@ -216,8 +216,8 @@ class SpecTests(unittest.TestCase):
 
     def test_longer_feature_clip_extends_the_video(self):
         from bot import render
-        self.assertEqual(render.video_length(3.2), 30)
-        self.assertAlmostEqual(render.video_length(6.8), 33.5)
+        self.assertEqual(render.video_length(3.2), 16)
+        self.assertAlmostEqual(render.video_length(6.8), 19.5)
 
 class BufferTest(unittest.TestCase):
     def test_upload_then_share_now_on_each_channel(self):

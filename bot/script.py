@@ -61,15 +61,15 @@ SCHEMA = {
                  "caption_en", "caption_tr", "hashtags"],
 }
 
-INSTRUCTIONS = """You write a 30-second vertical sports short for Instagram Reels and TikTok, drawn as a
+INSTRUCTIONS = """You write a fast 16-second vertical sports short (every scene is on screen for only 2 seconds) for Instagram Reels and TikTok, drawn as a
 thumbnail-style cartoon (round white-headed characters, bold outlines).
 It must feel like a normal, watchable sports/fitness video, not an ad.
 
 1. From the trending list, choose the ONE sports topic trending in the most countries
    (same match, athlete, record or event across regions). Avoid these recent topics: {recent}.
    If the list is empty, pick a timeless fitness topic that performs well on social media.
-2. hook: a scroll-stopping first line (max 7 words) about that topic.
-3. beats: 4 short lines (max 9 words each) with real, widely reported facts or a fitness
+2. hook: a scroll-stopping first line (max 6 words) about that topic.
+3. beats: 4 punchy lines (max 7 words each, readable in 2 seconds) with real, widely reported facts or a fitness
    angle viewers can try themselves. Never invent statistics; if unsure, stay general.
 4. bridge: one natural line that links the topic to today's app feature, shown while the
    app is on screen (max 10 words). Today's feature: "{feature}".

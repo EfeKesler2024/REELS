@@ -3,7 +3,7 @@ import { Easing, interpolate } from "remotion";
 export const W = 1080;
 export const H = 1920;
 export const FPS = 30;
-export const TOTAL = 30;
+export const TOTAL = 16;
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const easeOut = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
@@ -64,21 +64,23 @@ export type ReelProps = {
   app_clip_seconds?: number; // length of the feature clip
 };
 
-// Timeline (seconds): the ad sits in the middle, the video ends on the story. The app moment
-// grows when the feature clip is longer than 3.3 s (e.g. the full program-builder flow).
+// Timeline (seconds): every story scene is SCENE (2 s) long so the reel moves fast; the ad sits in
+// the middle unchanged (feature clip, then the store card) and the video ends on the story. The app
+// moment grows when the feature clip is longer than 3.3 s (e.g. the full program-builder flow).
+export const SCENE = 2;
 export function timeline(clipSeconds?: number) {
   const brandAt = Math.max(3.9, 0.6 + (clipSeconds || 3.2));
   const app = brandAt + 2.1;
-  const a = 12.5, b = a + app;
+  const a = 3 * SCENE, b = a + app;
   const slots = [
-    { id: "hook", start: 0, end: 4.5 },
-    { id: "beat0", start: 4.5, end: 8.5 },
-    { id: "beat1", start: 8.5, end: a },
+    { id: "hook", start: 0, end: SCENE },
+    { id: "beat0", start: SCENE, end: 2 * SCENE },
+    { id: "beat1", start: 2 * SCENE, end: a },
     { id: "app", start: a, end: b },
-    { id: "beat2", start: b, end: b + 5.5 },
-    { id: "beat3", start: b + 5.5, end: b + 11.5 },
+    { id: "beat2", start: b, end: b + SCENE },
+    { id: "beat3", start: b + SCENE, end: b + 2 * SCENE },
   ];
-  return { slots, brandAt, total: b + 11.5 };
+  return { slots, brandAt, total: b + 2 * SCENE };
 }
 export const SLOTS = timeline().slots;
 export const BRAND_AT = timeline().brandAt;

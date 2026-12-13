@@ -3,8 +3,9 @@ the brand card and the music, is one Remotion composition fed with today's scrip
 Style: thumbnail-like cartoon (round white heads, bold outlines); every line carries a scene
 (set + up to 3 cast members with an action) drawn by remotion/src/cartoon.
 
-Timeline (seconds): 0-4.5 hook · 4.5-12.5 beats 1-2 · 12.5-18.5 app moment (feature clip, then
-"FitnessTracker – Now on Google Play Store") · 18.5-30 beats 3-4: the video ends on the story.
+Timeline (seconds): every story scene lasts SCENE (2 s) so the reel moves fast.
+0-2 hook · 2-6 beats 1-2 · 6-12 app moment (feature clip, then "FitnessTracker – Now on Google Play
+Store", unchanged) · 12-16 beats 3-4: the video ends on the story.
 """
 import datetime as dt
 import json
@@ -18,7 +19,8 @@ from . import config
 
 log = logging.getLogger(__name__)
 REMOTION_DIR = config.ROOT / "remotion"
-TOTAL = 30.0
+SCENE = 2.0  # seconds per story scene (hook and each beat); keep in sync with lib.ts
+TOTAL = 5 * SCENE + 6.0  # 16 s with the standard 6 s app moment
 # Keep in sync with remotion/src/cartoon (sets.tsx, character.tsx)
 SETS = ["stadium", "court", "gym", "track", "living_room", "press", "podium", "street"]
 ACTIONS = ["idle", "talk", "point", "wave", "cheer", "celebrate", "clap", "shocked", "sad", "run", "kick",
@@ -57,7 +59,7 @@ def track_length(path):
 
 
 def video_length(clip_seconds=None):
-    """Total length: 30 s, longer when the feature clip needs more than 3.3 s (mirrors lib.ts timeline)."""
+    """Total length: 16 s, longer when the feature clip needs more than 3.3 s (mirrors lib.ts timeline)."""
     return TOTAL + max(0.0, 0.6 + (clip_seconds or 3.2) - 3.9)
 
 

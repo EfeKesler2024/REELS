@@ -2,14 +2,14 @@
 
 Her gün kendiliğinden:
 1. **17:03** – Claude'daki zamanlanmış görev webde dünya genelindeki spor trendini bulur,
-   30 saniyelik senaryoyu (**İngilizce metin + Türkçe altyazı**), her sahnenin çizgi film yönetmenliğini,
+   kısa senaryoyu (**İngilizce metin + Türkçe altyazı**), her sahnenin çizgi film yönetmenliğini,
    açıklamayı ve hashtag'leri yazar ve repoya `data/today.json` olarak kaydeder. (Claude limitlerinden kullanır, ek ücret yok.)
 2. **17:20** – GitHub Actions bu dosyayı okuyup videoyu **Remotion** ile çizer (`remotion/src/cartoon/`).
 3. Video tamamen **çizgi film tarzında** (beyaz yuvarlak kafalı karakterler, kalın siyah çizgiler):
    her sahne için Claude mekânı (stadyum, basketbol sahası, salon, pist, oturma odası, basın toplantısı,
    kürsü, sokak), 1–3 karakteri, hareketlerini (şut, sevinç, şaşkınlık, kupa kaldırma…), forma renklerini,
    skor tabelasını ve küçük rozetleri seçer. Dış görüntü kaynağı yok.
-   Video 30 saniye. Ortadaki 6 saniyelik reklam anında önce **her gün farklı bir özellik** gösterilir
+   Hızlı kurgu: her hikâye sahnesi en fazla 2 saniye (video ~16 sn). Ortadaki 6 saniyelik reklam anında (değişmedi) önce **her gün farklı bir özellik** gösterilir
    (AI özellikleri iki kat sık), ardından "FitnessTracker – Now on Google Play Store / Şimdi Google Play Store'da" kartı çıkar.
    Videonun geri kalanı tamamen günün haberi; video haberle biter.
 4. Instagram Reels ve TikTok'a paylaşır.
