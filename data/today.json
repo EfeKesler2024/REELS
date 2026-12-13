@@ -1,82 +1,83 @@
 {
-  "date": "2026-12-12",
-  "topic": "Celtics beat Spurs 94-84 to win first NBA Cup",
+  "date": "2026-12-13",
+  "topic": "Man City 3-3 Chelsea six-goal thriller",
   "palette": "gold",
   "hook": {
-    "en": "Wemby scored *30* and still lost",
-    "tr": "Wemby 30 sayı attı ama yine kaybetti",
+    "en": "Six goals. One *VAR* twist.",
+    "tr": "Altı gol. Bir VAR sürprizi.",
     "scene": {
-      "set": "court",
+      "set": "living_room",
       "cast": [
-        {"action": "shoot", "kit": "#111111", "kit2": "#111111", "number": "", "hair": "short", "outfit": "jersey"}
+        {"action": "shocked", "kit": "#6cabdd", "kit2": "#1f2937", "number": "", "hair": "cap", "outfit": "hoodie"},
+        {"action": "shocked", "kit": "#034694", "kit2": "#9ca3af", "number": "", "hair": "long", "outfit": "hoodie"}
       ],
-      "score": "94 - 84",
-      "badge": "30 PTS"
+      "score": "3 - 3",
+      "badge": "VAR"
     }
   },
   "cover": {
-    "en": "*30 points* weren't enough",
-    "tr": "30 sayı yetmedi"
+    "en": "How did City *save* this?",
+    "tr": "City bunu nasıl kurtardı?"
   },
   "beats": [
     {
-      "en": "Boston led *53-40* at half-time in Indianapolis",
-      "tr": "Boston, Indianapolis'te devreyi 53-40 önde kapattı",
+      "en": "Colwill put *Chelsea* ahead on 20 minutes",
+      "tr": "Colwill 20. dakikada Chelsea'yi öne geçirdi",
       "scene": {
-        "set": "court",
+        "set": "stadium",
         "cast": [
-          {"action": "dribble", "kit": "#007a33", "kit2": "#007a33", "number": "0", "hair": "short", "outfit": "jersey"}
+          {"action": "kick", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "short", "outfit": "jersey"}
         ],
-        "score": "53 - 40",
-        "badge": "HALF"
+        "score": "0 - 1",
+        "badge": "20'"
       }
     },
     {
-      "en": "Then the Spurs cut it to *76-72*",
-      "tr": "Sonra Spurs farkı 76-72'ye indirdi",
+      "en": "Then *Haaland* and Ndiaye turned it around",
+      "tr": "Sonra Haaland ve Ndiaye maçı çevirdi",
       "scene": {
-        "set": "living_room",
+        "set": "stadium",
         "cast": [
-          {"action": "shocked", "kit": "#007a33", "kit2": "#1f2937", "number": "", "hair": "cap", "outfit": "hoodie"},
-          {"action": "cheer", "kit": "#111111", "kit2": "#9ca3af", "number": "", "hair": "long", "outfit": "hoodie"}
+          {"action": "celebrate", "kit": "#6cabdd", "kit2": "#ffffff", "number": "", "hair": "bun", "outfit": "jersey"},
+          {"action": "cheer", "kit": "#6cabdd", "kit2": "#ffffff", "number": "", "hair": "curly", "outfit": "jersey"}
         ],
-        "score": "76 - 72",
-        "badge": "6:19"
+        "score": "2 - 1",
+        "badge": "62'"
       }
     },
     {
-      "en": "Paul George answered with *22 points*",
-      "tr": "Paul George 22 sayıyla cevap verdi",
+      "en": "Rogers and *Palmer* struck back: 3-2 Chelsea",
+      "tr": "Rogers ve Palmer karşılık verdi: 3-2 Chelsea",
       "scene": {
-        "set": "court",
+        "set": "stadium",
         "cast": [
-          {"action": "shoot", "kit": "#007a33", "kit2": "#007a33", "number": "", "hair": "none", "outfit": "jersey"}
+          {"action": "kick", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "headband", "outfit": "jersey"},
+          {"action": "point", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "none", "outfit": "jersey"}
         ],
-        "score": "87 - 73",
-        "badge": "22 PTS"
+        "score": "2 - 3",
+        "badge": "78'"
       }
     },
     {
-      "en": "Celtics win their *first NBA Cup*, Tatum named MVP",
-      "tr": "Celtics ilk NBA Cup'ını kazandı, Tatum MVP seçildi",
+      "en": "84th minute: a VAR-checked *own goal*, 3-3",
+      "tr": "84. dakika: VAR incelemesinin ardından kendi kalesine gol, 3-3",
       "scene": {
-        "set": "podium",
+        "set": "stadium",
         "cast": [
-          {"action": "trophy", "kit": "#007a33", "kit2": "#007a33", "number": "0", "hair": "short", "outfit": "jersey"},
-          {"action": "celebrate", "kit": "#007a33", "kit2": "#007a33", "number": "", "hair": "none", "outfit": "jersey"},
-          {"action": "clap", "kit": "#007a33", "kit2": "#007a33", "number": "", "hair": "short", "outfit": "jersey"}
+          {"action": "cheer", "kit": "#6cabdd", "kit2": "#ffffff", "number": "", "hair": "bun", "outfit": "jersey"},
+          {"action": "sad", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "short", "outfit": "jersey"}
         ],
-        "score": "94 - 84",
-        "badge": "MVP"
+        "score": "3 - 3",
+        "badge": "84'"
       }
     }
   ],
   "bridge": {
-    "en": "Champions track everything. I log my meals in seconds.",
-    "tr": "Şampiyonlar her şeyi takip eder. Ben öğünlerimi saniyeler içinde kaydediyorum."
+    "en": "Comebacks need a plan. Mine comes from FitnessTracker.",
+    "tr": "Geri dönüşler plan ister. Benimki FitnessTracker'dan."
   },
-  "feature": "meal_log",
-  "caption_en": "Victor Wembanyama dropped 30 points, but Paul George's 22 and Boston's defense won the Celtics their first NBA Cup, 94-84. Was Tatum the right MVP pick?",
-  "caption_tr": "Victor Wembanyama 30 sayı attı ama Paul George'un 22 sayısı ve Boston savunması Celtics'e 94-84'lük skorla ilk NBA Cup'ını getirdi. Sence MVP Tatum'a mı verilmeliydi?",
-  "hashtags": ["nbacup", "celtics", "spurs", "wembanyama", "jaysontatum", "paulgeorge", "nba", "basketball", "fitness", "nutrition"]
+  "feature": "program",
+  "caption_en": "Chelsea led twice at the Etihad, but Levi Colwill's VAR-checked own goal on 84 minutes rescued a 3-3 draw for Manchester City. Fair result or did Chelsea throw it away?",
+  "caption_tr": "Chelsea Etihad'da iki kez öne geçti, ancak Levi Colwill'in 84. dakikada VAR incelemesiyle onaylanan kendi kalesine golü Manchester City'ye 3-3'lük beraberliği getirdi. Adil bir sonuç mu, yoksa Chelsea galibiyeti elinden mi kaçırdı?",
+  "hashtags": ["premierleague", "mancity", "chelsea", "haaland", "colepalmer", "football", "var", "mcichel", "workout", "fitness"]
 }
