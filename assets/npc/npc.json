@@ -288,5 +288,160 @@
    "cycling",
    "outdoor"
   ]
+ },
+ {
+  "file": "npc34-sleep-rest-day.jpg",
+  "desc": "Woman sleeping, card: Rest day / Recovery matters (English text already on the image)",
+  "tags": [
+   "rest",
+   "sleep",
+   "recovery",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc35-poster-stronger-you.jpg",
+  "desc": "Poster: A STRONGER YOU, Start your fitness journey (English text already on the image)",
+  "tags": [
+   "motivation",
+   "start",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc36-poster-workout.jpg",
+  "desc": "Poster: WORKOUT plans, coach and squat, card Set 3/4 Reps 10 (English text already on the image)",
+  "tags": [
+   "workout",
+   "squat",
+   "coaching",
+   "program",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc37-poster-running.jpg",
+  "desc": "Poster: RUNNING, card Steps 7,540 / Calories 312 / 32 min (English text already on the image)",
+  "tags": [
+   "cardio",
+   "running",
+   "steps",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc38-poster-nutrition.jpg",
+  "desc": "Poster: NUTRITION, woman cooking, calorie ring 1,250/2,450 (English text already on the image)",
+  "tags": [
+   "nutrition",
+   "cooking",
+   "calories",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc39-poster-group-class.jpg",
+  "desc": "Poster: GROUP CLASS, Stronger together, kettlebell (English text already on the image)",
+  "tags": [
+   "group",
+   "kettlebell",
+   "cardio",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc40-poster-stretching.jpg",
+  "desc": "Poster: STRETCHING, card Time 12 min (English text already on the image)",
+  "tags": [
+   "recovery",
+   "mobility",
+   "stretching",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc41-poster-rest.jpg",
+  "desc": "Poster: REST, fist bump, card Rest day (English text already on the image)",
+  "tags": [
+   "rest",
+   "recovery",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc42-poster-progress.jpg",
+  "desc": "Poster: PROGRESS, goal ring 78%, Steps/Calories/Workout card (English text already on the image)",
+  "tags": [
+   "progress",
+   "stats",
+   "steps",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc43-poster-hiit.jpg",
+  "desc": "Poster: HIIT, push-ups, card Calories 408 / Time 20:00 (English text already on the image)",
+  "tags": [
+   "hiit",
+   "cardio",
+   "workout",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc44-poster-goal-reached.jpg",
+  "desc": "Poster: GOAL REACHED!, high five, Daily goal done (English text already on the image)",
+  "tags": [
+   "progress",
+   "goal",
+   "celebration",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc45-poster-ai-coach.jpg",
+  "desc": "Poster: AI COACH, group, motivational message bubble (English text already on the image)",
+  "tags": [
+   "ai",
+   "coach",
+   "motivation",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
+ },
+ {
+  "file": "npc46-poster-better-you.jpg",
+  "desc": "Poster: A BETTER YOU STARTS NOW, FitnessTracker logo (English text already on the image)",
+  "tags": [
+   "motivation",
+   "brand",
+   "ending",
+   "poster"
+  ],
+  "text": true,
+  "poster": true
  }
 ]

@@ -45,6 +45,14 @@ class CinemaTest(unittest.TestCase):
         self.assertEqual(formats.count("coach"), 2)
         self.assertEqual(set(formats), set(cinema.FORMATS))
 
+    def test_posters_never_in_the_phone(self):
+        d = sample()
+        d["app"]["npc"] = "npc43-poster-hiit"
+        d["hook"]["npc"] = "npc43-poster-hiit"
+        v = cinema.validate(d)
+        self.assertTrue(v["hook"]["poster"])
+        self.assertNotIn(v["app"]["npc"], cinema.poster_ids())
+
     def test_layers_exist_for_every_npc(self):
         for n in cinema.npc_ids():
             self.assertTrue((cinema.NPC_DIR / "layers" / f"{n}-fg.webp").exists(), n)

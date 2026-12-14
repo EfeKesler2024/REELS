@@ -7,7 +7,7 @@ import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, Easing
    English lines with Turkish subtitles. Props come from bot/cinema.py (build_spec). */
 
 export type Line = { en: string; tr: string };
-export type Shot = Line & { npc: string };
+export type Shot = Line & { npc: string; poster?: boolean };
 export type CinemaProps = {
   format: "coach" | "meal" | "program" | "meal_log" | "workout_log" | "stats";
   hook: Shot;
@@ -146,7 +146,7 @@ const ShotScene: React.FC<{ shot: Shot; dur: number; move: Move; size?: number; 
       <Grade />
       <Glow f={f} />
       <Motes f={f} />
-      <TextBlock line={shot} f={f} size={size} top={1150} />
+      <TextBlock line={shot} f={f} size={shot.poster ? Math.min(size, 84) : size} top={shot.poster ? 1370 : 1150} />
       <StoreBar store={p.store} logo={p.logo} name={p.app_name} />
       <Flash f={f} len={first ? 8 : 4} o={first ? 0.75 : 0.5} />
     </AbsoluteFill>

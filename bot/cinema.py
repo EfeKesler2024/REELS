@@ -49,11 +49,20 @@ FPS = 30
 FRAMES = {"hook": 54, "beat": 48, "app": 156, "payoff": 54, "end": 66}  # keep in sync with CinemaReel.tsx
 
 
-def npc_ids():
+def _npcs():
     try:
-        return [Path(e["file"]).stem for e in json.loads((NPC_DIR / "npc.json").read_text(encoding="utf-8"))]
+        return json.loads((NPC_DIR / "npc.json").read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return []
+
+
+def npc_ids():
+    return [Path(e["file"]).stem for e in _npcs()]
+
+
+def poster_ids():
+    """NPC images that already carry an English headline / cards (framed in the upper part)."""
+    return {Path(e["file"]).stem for e in _npcs() if e.get("poster")}
 
 
 def video_length(beats=3):
@@ -87,24 +96,27 @@ def validate(data):
     if not 2 <= len(data["beats"]) <= 4:
         raise ValueError("Script needs 2-4 beats")
     known = npc_ids()
+    posters = poster_ids()
     used = []
 
-    def pick(want):
-        if want in known and want not in used:
+    def pick(want, allow_poster=True):
+        pool = [n for n in known if allow_poster or n not in posters]
+        if want in pool and want not in used:
             used.append(want)
             return want
-        free = [n for n in known if n not in used] or known
+        free = [n for n in pool if n not in used] or pool
         choice = free[len(used) % len(free)] if free else want
         used.append(choice)
         return choice
 
     out = dict(data)
-    out["hook"] = {**_line(data["hook"], "hook"), "npc": pick(data["hook"].get("npc"))}
-    out["beats"] = [{**_line(b, "beat"), "npc": pick(b.get("npc"))} for b in data["beats"]]
-    out["payoff"] = {**_line(data["payoff"], "payoff"), "npc": pick(data["payoff"].get("npc"))}
+    shot = lambda item, name: (lambda n: {**_line(item, name), "npc": n, "poster": n in posters})(pick(item.get("npc")))
+    out["hook"] = shot(data["hook"], "hook")
+    out["beats"] = [shot(b, "beat") for b in data["beats"]]
+    out["payoff"] = shot(data["payoff"], "payoff")
     out["cta"] = _line(data["cta"], "cta")
     app = data["app"] if isinstance(data["app"], dict) else {}
-    clean = {"npc": pick(app.get("npc"))}
+    clean = {"npc": pick(app.get("npc"), allow_poster=False)}  # the phone shows the picture as the app's header
     if fmt == "coach":
         if not str(app.get("question", "")).strip() or not str(app.get("answer", "")).strip():
             raise ValueError("coach app needs question and answer")
