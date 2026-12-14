@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitnessTracker – AI fitness coach on Google Play</title>
+<meta name="description" content="FitnessTracker: AI Coach, AI meal photo analysis, AI workout programs, meal and workout logging and weekly stats. Now on Google Play. / Şimdi Google Play Store'da.">
+<meta property="og:title" content="FitnessTracker – AI fitness coach">
+<meta property="og:description" content="AI Coach, meal photo analysis, workout programs and stats. Now on Google Play. / Şimdi Google Play Store'da.">
+<meta property="og:image" content="https://efekesler2024.github.io/REELS/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1C0F33">
+<link rel="icon" href="img/logo.png">
+<style>
+@font-face { font-family: "Arch"; src: url("fonts/archivo-black.ttf"); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+@font-face { font-family: "Arch"; src: url("fonts/archivo-black-ext.ttf"); unicode-range: U+0100-024F; font-display: swap; }
+@font-face { font-family: "Disp"; src: url("fonts/InterDisplay-Bold.otf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Body"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; font-display: swap; }
+:root { --bg: #1C0F33; --card: #2A1848; --line: #3E2766; --lime: #B6F03C; --orange: #FF8A3D; --pink: #FF5FA2; --cream: #FFE9D6; --muted: #CDBBE8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: #fff; font: 500 17px/1.55 Body, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+.grad { background: linear-gradient(180deg, #FFD27A, var(--orange) 45%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 8px rgba(20,9,31,.85)); }
+.tr { color: var(--cream); opacity: .85; font: 500 .95em Body; }
+
+/* hero */
+.hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero picture, .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(59,42,120,.35) 0%, rgba(28,15,51,.1) 35%, rgba(28,15,51,.92) 78%, var(--bg) 100%); }
+.hero .wrap { position: relative; z-index: 1; padding-bottom: 56px; width: 100%; }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 20px Disp; margin-bottom: 22px; }
+.brand img { width: 46px; height: 46px; border-radius: 12px; }
+h1 { font: 400 clamp(44px, 9vw, 86px)/1.02 Arch; letter-spacing: -1px; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.lead { margin: 16px 0 26px; font-size: clamp(18px, 2.4vw, 22px); max-width: 620px; }
+.cta { display: inline-flex; align-items: center; gap: 14px; background: var(--lime); color: #14091F; text-decoration: none; padding: 18px 30px; border-radius: 999px;
+  font: 700 21px Disp; box-shadow: 0 14px 40px rgba(182,240,60,.3); transition: transform .15s; }
+.cta:hover { transform: translateY(-2px); }
+.cta .tri { width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 17px solid #14091F; }
+.cta small { display: block; font: 500 13px Body; opacity: .8; }
+.note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+/* features */
+section { padding: 70px 0 10px; }
+h2 { font: 400 clamp(30px, 5vw, 46px)/1.08 Arch; margin-bottom: 8px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 28px; }
+.f { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 20px; }
+.f b { display: block; font: 700 19px Disp; margin-bottom: 4px; }
+.f .tag { display: inline-block; font: 700 12px Disp; color: #14091F; background: var(--lime); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+.f p { color: var(--muted); font-size: 15px; }
+
+/* screens */
+.screens { display: flex; gap: 18px; overflow-x: auto; padding: 28px 2px 18px; scroll-snap-type: x mandatory; }
+.screens figure { flex: 0 0 auto; width: 230px; scroll-snap-align: start; }
+.screens img { width: 230px; height: auto; border-radius: 30px; border: 3px solid rgba(255,201,154,.55); box-shadow: 0 20px 50px rgba(255,110,90,.25); display: block; }
+.screens figcaption { margin-top: 10px; font: 700 15px Disp; text-align: center; }
+.small { font-size: 13px; color: var(--muted); }
+
+/* final */
+.final { margin: 60px 0 0; position: relative; border-radius: 30px; overflow: hidden; }
+.final img { width: 100%; height: 420px; object-fit: cover; object-position: 50% 20%; display: block; }
+.final .over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; background: linear-gradient(180deg, rgba(28,15,51,.1), rgba(28,15,51,.9)); }
+footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="img/hero.webp" alt="Illustrated athlete holding dumbbells at a beach gym at sunset">
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.png" alt="">FitnessTracker</div>
+    <h1>Your <span class="grad">AI fitness</span><br>coach</h1>
+    <p class="lead">Ask the AI Coach, snap your meal for calories and macros, get a workout program built for you and track it all.<br>
+      <span class="tr">AI koçun cebinde: soru sor, öğününün fotoğrafını çek, sana özel antrenman programını al, hepsini takip et.</span></p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=efekesler.fitness">
+      <span class="tri"></span><span>Get it on Google Play<small>Google Play'den indir</small></span>
+    </a>
+    <p class="note">Free to download · Android · Ücretsiz indir</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Everything in <span class="grad">one app</span></h2>
+    <p class="tr">Hepsi tek uygulamada</p>
+    <div class="features">
+      <div class="f"><span class="tag">AI</span><b>AI Coach</b><p>Training, nutrition and recovery questions answered in seconds.<br><span class="tr">Antrenman, beslenme ve toparlanma soruların saniyeler içinde cevaplanır.</span></p></div>
+      <div class="f"><span class="tag">AI</span><b>Meal photo analysis</b><p>Take a photo of your plate, get estimated calories and macros.<br><span class="tr">Tabağının fotoğrafını çek, tahmini kalori ve makroları gör.</span></p></div>
+      <div class="f"><span class="tag">AI</span><b>Workout programs</b><p>A plan built around your goal, level and schedule.<br><span class="tr">Hedefine, seviyene ve programına göre hazırlanan plan.</span></p></div>
+      <div class="f"><b>Meal &amp; workout log</b><p>Log meals, sets and reps in a few taps.<br><span class="tr">Öğünlerini, setlerini ve tekrarlarını birkaç dokunuşla kaydet.</span></p></div>
+      <div class="f"><b>Weekly stats</b><p>Calories, water and steps on one chart.<br><span class="tr">Kalori, su ve adımların tek grafikte.</span></p></div>
+      <div class="f"><b>Sunset theme</b><p>A new look for every screen, or switch to Dark / Light.<br><span class="tr">Her ekranda yeni görünüm; istersen Koyu ya da Aydınlık.</span></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Take a <span class="grad">look</span></h2>
+    <p class="tr">Uygulamaya göz at</p>
+    <div class="screens">
+      <figure><img src="img/home.webp" alt="Home screen with steps and calories" loading="lazy" width="230" height="498"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/coach.webp" alt="AI Coach answering a protein question" loading="lazy" width="230" height="498"><figcaption>AI Coach</figcaption></figure>
+      <figure><img src="img/photo.webp" alt="Meal photo analysis result" loading="lazy" width="230" height="498"><figcaption>Photo analysis</figcaption></figure>
+      <figure><img src="img/program.webp" alt="AI workout program" loading="lazy" width="230" height="498"><figcaption>AI program</figcaption></figure>
+      <figure><img src="img/stats.webp" alt="Weekly stats charts" loading="lazy" width="230" height="498"><figcaption>Stats</figcaption></figure>
+    </div>
+    <p class="small">Screens are illustrative · Ekran görüntüleri temsilidir</p>
+  </section>
+
+  <div class="final">
+    <img src="img/hero2.webp" alt="Illustrated athlete on a scale taking a progress selfie at sunset" loading="lazy">
+    <div class="over">
+      <h2>Start <span class="grad">today</span></h2>
+      <p class="tr" style="margin-bottom:18px">Bugün başla</p>
+      <div><a class="cta" href="https://play.google.com/store/apps/details?id=efekesler.fitness"><span class="tri"></span><span>Get it on Google Play<small>Google Play'den indir</small></span></a></div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  © 2026 FitnessTracker · Android app by Efe Kesler · Google Play is a trademark of Google LLC.
+</footer>
+</body>
+</html>
