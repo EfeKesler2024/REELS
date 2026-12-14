@@ -1,83 +1,49 @@
 {
-  "date": "2026-12-13",
-  "topic": "Man City 3-3 Chelsea six-goal thriller",
-  "palette": "gold",
+  "style": "cinema",
+  "date": "2026-12-14",
+  "topic": "Rest time between sets",
+  "format": "coach",
   "hook": {
-    "en": "Six goals. One *VAR* twist.",
-    "tr": "Altı gol. Bir VAR sürprizi.",
-    "scene": {
-      "set": "living_room",
-      "cast": [
-        {"action": "shocked", "kit": "#6cabdd", "kit2": "#1f2937", "number": "", "hair": "cap", "outfit": "hoodie"},
-        {"action": "shocked", "kit": "#034694", "kit2": "#9ca3af", "number": "", "hair": "long", "outfit": "hoodie"}
-      ],
-      "score": "3 - 3",
-      "badge": "VAR"
-    }
+    "en": "How long should you *rest* between sets?",
+    "tr": "Setler arasında ne kadar dinlenmelisin?",
+    "npc": "npc07-rack-veteran"
   },
   "cover": {
-    "en": "How did City *save* this?",
-    "tr": "City bunu nasıl kurtardı?"
+    "en": "Are you resting *too little*?",
+    "tr": "Çok az mı dinleniyorsun?"
   },
   "beats": [
     {
-      "en": "Colwill put *Chelsea* ahead on 20 minutes",
-      "tr": "Colwill 20. dakikada Chelsea'yi öne geçirdi",
-      "scene": {
-        "set": "stadium",
-        "cast": [
-          {"action": "kick", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "short", "outfit": "jersey"}
-        ],
-        "score": "0 - 1",
-        "badge": "20'"
-      }
+      "en": "Rushing back *cuts* your reps",
+      "tr": "Aceleyle dönmek tekrarlarını düşürür",
+      "npc": "npc11-box-rest-woman"
     },
     {
-      "en": "Then *Haaland* and Ndiaye turned it around",
-      "tr": "Sonra Haaland ve Ndiaye maçı çevirdi",
-      "scene": {
-        "set": "stadium",
-        "cast": [
-          {"action": "celebrate", "kit": "#6cabdd", "kit2": "#ffffff", "number": "", "hair": "bun", "outfit": "jersey"},
-          {"action": "cheer", "kit": "#6cabdd", "kit2": "#ffffff", "number": "", "hair": "curly", "outfit": "jersey"}
-        ],
-        "score": "2 - 1",
-        "badge": "62'"
-      }
+      "en": "Most people just *guess*",
+      "tr": "Çoğu kişi sadece tahmin ediyor",
+      "npc": "npc18-smartwatch-gym-man"
     },
     {
-      "en": "Rogers and *Palmer* struck back: 3-2 Chelsea",
-      "tr": "Rogers ve Palmer karşılık verdi: 3-2 Chelsea",
-      "scene": {
-        "set": "stadium",
-        "cast": [
-          {"action": "kick", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "headband", "outfit": "jersey"},
-          {"action": "point", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "none", "outfit": "jersey"}
-        ],
-        "score": "2 - 3",
-        "badge": "78'"
-      }
-    },
-    {
-      "en": "84th minute: a VAR-checked *own goal*, 3-3",
-      "tr": "84. dakika: VAR incelemesinin ardından kendi kalesine gol, 3-3",
-      "scene": {
-        "set": "stadium",
-        "cast": [
-          {"action": "cheer", "kit": "#6cabdd", "kit2": "#ffffff", "number": "", "hair": "bun", "outfit": "jersey"},
-          {"action": "sad", "kit": "#034694", "kit2": "#034694", "number": "", "hair": "short", "outfit": "jersey"}
-        ],
-        "score": "3 - 3",
-        "badge": "84'"
-      }
+      "en": "Big lifts need *longer* breaks",
+      "tr": "Büyük hareketler daha uzun mola ister",
+      "npc": "npc10-chalk-rack-veteran"
     }
   ],
-  "bridge": {
-    "en": "Comebacks need a plan. Mine comes from FitnessTracker.",
-    "tr": "Geri dönüşler plan ister. Benimki FitnessTracker'dan."
+  "app": {
+    "npc": "npc25-coach-squat",
+    "question": "How long should I rest between sets?",
+    "answer": "Big compound lifts like squats and deadlifts: rest 2–5 min, so you can repeat your reps with good form.\n\nAccessory moves like curls or calf raises: 1–2 min is usually enough. Example: squats 3 min, curls 90 s."
   },
-  "feature": "program",
-  "caption_en": "Chelsea led twice at the Etihad, but Levi Colwill's VAR-checked own goal on 84 minutes rescued a 3-3 draw for Manchester City. Fair result or did Chelsea throw it away?",
-  "caption_tr": "Chelsea Etihad'da iki kez öne geçti, ancak Levi Colwill'in 84. dakikada VAR incelemesiyle onaylanan kendi kalesine golü Manchester City'ye 3-3'lük beraberliği getirdi. Adil bir sonuç mu, yoksa Chelsea galibiyeti elinden mi kaçırdı?",
-  "hashtags": ["premierleague", "mancity", "chelsea", "haaland", "colepalmer", "football", "var", "mcichel", "workout", "fitness"]
+  "payoff": {
+    "en": "Heavy lifts: *2–5 min* rest",
+    "tr": "Ağır hareketler: 2–5 dk dinlenme",
+    "npc": "npc21-water-break-man"
+  },
+  "cta": {
+    "en": "How long do *you* rest?",
+    "tr": "Sen ne kadar dinleniyorsun?"
+  },
+  "caption_en": "Short rest feels productive, but on heavy squats and deadlifts it can cost you reps. How long do you rest between sets?",
+  "caption_tr": "Kısa dinlenme verimli hissettirir ama ağır squat ve deadliftte tekrar kaybettirebilir. Sen setler arasında ne kadar dinleniyorsun?",
+  "hashtags": ["resttime", "strengthtraining", "gymtips", "squat", "deadlift", "workouttips", "liftingtips", "fitnesstracker", "aicoach"]
 }
