@@ -32,6 +32,10 @@ export type CinemaProps = {
 };
 
 export const FPS = 30;
+/* Instagram / TikTok cover the top ~220 px (header), the bottom ~420 px (user name, caption) and a
+   ~150 px strip on the right (like / comment / share). Everything important stays out of those zones:
+   the store line sits at the top under the header, the big lines sit in the middle-left area. */
+const SAFE = { top: 230, bottom: 1500, right: 160 };
 const BG = "#1C0F33", ORANGE = "#FF8A3D", LIME = "#B6F03C", CREAM = "#FFE9D6", PINK = "#FF5FA2";
 // Timeline in frames
 export const T = { hook: 54, beat: 48, app: 156, payoff: 54, end: 66 };
@@ -88,7 +92,7 @@ const Leak: React.FC<{ f: number; at: number }> = ({ f, at }) => {
 
 /* Store line shown on almost every scene */
 const StoreBar: React.FC<{ store: Line; logo: string | null; name: string; o?: number }> = ({ store, logo, name, o = 1 }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, bottom: 150, display: "flex", justifyContent: "center", opacity: o }}>
+  <div style={{ position: "absolute", left: 0, right: 0, top: SAFE.top, display: "flex", justifyContent: "center", opacity: o }}>
     <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "14px 30px 14px 16px", borderRadius: 999, background: "rgba(28,15,51,0.75)",
       border: "2px solid rgba(255,201,154,0.55)", boxShadow: "0 10px 40px rgba(255,120,80,0.35)" }}>
       {logo ? <Img src={staticFile(logo)} style={{ width: 58, height: 58, borderRadius: 14 }} /> : null}
@@ -101,9 +105,10 @@ const StoreBar: React.FC<{ store: Line; logo: string | null; name: string; o?: n
 );
 
 /* ---------- 2.5D parallax shot ---------- */
-type Move = "push" | "pull" | "left" | "right" | "rise";
-const Parallax: React.FC<{ id: string; f: number; dur: number; move: Move }> = ({ id, f, dur, move }) => {
+type Move = "push" | "pull" | "left" | "right" | "rise" | "still";
+const Parallax: React.FC<{ id: string; f: number; dur: number; move: Move; poster?: boolean }> = ({ id, f, dur, move, poster }) => {
   const t = c01(f / dur), e = eo(t);
+  if (poster) move = "still";
   // background: slow, opposite direction; character: faster, toward the camera
   const m = {
     push: { bs: [1.16, 1.1], bx: [0, 0], fs: [1.02, 1.12], fx: [0, 0], fy: [30, -10] },
@@ -111,6 +116,7 @@ const Parallax: React.FC<{ id: string; f: number; dur: number; move: Move }> = (
     left: { bs: [1.14, 1.14], bx: [30, -30], fs: [1.06, 1.1], fx: [-50, 40], fy: [10, 0] },
     right: { bs: [1.14, 1.14], bx: [-30, 30], fs: [1.06, 1.1], fx: [50, -40], fy: [10, 0] },
     rise: { bs: [1.12, 1.16], bx: [0, 0], fs: [1.04, 1.1], fx: [0, 0], fy: [80, 0] },
+    still: { bs: [1.0, 1.025], bx: [0, 0], fs: [1, 1], fx: [0, 0], fy: [0, 0] },  // framed posters stay in place
   }[move];
   const L = (a: number[]) => a[0] + (a[1] - a[0]) * e;
   return (
@@ -127,7 +133,7 @@ const Parallax: React.FC<{ id: string; f: number; dur: number; move: Move }> = (
 /* ---------- scenes ---------- */
 const MOVES: Move[] = ["push", "left", "rise", "right", "pull"];
 const TextBlock: React.FC<{ line: Line; f: number; size: number; top: number }> = ({ line, f, size, top }) => (
-  <div style={{ position: "absolute", left: 50, right: 50, top, textAlign: "center" }}>
+  <div style={{ position: "absolute", left: 60, right: SAFE.right, top, textAlign: "center" }}>
     <div style={{ font: `${size}px ArchX`, color: "#fff", lineHeight: 1.04, transform: `scale(${eb(f / 6)})`, textShadow: "0 8px 34px rgba(0,0,0,0.65)" }}>
       <Hi text={line.en.toUpperCase()} />
     </div>
@@ -141,12 +147,12 @@ const ShotScene: React.FC<{ shot: Shot; dur: number; move: Move; size?: number; 
   return (
     <AbsoluteFill style={{ background: BG }}>
       <div style={{ position: "absolute", inset: 0, transform: `translateX(${(1 - enter) * (move === "left" ? -160 : 160)}px)` }}>
-        <Parallax id={shot.npc} f={f} dur={dur} move={move} />
+        <Parallax id={shot.npc} f={f} dur={dur} move={move} poster={shot.poster} />
       </div>
       <Grade />
       <Glow f={f} />
       <Motes f={f} />
-      <TextBlock line={shot} f={f} size={shot.poster ? Math.min(size, 84) : size} top={shot.poster ? 1370 : 1150} />
+      <TextBlock line={shot} f={f} size={shot.poster ? Math.min(size, 76) : Math.min(size, 90)} top={shot.poster ? 1250 : 1000} />
       <StoreBar store={p.store} logo={p.logo} name={p.app_name} />
       <Flash f={f} len={first ? 8 : 4} o={first ? 0.75 : 0.5} />
     </AbsoluteFill>
@@ -354,7 +360,7 @@ const StatsScreen: React.FC<{ p: CinemaProps; f: number }> = ({ p, f }) => {
 
 const AppScene: React.FC<{ p: CinemaProps }> = ({ p }) => {
   const f = useCurrentFrame();
-  const PW = 570, SC = PW / 390, PH = Math.round(844 * SC), PY = 290;
+  const PW = 456, SC = PW / 390, PH = Math.round(844 * SC), PY = 585;
   const enter = eo(f / 14), tilt = Math.sin(f / 55) * 4;
   const sf = Math.max(0, f - 10); // screen time starts once the phone is in
   return (
@@ -363,8 +369,8 @@ const AppScene: React.FC<{ p: CinemaProps }> = ({ p }) => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(59,42,120,0.55), rgba(154,67,130,0.35) 50%, rgba(28,15,51,0.85))" }} />
       <Glow f={f} y={18} />
       <Motes f={f} />
-      <div style={{ position: "absolute", left: 40, right: 40, top: 96, textAlign: "center" }}>
-        <div style={{ font: `${p.app.title.en.length > 16 ? 60 : 76}px ArchX`, whiteSpace: "nowrap", color: "#fff", lineHeight: 1.02, opacity: eo(f / 8) }}><Hi text={p.app.title.en.toUpperCase()} /></div>
+      <div style={{ position: "absolute", left: 40, right: 40, top: 360, textAlign: "center" }}>
+        <div style={{ font: `${p.app.title.en.length > 16 ? 52 : 64}px ArchX`, whiteSpace: "nowrap", color: "#fff", lineHeight: 1.02, opacity: eo(f / 8) }}><Hi text={p.app.title.en.toUpperCase()} /></div>
         <Sub size={36} mt={8} o={eo((f - 3) / 8)}>{p.app.title.tr}</Sub>
       </div>
       <div style={{ position: "absolute", left: (1080 - PW) / 2, top: PY, width: PW, height: PH, perspective: 1800 }}>
@@ -380,7 +386,7 @@ const AppScene: React.FC<{ p: CinemaProps }> = ({ p }) => {
           </div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: PY + PH + 30, textAlign: "center", font: "500 26px Body", color: "rgba(255,255,255,0.72)" }}>Temsili görüntü · Illustrative footage</div>
+      <div style={{ position: "absolute", left: (1080 + PW) / 2 + 30, top: PY + 40, width: 150, font: "500 22px Body", lineHeight: 1.3, color: "rgba(255,255,255,0.75)" }}>Temsili görüntü<br />Illustrative footage</div>
       <StoreBar store={p.store} logo={p.logo} name={p.app_name} />
       <Flash f={f} len={5} o={0.45} />
     </AbsoluteFill>

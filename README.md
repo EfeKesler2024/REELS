@@ -10,7 +10,7 @@ Her gün kendiliğinden:
    olarak iki katmana ayrılmıştır (`assets/npc/layers/`); karakter öne yaklaşırken arka plan farklı hızda kayar.
    Her sahne en fazla 2 saniye: hook sorusu → 3 hızlı NPC sahnesi → telefonda uygulamanın cevabı (Gün Batımı teması,
    "Temsili görüntü" etiketiyle) → sonuç sahnesi → yoruma davet eden soru + "FitnessTracker – Now on Google Play Store /
-   Şimdi Google Play Store'da". Mağaza şeridi neredeyse her sahnede altta durur. Aynı NPC bir videoda iki kez kullanılmaz.
+   Şimdi Google Play Store'da". Mağaza şeridi neredeyse her sahnede **üstte**, Instagram/TikTok başlığının hemen altında durur; büyük yazılar ortada ve sağdaki beğeni/yorum butonlarından uzakta, alt kısım (kullanıcı adı ve açıklama alanı) boş bırakılır. Aynı NPC bir videoda iki kez kullanılmaz.
    (Eski çizgi film formatı `remotion/src/cartoon/` yedek olarak duruyor; `today.json` içinde `"style": "cinema"` yoksa o kullanılır.)
 4. Instagram Reels ve TikTok'a paylaşır.
 
