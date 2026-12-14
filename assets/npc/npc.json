@@ -230,5 +230,63 @@
    "impressive",
    "viral"
   ]
+ },
+ {
+  "file": "npc28-beach-run-woman.jpg",
+  "desc": "Woman running on the beach promenade at sunset, smartwatch",
+  "tags": [
+   "cardio",
+   "running",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc29-curl-veteran-gym.jpg",
+  "desc": "Bearded man doing dumbbell curls in a dark gym",
+  "tags": [
+   "strength",
+   "dumbbell",
+   "gym",
+   "focus"
+  ]
+ },
+ {
+  "file": "npc30-mountain-hike-woman.jpg",
+  "desc": "Woman hiking in the mountains with poles and backpack",
+  "tags": [
+   "cardio",
+   "hiking",
+   "outdoor",
+   "walking"
+  ]
+ },
+ {
+  "file": "npc31-shake-steps-man.jpg",
+  "desc": "Shirtless man resting on steps with a protein shake and towel",
+  "tags": [
+   "nutrition",
+   "protein",
+   "rest",
+   "recovery"
+  ]
+ },
+ {
+  "file": "npc32-group-class-woman.jpg",
+  "desc": "Woman leading a high-knee group class, others behind",
+  "tags": [
+   "cardio",
+   "group",
+   "hiit",
+   "energy"
+  ]
+ },
+ {
+  "file": "npc33-cyclist-man.jpg",
+  "desc": "Bearded man cycling along the city waterfront",
+  "tags": [
+   "cardio",
+   "cycling",
+   "outdoor"
+  ]
  }
 ]
