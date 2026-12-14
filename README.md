@@ -1,8 +1,9 @@
 # FitnessTracker Reels Bot
 
 Her gün kendiliğinden:
-1. **17:03** – Claude'daki zamanlanmış görev günün fitness sorusunu seçer (AI Koç cevabı, öğün analizi
-   ya da AI antrenman programı; doğrulanmış genel bilgiler), kısa senaryoyu (**İngilizce metin + Türkçe altyazı**),
+1. **17:03** – Claude'daki zamanlanmış görev günün özelliğini sırayla alır (eski bottaki gibi 6 özellik, AI özellikleri
+   iki kat sık: AI Koç, AI görsel analiz, öğün kaydı, AI program, AI Koç, AI görsel analiz, antrenman kaydı, AI program,
+   istatistikler) ve o özelliğe uyan bir fitness konusu seçer (doğrulanmış genel bilgiler), kısa senaryoyu (**İngilizce metin + Türkçe altyazı**),
    her sahnenin NPC görselini, açıklamayı ve hashtag'leri yazar ve repoya `data/today.json` olarak kaydeder.
 2. **17:20** – GitHub Actions bu dosyayı okuyup videoyu **Remotion** ile üretir (`remotion/src/cinema/`).
 3. **2.5D sinematik format** (~16 sn): `assets/npc/` kütüphanesindeki çizim NPC sahneleri karakter ve arka plan

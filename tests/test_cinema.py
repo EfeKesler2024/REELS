@@ -33,6 +33,18 @@ class CinemaTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             cinema.validate(bad)
 
+    def test_new_formats_and_rotation(self):
+        d = sample("coach")
+        d.update(format="meal_log", app={"npc": "npc04-kettlebell-woman", "meals": [{"name": "Kahvaltı", "items": "Yumurta", "kcal": 400}] * 3})
+        self.assertEqual(cinema.validate(d)["feature"], "meal_log")
+        d.update(format="workout_log", app={"npc": "npc04-kettlebell-woman", "exercises": [{"name": "Squat", "sets": "4x8"}] * 4})
+        self.assertEqual(len(cinema.validate(d)["app"]["exercises"]), 4)
+        d.update(format="stats", app={"npc": "npc04-kettlebell-woman"})
+        self.assertEqual(cinema.validate(d)["feature"], "stats")
+        formats = [cinema.format_for([None] * n) for n in range(9)]
+        self.assertEqual(formats.count("coach"), 2)
+        self.assertEqual(set(formats), set(cinema.FORMATS))
+
     def test_layers_exist_for_every_npc(self):
         for n in cinema.npc_ids():
             self.assertTrue((cinema.NPC_DIR / "layers" / f"{n}-fg.webp").exists(), n)

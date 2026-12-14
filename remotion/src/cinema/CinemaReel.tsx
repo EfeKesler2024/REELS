@@ -9,7 +9,7 @@ import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, Easing
 export type Line = { en: string; tr: string };
 export type Shot = Line & { npc: string };
 export type CinemaProps = {
-  format: "coach" | "meal" | "program";
+  format: "coach" | "meal" | "program" | "meal_log" | "workout_log" | "stats";
   hook: Shot;
   beats: Shot[];
   app: {
@@ -18,6 +18,9 @@ export type CinemaProps = {
     question?: string; answer?: string;
     meal?: string; kcal?: number; protein?: number; carbs?: number; fat?: number;
     plan_title?: string; plan_meta?: string; days?: { title: string; detail: string }[];
+    meals?: { name: string; items: string; kcal: number }[]; target_kcal?: number;
+    workout_title?: string; exercises?: { name: string; sets: string }[];
+    week_kcal?: number[]; week_water?: number[]; week_steps?: number[];
   };
   payoff: Shot;
   cta: Line;
@@ -257,6 +260,98 @@ const ProgramScreen: React.FC<{ p: CinemaProps; f: number }> = ({ p, f }) => {
   );
 };
 
+const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+  <div style={{ background: "rgba(42,24,72,0.95)", border: "2px solid #3e2766", borderRadius: 18, padding: "12px 14px", ...style }}>{children}</div>
+);
+
+const MealLogScreen: React.FC<{ p: CinemaProps; f: number }> = ({ p, f }) => {
+  const meals = p.app.meals || [];
+  const shownKcal = meals.reduce((a, m, i) => a + m.kcal * eo((f - 8 - i * 10) / 10), 0);
+  const target = p.app.target_kcal || 2200;
+  const macros: [string, number, string][] = [["Protein", p.app.protein || 0, PINK], ["Karbonhidrat", p.app.carbs || 0, ORANGE], ["Yağ", p.app.fat || 0, "#ffd43b"]];
+  return (
+    <>
+      <Hero npc={p.app.npc} h={280} title="Öğünlerim" sub="Bugün" />
+      <div style={{ position: "absolute", left: 16, right: 16, top: 220, display: "flex", flexDirection: "column", gap: 10 }}>
+        <Card>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+            <span style={{ font: "15px ArchX" }}>Kalori</span>
+            <span style={{ font: "800 15px Disp", color: ORANGE }}>{Math.round(shownKcal).toLocaleString("tr-TR")} / {target.toLocaleString("tr-TR")} kcal</span>
+          </div>
+          <div style={{ height: 10, borderRadius: 10, background: "#24133f", marginTop: 8, overflow: "hidden" }}>
+            <div style={{ width: `${Math.min(100, (shownKcal / target) * 100)}%`, height: "100%", background: `linear-gradient(90deg, ${ORANGE}, ${PINK})` }} />
+          </div>
+          {macros.map(([k, v, c], i) => <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
+            <span style={{ width: 92, font: "500 12px Body", color: "#cdbbe8" }}>{k}</span>
+            <div style={{ flex: 1, height: 7, borderRadius: 7, background: "#24133f" }}><div style={{ width: `${Math.min(100, v * eo((f - 10 - i * 4) / 30))}%`, height: "100%", borderRadius: 7, background: c }} /></div>
+            <span style={{ width: 44, textAlign: "right", font: "800 12px Disp", color: c }}>{Math.round(v * eo((f - 10) / 30))} g</span></div>)}
+        </Card>
+        {meals.map((m, i) => {
+          const t = eo((f - 8 - i * 10) / 8);
+          return <Card key={i} style={{ opacity: t, transform: `translateX(${(1 - t) * 60}px)`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div><div style={{ font: "800 15px Disp" }}>{m.name}</div><div style={{ font: "500 12px Body", color: "#cdbbe8", marginTop: 2 }}>{m.items}</div></div>
+            <div style={{ font: "800 15px Disp", color: LIME, whiteSpace: "nowrap" }}>{m.kcal} kcal</div></Card>;
+        })}
+      </div>
+      <Nav active={0} />
+    </>
+  );
+};
+
+const WorkoutLogScreen: React.FC<{ p: CinemaProps; f: number }> = ({ p, f }) => {
+  const ex = p.app.exercises || [];
+  return (
+    <>
+      <Hero npc={p.app.npc} h={300} title={p.app.workout_title || "Antrenman"} sub="Bugünkü antrenman" />
+      <div style={{ position: "absolute", left: 16, right: 16, top: 240, display: "flex", flexDirection: "column", gap: 10 }}>
+        {ex.map((e, i) => {
+          const done = f > 16 + i * 14;
+          const t = eo((f - 4 - i * 5) / 8);
+          return <Card key={i} style={{ opacity: t, display: "flex", alignItems: "center", gap: 12, borderColor: done ? "rgba(182,240,60,0.6)" : "#3e2766" }}>
+            <div style={{ width: 28, height: 28, borderRadius: 9, border: `2px solid ${done ? LIME : "#76619e"}`, background: done ? LIME : "transparent", color: "#14091f",
+              display: "flex", alignItems: "center", justifyContent: "center", font: "900 16px Disp", transform: `scale(${done ? eb((f - 16 - i * 14) / 6) : 1})` }}>{done ? "✓" : ""}</div>
+            <div><div style={{ font: "800 15px Disp" }}>{e.name}</div><div style={{ font: "500 12px Body", color: "#cdbbe8", marginTop: 2 }}>{e.sets}</div></div></Card>;
+        })}
+        <div style={{ textAlign: "center", font: "800 14px Disp", color: LIME, marginTop: 6, opacity: eo((f - 18 - ex.length * 14) / 8) }}>Antrenman kaydedildi ✓</div>
+      </div>
+      <Nav active={1} />
+    </>
+  );
+};
+
+const Bars: React.FC<{ vals: number[]; color: (i: number) => string; f: number; delay: number; goal?: number }> = ({ vals, color, f, delay, goal }) => {
+  const max = Math.max(...vals, goal || 0) || 1;
+  const days = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+  return (
+    <>
+      <div style={{ position: "relative", height: 70, display: "flex", alignItems: "flex-end", gap: 10, marginTop: 8 }}>
+        {goal ? <div style={{ position: "absolute", left: 0, right: 0, bottom: (goal / max) * 70, borderTop: "2px dashed rgba(255,255,255,0.35)" }} /> : null}
+        {vals.map((v, i) => <div key={i} style={{ flex: 1, height: `${(v / max) * 100 * eo((f - delay - i * 2) / 14)}%`, borderRadius: "7px 7px 3px 3px", background: color(i) }} />)}
+      </div>
+      <div style={{ display: "flex", gap: 10, marginTop: 4, font: "500 10px Body", color: "#bfaee0", textAlign: "center" }}>{days.map((d) => <span key={d} style={{ flex: 1 }}>{d}</span>)}</div>
+    </>
+  );
+};
+const StatsScreen: React.FC<{ p: CinemaProps; f: number }> = ({ p, f }) => {
+  const kcal = p.app.week_kcal || [2080, 2210, 1960, 2150, 2240, 2010, 2120];
+  const water = p.app.week_water || [2500, 1800, 2600, 1900, 2500, 2550, 2200];
+  const steps = p.app.week_steps || [7400, 9800, 6900, 11200, 8800, 12500, 8100];
+  return (
+    <>
+      <Hero npc={p.app.npc} h={250} title="İstatistikler" sub="Son 7 gün" />
+      <div style={{ position: "absolute", left: 16, right: 16, top: 190, display: "flex", flexDirection: "column", gap: 10 }}>
+        <Card><div style={{ font: "15px ArchX" }}>Tüketilen kalori</div><div style={{ font: "500 11px Body", color: "#cdbbe8" }}>Kesikli çizgi: günlük hedefin 2.200 kcal</div>
+          <Bars vals={kcal} goal={2200} color={() => ORANGE} f={f} delay={4} /></Card>
+        <Card><div style={{ font: "15px ArchX" }}>Su tüketimi</div><div style={{ font: "500 11px Body", color: "#cdbbe8" }}>Hedefe ulaşan günler yeşil</div>
+          <Bars vals={water} goal={2500} color={(i) => (water[i] >= 2500 ? LIME : "#e9e0f7")} f={f} delay={12} /></Card>
+        <Card><div style={{ font: "15px ArchX" }}>Adımlar</div>
+          <Bars vals={steps} color={() => PINK} f={f} delay={20} /></Card>
+      </div>
+      <Nav active={3} />
+    </>
+  );
+};
+
 const AppScene: React.FC<{ p: CinemaProps }> = ({ p }) => {
   const f = useCurrentFrame();
   const PW = 570, SC = PW / 390, PH = Math.round(844 * SC), PY = 290;
@@ -269,7 +364,7 @@ const AppScene: React.FC<{ p: CinemaProps }> = ({ p }) => {
       <Glow f={f} y={18} />
       <Motes f={f} />
       <div style={{ position: "absolute", left: 40, right: 40, top: 96, textAlign: "center" }}>
-        <div style={{ font: `${p.app.title.en.length > 22 ? 62 : 76}px ArchX`, color: "#fff", lineHeight: 1.02, opacity: eo(f / 8) }}><Hi text={p.app.title.en.toUpperCase()} /></div>
+        <div style={{ font: `${p.app.title.en.length > 16 ? 60 : 76}px ArchX`, whiteSpace: "nowrap", color: "#fff", lineHeight: 1.02, opacity: eo(f / 8) }}><Hi text={p.app.title.en.toUpperCase()} /></div>
         <Sub size={36} mt={8} o={eo((f - 3) / 8)}>{p.app.title.tr}</Sub>
       </div>
       <div style={{ position: "absolute", left: (1080 - PW) / 2, top: PY, width: PW, height: PH, perspective: 1800 }}>
@@ -277,7 +372,9 @@ const AppScene: React.FC<{ p: CinemaProps }> = ({ p }) => {
           <div style={{ position: "absolute", inset: -18, borderRadius: 84, background: "#0d0618", border: "3px solid rgba(255,201,154,0.6)", boxShadow: "0 0 0 2px #000, 0 40px 120px rgba(255,110,90,0.45), 0 0 90px rgba(154,67,130,0.6)" }} />
           <div style={{ position: "absolute", inset: 0, borderRadius: 68, overflow: "hidden", background: BG }}>
             <div style={{ position: "absolute", left: 0, top: 0, width: 390, height: 844, transform: `scale(${SC})`, transformOrigin: "0 0", color: "#fff" }}>
-              {p.format === "coach" ? <CoachScreen p={p} f={sf} /> : p.format === "meal" ? <MealScreen p={p} f={sf} /> : <ProgramScreen p={p} f={sf} />}
+              {p.format === "coach" ? <CoachScreen p={p} f={sf} /> : p.format === "meal" ? <MealScreen p={p} f={sf} />
+                : p.format === "meal_log" ? <MealLogScreen p={p} f={sf} /> : p.format === "workout_log" ? <WorkoutLogScreen p={p} f={sf} />
+                : p.format === "stats" ? <StatsScreen p={p} f={sf} /> : <ProgramScreen p={p} f={sf} />}
             </div>
             <div style={{ position: "absolute", inset: 0, background: `linear-gradient(${115 + f}deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 60%)` }} />
           </div>

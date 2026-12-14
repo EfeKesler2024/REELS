@@ -3,12 +3,15 @@ a character layer (assets/npc/layers) that move at different speeds, fast cuts (
 and the app answering the day's question inside a phone in the Sunset theme.
 
 data/today.json for this format has "style": "cinema" and:
-  format: coach | meal | program
+  format: coach | meal | program | meal_log | workout_log | stats  (follows the feature rotation)
   hook / beats (3) / payoff: {"en", "tr", "npc"}   (npc = file stem from assets/npc/npc.json)
   cta: {"en", "tr"}             a question that invites comments
   app: coach   -> {"npc", "question", "answer"}            (Turkish, as the app shows it)
        meal    -> {"npc", "meal", "kcal", "protein", "carbs", "fat"}
        program -> {"npc", "plan_title", "plan_meta", "days": [{"title", "detail"}] x 3-5}
+       meal_log -> {"npc", "meals": [{"name", "items", "kcal"}] x 2-4, "target_kcal", "protein", "carbs", "fat"}
+       workout_log -> {"npc", "workout_title", "exercises": [{"name", "sets"}] x 3-5}
+       stats   -> {"npc"} (+ optional "week_kcal" / "week_water" / "week_steps": 7 numbers each)
   cover, caption_en, caption_tr, hashtags, topic, date
 No NPC image is used twice in one video.
 """
@@ -23,12 +26,24 @@ from . import config
 log = logging.getLogger(__name__)
 REMOTION_DIR = config.ROOT / "remotion"
 NPC_DIR = config.ASSETS / "npc"
-FORMATS = {"coach": "ai_coach", "meal": "calorie_photo", "program": "program"}
+# format -> app feature (bot/config.py FEATURES). The day's feature follows config.FEATURE_CYCLE
+# (AI features twice as often), see format_for(history).
+FORMATS = {"coach": "ai_coach", "meal": "calorie_photo", "program": "program",
+           "meal_log": "meal_log", "workout_log": "workout_log", "stats": "stats"}
 TITLES = {
     "coach": {"en": "Ask the *AI Coach*", "tr": "AI Koç'a sor"},
     "meal": {"en": "*AI* reads your plate", "tr": "AI tabağını analiz ediyor"},
     "program": {"en": "*AI* builds your program", "tr": "AI antrenman programını hazırlıyor"},
+    "meal_log": {"en": "Log meals in *seconds*", "tr": "Öğünlerini saniyeler içinde kaydet"},
+    "workout_log": {"en": "Log *every set*", "tr": "Her seti kaydet"},
+    "stats": {"en": "Your week in *one chart*", "tr": "Haftan tek grafikte"},
 }
+
+
+def format_for(history):
+    """Today's format from the feature rotation (same order as the older cartoon bot)."""
+    feature = config.FEATURE_CYCLE[len(history) % len(config.FEATURE_CYCLE)]
+    return next(f for f, feat in FORMATS.items() if feat == feature)
 FPS = 30
 FRAMES = {"hook": 54, "beat": 48, "app": 156, "payoff": 54, "end": 66}  # keep in sync with CinemaReel.tsx
 
@@ -99,6 +114,26 @@ def validate(data):
         clean.update(meal=str(app["meal"]).strip()[:48], kcal=_num(app.get("kcal"), "kcal", 50, 2500),
                      protein=_num(app.get("protein"), "protein", 0, 250), carbs=_num(app.get("carbs"), "carbs", 0, 400),
                      fat=_num(app.get("fat"), "fat", 0, 200))
+    elif fmt == "meal_log":
+        meals = [m for m in app.get("meals") or [] if isinstance(m, dict) and m.get("name")][:4]
+        if len(meals) < 2:
+            raise ValueError("meal_log app needs 2-4 meals")
+        clean.update(meals=[{"name": str(m["name"]).strip()[:16], "items": str(m.get("items", "")).strip()[:40],
+                             "kcal": _num(m.get("kcal"), "meals.kcal", 20, 1500)} for m in meals],
+                     target_kcal=_num(app.get("target_kcal", 2200), "target_kcal", 1200, 4000),
+                     protein=_num(app.get("protein", 0), "protein", 0, 300), carbs=_num(app.get("carbs", 0), "carbs", 0, 500),
+                     fat=_num(app.get("fat", 0), "fat", 0, 250))
+    elif fmt == "workout_log":
+        ex = [e for e in app.get("exercises") or [] if isinstance(e, dict) and e.get("name")][:5]
+        if len(ex) < 3:
+            raise ValueError("workout_log app needs 3-5 exercises")
+        clean.update(workout_title=str(app.get("workout_title", "Antrenman")).strip()[:24],
+                     exercises=[{"name": str(e["name"]).strip()[:28], "sets": str(e.get("sets", "")).strip()[:36]} for e in ex])
+    elif fmt == "stats":
+        for key, lo, hi in (("week_kcal", 800, 5000), ("week_water", 0, 6000), ("week_steps", 0, 40000)):
+            vals = app.get(key)
+            if isinstance(vals, list) and len(vals) == 7:
+                clean[key] = [_num(v, key, lo, hi) for v in vals]
     else:
         days = [d for d in app.get("days") or [] if isinstance(d, dict) and d.get("title")][:5]
         if len(days) < 3 or not str(app.get("plan_title", "")).strip():
