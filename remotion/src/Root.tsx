@@ -43,7 +43,7 @@ const cinemaSample: CinemaProps = {
     { en: "So I asked my *AI coach*", tr: "Ben de AI koçuma sordum", npc: "npc18-smartwatch-gym-man" },
   ],
   app: { title: { en: "Ask the *AI Coach*", tr: "AI Koç'a sor" }, npc: "npc04-kettlebell-woman",
-    question: "Kas kazanmak için günde ne kadar protein almalıyım?",
+    question: "How much protein should I eat per day to build muscle?",
     answer: "Kas kazanımı için genel öneri, vücut ağırlığının her kilogramı başına günde yaklaşık 1,6–2,2 g protein.\n\n75 kg biri için bu yaklaşık 120–165 g eder. Bunu gün içinde 3–4 öğüne bölmek işini kolaylaştırır." },
   payoff: { en: "Split it over *3–4 meals*", tr: "3–4 öğüne böl", npc: "npc16-cooking-woman" },
   cta: { en: "How much do *you* eat?", tr: "Sen günde kaç gram alıyorsun?" },

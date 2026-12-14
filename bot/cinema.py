@@ -6,7 +6,8 @@ data/today.json for this format has "style": "cinema" and:
   format: coach | meal | program | meal_log | workout_log | stats  (follows the feature rotation)
   hook / beats (3) / payoff: {"en", "tr", "npc"}   (npc = file stem from assets/npc/npc.json)
   cta: {"en", "tr"}             a question that invites comments
-  app: coach   -> {"npc", "question", "answer"}            (Turkish, as the app shows it)
+  app (English, as the app shows it in English; the Turkish subtitles are the on-screen lines):
+       coach   -> {"npc", "question", "answer"}
        meal    -> {"npc", "meal", "kcal", "protein", "carbs", "fat"}
        program -> {"npc", "plan_title", "plan_meta", "days": [{"title", "detail"}] x 3-5}
        meal_log -> {"npc", "meals": [{"name", "items", "kcal"}] x 2-4, "target_kcal", "protein", "carbs", "fat"}
