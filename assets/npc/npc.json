@@ -1,0 +1,234 @@
+[
+ {
+  "file": "npc01-barbell-man.jpg",
+  "desc": "Man with barbell on shoulders",
+  "tags": [
+   "strength",
+   "barbell"
+  ]
+ },
+ {
+  "file": "npc02-boxing-woman.jpg",
+  "desc": "Woman in boxing gloves",
+  "tags": [
+   "boxing",
+   "cardio"
+  ]
+ },
+ {
+  "file": "npc03-dumbbell-teal-man.jpg",
+  "desc": "Man in teal tank with dumbbells",
+  "tags": [
+   "strength",
+   "dumbbell"
+  ]
+ },
+ {
+  "file": "npc04-kettlebell-woman.jpg",
+  "desc": "Woman leaning with kettlebell",
+  "tags": [
+   "kettlebell"
+  ]
+ },
+ {
+  "file": "npc05-bars-man.jpg",
+  "desc": "Man leaning on parallel bars",
+  "tags": [
+   "calisthenics",
+   "rest"
+  ]
+ },
+ {
+  "file": "npc06-pink-dumbbell-woman.jpg",
+  "desc": "Woman in pink with dumbbells",
+  "tags": [
+   "strength",
+   "dumbbell"
+  ]
+ },
+ {
+  "file": "npc07-rack-veteran.jpg",
+  "desc": "Older man arms crossed at rack",
+  "tags": [
+   "strength",
+   "serious"
+  ]
+ },
+ {
+  "file": "npc08-dumbbell-smile-man.jpg",
+  "desc": "Man in pink tank holding dumbbells, smiling, beach gym",
+  "tags": [
+   "strength",
+   "dumbbell",
+   "happy"
+  ]
+ },
+ {
+  "file": "npc09-bars-water-woman.jpg",
+  "desc": "Woman with curly hair resting on bars with water bottle",
+  "tags": [
+   "rest",
+   "hydration",
+   "calisthenics"
+  ]
+ },
+ {
+  "file": "npc10-chalk-rack-veteran.jpg",
+  "desc": "Bearded veteran chalking hands at squat rack",
+  "tags": [
+   "strength",
+   "prep",
+   "serious"
+  ]
+ },
+ {
+  "file": "npc11-box-rest-woman.jpg",
+  "desc": "Tattooed woman resting on plyo box with dumbbell",
+  "tags": [
+   "rest",
+   "tired",
+   "determined"
+  ]
+ },
+ {
+  "file": "npc12-kettlebell-leopard-man.jpg",
+  "desc": "Blond man in leopard tank holding a kettlebell",
+  "tags": [
+   "kettlebell",
+   "fun",
+   "confident"
+  ]
+ },
+ {
+  "file": "npc13-mealprep-eat-man.jpg",
+  "desc": "Man eating chicken-rice meal prep in kitchen",
+  "tags": [
+   "nutrition",
+   "eating",
+   "protein"
+  ]
+ },
+ {
+  "file": "npc14-shake-kitchen-woman.jpg",
+  "desc": "Woman drinking protein shake in kitchen",
+  "tags": [
+   "nutrition",
+   "protein",
+   "shake"
+  ]
+ },
+ {
+  "file": "npc15-steak-eggs-man.jpg",
+  "desc": "Man eating steak and eggs at kitchen counter",
+  "tags": [
+   "nutrition",
+   "eating",
+   "protein"
+  ]
+ },
+ {
+  "file": "npc16-cooking-woman.jpg",
+  "desc": "Woman cutting vegetables, preparing meal boxes",
+  "tags": [
+   "nutrition",
+   "cooking",
+   "mealprep"
+  ]
+ },
+ {
+  "file": "npc17-handwrap-boxer.jpg",
+  "desc": "Boxer wrapping hands before training",
+  "tags": [
+   "boxing",
+   "prep",
+   "focus"
+  ]
+ },
+ {
+  "file": "npc18-smartwatch-gym-man.jpg",
+  "desc": "Man in indoor gym checking smartwatch",
+  "tags": [
+   "tracking",
+   "stats",
+   "gym"
+  ]
+ },
+ {
+  "file": "npc19-scale-selfie-woman.jpg",
+  "desc": "Woman on scale flexing and taking a phone selfie",
+  "tags": [
+   "progress",
+   "weight",
+   "phone"
+  ]
+ },
+ {
+  "file": "npc20-running-woman.jpg",
+  "desc": "Woman running on beach promenade",
+  "tags": [
+   "cardio",
+   "running"
+  ]
+ },
+ {
+  "file": "npc21-water-break-man.jpg",
+  "desc": "Shirtless man drinking water after workout",
+  "tags": [
+   "hydration",
+   "rest"
+  ]
+ },
+ {
+  "file": "npc22-stretching-woman.jpg",
+  "desc": "Woman stretching on a mat",
+  "tags": [
+   "recovery",
+   "mobility"
+  ]
+ },
+ {
+  "file": "npc23-shoelace-woman.jpg",
+  "desc": "Woman tying shoes before training",
+  "tags": [
+   "start",
+   "motivation"
+  ]
+ },
+ {
+  "file": "npc24-bootcamp-kettlebell.jpg",
+  "desc": "Group bootcamp with kettlebell swings",
+  "tags": [
+   "group",
+   "kettlebell",
+   "cardio"
+  ]
+ },
+ {
+  "file": "npc25-coach-squat.jpg",
+  "desc": "Coach correcting a woman's barbell squat",
+  "tags": [
+   "coaching",
+   "squat",
+   "form",
+   "program"
+  ]
+ },
+ {
+  "file": "npc26-tire-flip-race.jpg",
+  "desc": "Man and woman flipping tires, crowd cheering",
+  "tags": [
+   "competition",
+   "strength",
+   "challenge"
+  ]
+ },
+ {
+  "file": "npc27-front-lever-crowd.jpg",
+  "desc": "Man doing front lever, crowd filming",
+  "tags": [
+   "calisthenics",
+   "impressive",
+   "viral"
+  ]
+ }
+]
