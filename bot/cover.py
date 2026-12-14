@@ -152,6 +152,26 @@ def pick_frame(video, workdir, start=0.6, end=4.2, samples=7):
     return best
 
 
+def npc_frame(script, workdir):
+    """Cinematic format: the hook's NPC illustration, clean (no on-screen text), filling 1080x1920."""
+    src = config.ASSETS / "npc" / f"{script['hook']['npc']}.jpg"
+    im = Image.open(src).convert("RGB")
+    scale = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left, top = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((left, top, left + W, top + H))
+    # the cover text sits in the upper half: move the character down so the face stays visible,
+    # and fill the top with a blurred copy of the same picture
+    canvas = im.filter(ImageFilter.GaussianBlur(28))
+    shift = int(H * 0.3)
+    canvas.paste(im.crop((0, 0, W, H - shift)), (0, shift))
+    edge = Image.linear_gradient("L").resize((W, 160))
+    canvas.paste(im.crop((0, 0, W, 160)).filter(ImageFilter.GaussianBlur(28)), (0, shift), Image.eval(edge, lambda v: 255 - v))
+    out = Path(workdir) / "npc_frame.png"
+    canvas.save(out)
+    return out
+
+
 def prepend(video, cover_img, out_path):
     """Put the cover as the first 0.1 s; the audio is delayed by the same amount."""
     tmp = Path(out_path).with_suffix(".tmp.mp4")
@@ -164,7 +184,7 @@ def prepend(video, cover_img, out_path):
            f"[1:v]scale={W}:{H},setsar=1,fps={FPS},format=yuv420p[v];"
            f"[c][v]concat=n=2:v=1:a=0[outv];[1:a]adelay={ms}|{ms}[outa]",
            "-map", "[outv]", "-map", "[outa]",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-level", "4.1",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-profile:v", "high", "-level", "4.1",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-movflags", "+faststart", "-shortest", str(tmp)]
     subprocess.run(cmd, check=True)
@@ -178,7 +198,7 @@ def add_cover(video, script, workdir):
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     try:
-        frame = pick_frame(video, workdir)
+        frame = npc_frame(script, workdir) if script.get("style") == "cinema" else pick_frame(video, workdir)
         cover = make_cover(frame, script, workdir.parent / "cover.jpg")
         prepend(video, cover, video)
         log.info("Cover added (%s)", cover_text(script)[0])

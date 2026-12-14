@@ -1,4 +1,4 @@
-"""Daily run: script (data/today.json) -> animation render -> wait until PUBLISH_AT -> post."""
+"""Daily run: script (data/today.json) -> render (cinematic 2.5D, or the older cartoon) -> wait until PUBLISH_AT -> post."""
 import datetime as dt
 import json
 import logging
@@ -6,7 +6,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-from . import buffer, config, cover, instagram, render, script, tiktok, trends
+from . import buffer, cinema, config, cover, instagram, render, script, tiktok, trends
 
 log = logging.getLogger("reels-bot")
 
@@ -38,6 +38,8 @@ def load_today_script(today, path=TODAY_FILE):
         return None
     if data.get("date") != today:
         return None
+    if data.get("style") == "cinema":
+        return cinema.validate(data)
     return script.validate(data)
 
 
@@ -87,7 +89,8 @@ def run():
     (out / "caption.txt").write_text(caption, encoding="utf-8")
 
     music = render.pick_music(recent_music)
-    video = render.render(data, out / "work", out / "reel.mp4", music)
+    renderer = cinema if data.get("style") == "cinema" else render
+    video = renderer.render(data, out / "work", out / "reel.mp4", music)
     log.info("Rendered %s (music: %s)", video, music.name if music else "none")
     has_cover = cover.add_cover(video, data, out / "cover_work") is not None
     thumbnail_ms = cover.THUMBNAIL_OFFSET_MS if has_cover else None

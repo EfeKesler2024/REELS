@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { CartoonReel } from "./cartoon/CartoonReel";
+import { CinemaReel, CinemaProps, cinemaTotal } from "./cinema/CinemaReel";
 import { FPS, H, ReelProps, TOTAL, W, timeline } from "./lib";
 
 // Example props for previews; the bot passes real ones with --props.
@@ -31,8 +32,32 @@ const sample: ReelProps = {
   music_offset: 40,
 };
 
+
+// Example for the cinematic 2.5D format (bot passes real props with --props).
+const cinemaSample: CinemaProps = {
+  format: "coach",
+  hook: { en: "How much *protein* do you need?", tr: "Ne kadar proteine ihtiyacın var?", npc: "npc08-dumbbell-smile-man" },
+  beats: [
+    { en: "Everyone says *something different*", tr: "Herkes farklı bir şey söylüyor", npc: "npc13-mealprep-eat-man" },
+    { en: "Shakes, eggs, *chicken*…", tr: "Shake, yumurta, tavuk…", npc: "npc14-shake-kitchen-woman" },
+    { en: "So I asked my *AI coach*", tr: "Ben de AI koçuma sordum", npc: "npc18-smartwatch-gym-man" },
+  ],
+  app: { title: { en: "Ask the *AI Coach*", tr: "AI Koç'a sor" }, npc: "npc04-kettlebell-woman",
+    question: "Kas kazanmak için günde ne kadar protein almalıyım?",
+    answer: "Kas kazanımı için genel öneri, vücut ağırlığının her kilogramı başına günde yaklaşık 1,6–2,2 g protein.\n\n75 kg biri için bu yaklaşık 120–165 g eder. Bunu gün içinde 3–4 öğüne bölmek işini kolaylaştırır." },
+  payoff: { en: "Split it over *3–4 meals*", tr: "3–4 öğüne böl", npc: "npc16-cooking-woman" },
+  cta: { en: "How much do *you* eat?", tr: "Sen günde kaç gram alıyorsun?" },
+  store: { en: "Now on Google Play Store", tr: "Şimdi Google Play Store'da" },
+  app_name: "FitnessTracker", logo: "app/logo.png", music: null, music_offset: 40,
+};
+
 export const Root: React.FC = () => (
+  <>
   <Composition id="Reel" component={CartoonReel as unknown as React.FC<Record<string, unknown>>} durationInFrames={TOTAL * FPS} fps={FPS} width={W} height={H}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.round(timeline((props as unknown as ReelProps).app_clip_seconds).total * FPS) })}
     defaultProps={sample as unknown as Record<string, unknown>} />
+  <Composition id="Cinema" component={CinemaReel as unknown as React.FC<Record<string, unknown>>} durationInFrames={cinemaTotal(3)} fps={30} width={W} height={H}
+    calculateMetadata={({ props }) => ({ durationInFrames: cinemaTotal(((props as unknown as CinemaProps).beats || []).length) })}
+    defaultProps={cinemaSample as unknown as Record<string, unknown>} />
+  </>
 );
