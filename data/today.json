@@ -1,49 +1,19 @@
 {
   "style": "cinema",
-  "date": "2026-12-14",
-  "topic": "Rest time between sets",
-  "format": "coach",
-  "hook": {
-    "en": "How long should you *rest* between sets?",
-    "tr": "Setler arasında ne kadar dinlenmelisin?",
-    "npc": "npc07-rack-veteran"
-  },
-  "cover": {
-    "en": "Are you resting *too little*?",
-    "tr": "Çok az mı dinleniyorsun?"
-  },
+  "date": "2026-12-15",
+  "topic": "Hidden calories in cooking oil",
+  "format": "meal",
+  "hook": {"en": "Your healthy dinner has *hidden* calories", "tr": "Sağlıklı akşam yemeğinde gizli kaloriler var", "npc": "npc16-cooking-woman"},
+  "cover": {"en": "Healthy plate, *hidden* calories?", "tr": "Sağlıklı tabak, gizli kaloriler?"},
   "beats": [
-    {
-      "en": "Rushing back *cuts* your reps",
-      "tr": "Aceleyle dönmek tekrarlarını düşürür",
-      "npc": "npc11-box-rest-woman"
-    },
-    {
-      "en": "Most people just *guess*",
-      "tr": "Çoğu kişi sadece tahmin ediyor",
-      "npc": "npc18-smartwatch-gym-man"
-    },
-    {
-      "en": "Big lifts need *longer* breaks",
-      "tr": "Büyük hareketler daha uzun mola ister",
-      "npc": "npc10-chalk-rack-veteran"
-    }
+    {"en": "One tablespoon of oil: *119 kcal*", "tr": "Bir yemek kaşığı yağ: 119 kcal", "npc": "npc38-poster-nutrition"},
+    {"en": "Free-pouring adds up *fast*", "tr": "Göz kararı dökmek hızla birikir", "npc": "npc15-steak-eggs-man"},
+    {"en": "Same plate, *different* totals", "tr": "Aynı tabak, bambaşka toplam", "npc": "npc18-smartwatch-gym-man"}
   ],
-  "app": {
-    "npc": "npc25-coach-squat",
-    "question": "How long should I rest between sets?",
-    "answer": "Big compound lifts like squats and deadlifts: rest 2–5 min, so you can repeat your reps with good form.\n\nAccessory moves like curls or calf raises: 1–2 min is usually enough. Example: squats 3 min, curls 90 s."
-  },
-  "payoff": {
-    "en": "Heavy lifts: *2–5 min* rest",
-    "tr": "Ağır hareketler: 2–5 dk dinlenme",
-    "npc": "npc21-water-break-man"
-  },
-  "cta": {
-    "en": "How long do *you* rest?",
-    "tr": "Sen ne kadar dinleniyorsun?"
-  },
-  "caption_en": "Short rest feels productive, but on heavy squats and deadlifts it can cost you reps. How long do you rest between sets?",
-  "caption_tr": "Kısa dinlenme verimli hissettirir ama ağır squat ve deadliftte tekrar kaybettirebilir. Sen setler arasında ne kadar dinleniyorsun?",
-  "hashtags": ["resttime", "strengthtraining", "gymtips", "squat", "deadlift", "workouttips", "liftingtips", "fitnesstracker", "aicoach"]
+  "app": {"npc": "npc13-mealprep-eat-man", "meal": "Chicken stir-fry, rice, 1 tbsp oil", "kcal": 670, "protein": 54, "carbs": 65, "fat": 20},
+  "payoff": {"en": "*Measure* the oil, not just food", "tr": "Sadece yemeği değil, yağı da ölç", "npc": "npc19-scale-selfie-woman"},
+  "cta": {"en": "Do you measure your *oil*?", "tr": "Sen yağını ölçüyor musun?"},
+  "caption_en": "One tablespoon of olive oil is about 119 kcal, so a heavy pour can quietly change your whole plate. Do you measure your cooking oil or eyeball it?",
+  "caption_tr": "Bir yemek kaşığı zeytinyağı yaklaşık 119 kcal; bol dökülen yağ tüm tabağı sessizce değiştirebilir. Sen pişirme yağını ölçüyor musun, yoksa göz kararı mı?",
+  "hashtags": ["calories", "cookingoil", "oliveoil", "nutrition", "mealprep", "caloriecounting", "healthyeating", "macros", "fitnesstracker", "fitness"]
 }
