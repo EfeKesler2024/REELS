@@ -12,7 +12,7 @@ Her gün kendiliğinden:
    "Temsili görüntü" etiketiyle) → sonuç sahnesi → yoruma davet eden soru + "FitnessTracker – Now on Google Play Store /
    Şimdi Google Play Store'da". Mağaza şeridi neredeyse her sahnede **üstte**, Instagram/TikTok başlığının hemen altında durur; büyük yazılar ortada ve sağdaki beğeni/yorum butonlarından uzakta, alt kısım (kullanıcı adı ve açıklama alanı) boş bırakılır. Aynı NPC bir videoda iki kez kullanılmaz.
    (Eski çizgi film formatı `remotion/src/cartoon/` yedek olarak duruyor; `today.json` içinde `"style": "cinema"` yoksa o kullanılır.)
-4. Instagram Reels ve TikTok'a paylaşır.
+4. Instagram Reels, TikTok ve YouTube Shorts (Buffer'a bağlıysa)'a paylaşır.
 
 Çalıştığı yer: **GitHub Actions** (ücretsiz, bilgisayarının açık olması gerekmez).
 Ek masraf yok (OpenAI anahtarı isteğe bağlı: Claude görevi bir gün çalışmazsa yedek olarak kullanılır).

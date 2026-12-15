@@ -280,3 +280,15 @@ class CoverTest(unittest.TestCase):
         video = buffer.post_input({"id": "c", "service": "tiktok"}, "t", "a", 50)["assets"][0]["video"]
         self.assertEqual(video["metadata"], {"thumbnailOffset": 50})
         self.assertNotIn("metadata", buffer.post_input({"id": "c", "service": "tiktok"}, "t", "a")["assets"][0]["video"])
+
+
+class YoutubeShortsTest(unittest.TestCase):
+    def test_title_and_metadata(self):
+        from bot import buffer
+        t = buffer.youtube_title("How much *protein* do you need?")
+        self.assertEqual(t, "How much protein do you need? #Shorts")
+        self.assertLessEqual(len(buffer.youtube_title("x " * 80)), 100)
+        p = buffer.post_input({"id": "c1", "service": "youtube"}, "caption", "a1", thumbnail_ms=100, title="Hi")
+        self.assertEqual(p["metadata"]["youtube"]["title"], "Hi #Shorts")
+        self.assertEqual(p["metadata"]["youtube"]["categoryId"], "26")
+        self.assertNotIn("metadata", p["assets"][0]["video"])

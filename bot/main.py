@@ -102,7 +102,7 @@ def run():
         log.info("DRY_RUN: not publishing. Download the video from the run's artifacts.")
         return entry, history
 
-    # Buffer posts publicly to the TikTok / Instagram channels connected there; the direct APIs
+    # Buffer posts publicly to the TikTok / Instagram / YouTube channels connected there; the direct APIs
     # are only used for a platform that is not connected in Buffer.
     buffer_targets, asset_id = [], None
     if buffer.enabled():
@@ -133,7 +133,8 @@ def run():
     failures = []
     for channel in buffer_targets:
         try:
-            buffer.publish(channel, caption, asset_id, thumbnail_ms=thumbnail_ms)
+            title = (data.get("cover") or {}).get("en") or data["hook"]["en"]  # YouTube Shorts title
+            buffer.publish(channel, caption, asset_id, thumbnail_ms=thumbnail_ms, title=title)
             entry["posted"].append(f"{channel['service']}:buffer")
         except Exception as error:  # keep going with the other channels
             failures.append(f"{channel['service']} (buffer): {error}")

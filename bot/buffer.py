@@ -15,7 +15,8 @@ from . import config
 log = logging.getLogger(__name__)
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
-SERVICES = ("tiktok", "instagram")
+SERVICES = ("tiktok", "instagram", "youtube")
+YOUTUBE_CATEGORY = "26"  # Howto & Style (fitness tips)
 
 
 def enabled():
@@ -45,7 +46,7 @@ def organization_id(session=requests):
 
 
 def channels(org_id, session=requests):
-    """Connected TikTok / Instagram channels: [{id, service, name}]."""
+    """Connected TikTok / Instagram / YouTube channels: [{id, service, name}]."""
     data = gql("query Channels($org: OrganizationId!) { channels(input: {organizationId: $org}) "
                "{ id service name isDisconnected } }", {"org": org_id}, session=session)
     return [c for c in data["channels"] if c["service"] in SERVICES and not c.get("isDisconnected")]
@@ -79,10 +80,10 @@ CREATE = """mutation Create($input: CreatePostInput!) {
 }"""
 
 
-def post_input(channel, text, asset_id, thumbnail_ms=None):
+def post_input(channel, text, asset_id, thumbnail_ms=None, title=None):
     metadata = {}
     video = {"id": asset_id}
-    if thumbnail_ms is not None:
+    if thumbnail_ms is not None and channel["service"] != "youtube":  # Shorts: no custom cover via Buffer
         # Cover = the frame at this offset (Instagram / TikTok); our designed cover is baked in there.
         video["metadata"] = {"thumbnailOffset": int(thumbnail_ms)}
     if channel["service"] == "instagram":
@@ -90,16 +91,26 @@ def post_input(channel, text, asset_id, thumbnail_ms=None):
     elif channel["service"] == "tiktok":
         # We promote our own app in the middle of the video: disclose it as "Your brand".
         metadata["tiktok"] = {"isBrandOrganic": True}
+    elif channel["service"] == "youtube":
+        metadata["youtube"] = {"title": youtube_title(title or text), "categoryId": YOUTUBE_CATEGORY,
+                               "type": "short", "privacy": "public", "madeForKids": False}
     return {"channelId": channel["id"], "text": text, "schedulingType": "automatic", "mode": "shareNow",
             "needsApproval": False, "assets": [{"video": video}], "metadata": metadata}
 
 
-def publish(channel, text, asset_id, session=requests, attempts=6, pause=20, thumbnail_ms=None):
+def youtube_title(text):
+    """Shorts title: one line, max 100 characters, ends with #Shorts."""
+    line = " ".join(str(text).replace("*", "").split())
+    tag = " #Shorts"
+    return (line[: 100 - len(tag) - 1].rstrip() + "…" if len(line) + len(tag) > 100 else line) + tag
+
+
+def publish(channel, text, asset_id, session=requests, attempts=6, pause=20, thumbnail_ms=None, title=None):
     """Share now on one channel. Retries while the uploaded video is still processing."""
     last = None
     for attempt in range(attempts):
         try:
-            result = gql(CREATE, {"input": post_input(channel, text, asset_id, thumbnail_ms)}, session=session)["createPost"]
+            result = gql(CREATE, {"input": post_input(channel, text, asset_id, thumbnail_ms, title)}, session=session)["createPost"]
             if result.get("__typename") == "PostActionSuccess":
                 post_id = (result.get("post") or {}).get("id")
                 log.info("Buffer: shared on %s (%s), post %s", channel["service"], channel["name"], post_id)
