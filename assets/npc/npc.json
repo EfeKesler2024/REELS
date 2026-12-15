@@ -443,5 +443,178 @@
   ],
   "text": true,
   "poster": true
+ },
+ {
+  "file": "npc47-smoothie-bar-woman.jpg",
+  "desc": "Woman at a fitness nutrition bar holding a protein shaker, green smoothie, salmon bowl and meal-prep boxes",
+  "tags": [
+   "nutrition",
+   "protein",
+   "shake",
+   "mealprep",
+   "eating"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc48-shoulder-tape-man.jpg",
+  "desc": "Man on an outdoor beach gym bench holding his taped sore shoulder, foam roller beside him",
+  "tags": [
+   "recovery",
+   "rest",
+   "mobility",
+   "tired"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc49-beach-high-five.jpg",
+  "desc": "Woman and man laughing and high-fiving after a workout on a beach promenade",
+  "tags": [
+   "motivation",
+   "celebration",
+   "happy",
+   "outdoor",
+   "goal"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc50-ice-shoulder-man.jpg",
+  "desc": "Man icing his shoulder under a beach hut after training, foam roller and water bottle",
+  "tags": [
+   "recovery",
+   "rest",
+   "hydration",
+   "tired"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc51-green-smoothie-woman.jpg",
+  "desc": "Woman at a beachfront juice counter with a green smoothie, shaker, fruit and meal-prep boxes",
+  "tags": [
+   "nutrition",
+   "eating",
+   "mealprep",
+   "shake",
+   "calories"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc52-phone-bench-man.jpg",
+  "desc": "Man resting on an outdoor gym bench checking his phone, water jug at his feet",
+  "tags": [
+   "phone",
+   "tracking",
+   "stats",
+   "rest",
+   "outdoor"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc53-gym-phone-woman.jpg",
+  "desc": "Woman sitting on a gym bench between sets looking at her phone",
+  "tags": [
+   "phone",
+   "tracking",
+   "workout",
+   "gym",
+   "focus"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc54-water-break-man.jpg",
+  "desc": "Man sitting on the gym floor drinking water after a workout",
+  "tags": [
+   "hydration",
+   "rest",
+   "gym",
+   "tired"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc55-bench-spotter.jpg",
+  "desc": "Man pushing a heavy bench press with a spotter behind him",
+  "tags": [
+   "strength",
+   "barbell",
+   "gym",
+   "determined",
+   "challenge"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc56-coach-pushup-senior.jpg",
+  "desc": "Coach with a clipboard guiding an older man doing incline push-ups in an outdoor gym",
+  "tags": [
+   "coaching",
+   "coach",
+   "form",
+   "start",
+   "program",
+   "calisthenics"
+  ],
+  "photo": true
+ },
+ {
+  "file": "npc57-shaker-rooftop-man.jpg",
+  "desc": "Muscular man with a protein shaker by a dumbbell rack on a rooftop gym at sunset",
+  "tags": [
+   "protein",
+   "shake",
+   "strength",
+   "confident",
+   "dumbbell"
+  ]
+ },
+ {
+  "file": "npc58-kettlebell-marina-woman.jpg",
+  "desc": "Woman doing kettlebell swings on a marina boardwalk at sunset",
+  "tags": [
+   "kettlebell",
+   "strength",
+   "hiit",
+   "cardio",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc59-mealprep-shaker-man.jpg",
+  "desc": "Man holding a shaker and a meal-prep box outside a juice bar at sunset",
+  "tags": [
+   "nutrition",
+   "mealprep",
+   "protein",
+   "prep",
+   "eating"
+  ]
+ },
+ {
+  "file": "npc60-runner-stretch-man.jpg",
+  "desc": "Runner stretching his leg on a beach promenade wall at sunset",
+  "tags": [
+   "running",
+   "stretching",
+   "cardio",
+   "mobility",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc61-jumping-jack-woman.jpg",
+  "desc": "Woman doing jumping jacks in a waterfront park at sunset",
+  "tags": [
+   "cardio",
+   "hiit",
+   "energy",
+   "workout",
+   "outdoor"
+  ]
  }
 ]
