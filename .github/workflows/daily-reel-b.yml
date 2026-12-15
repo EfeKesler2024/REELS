@@ -1,0 +1,104 @@
+name: Daily reel B (second Buffer account)
+
+on:
+  # Second channel set (accounts connected to the second Buffer account, secret BUFFER_API_KEY_B).
+  # Its own daily video: the second Claude task pushes data/b/today.json around 17:15 Istanbul.
+  # It never posts to the main accounts (no Instagram / TikTok tokens here).
+  push:
+    branches: [main]
+    paths: ["data/b/today.json"]
+  schedule:
+    # 14:20 UTC = 17:20 Istanbul. Remotion renders (~10-15 min), then the bot waits and publishes at 18:00.
+    - cron: "25 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test only: make the video, do not post"
+        type: boolean
+        default: true
+      publish_now:
+        description: "Post immediately instead of waiting for 18:00"
+        type: boolean
+        default: true
+      post_missing:
+        description: "Already posted today? Post only to the platforms that did not get it yet"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel-b
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Second Buffer account connected?
+        env:
+          KEY: ${{ secrets.BUFFER_API_KEY_B }}
+        run: |
+          if [ -z "$KEY" ]; then echo "BUFFER_API_KEY_B is not set yet: nothing to do"; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # latest history, so a second (backup) run sees today's post and skips
+
+      - name: Install ffmpeg
+        if: env.SKIP != '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        if: env.SKIP != '1'
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install Python and Remotion packages
+        if: env.SKIP != '1'
+        run: |
+          pip install -r requirements.txt
+          npm ci --prefix remotion
+
+      - name: Make and post the reel
+        if: env.SKIP != '1'
+        env:
+          REELS_DATA: data/b
+          OUT_DIR: out
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY_B }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          PUBLISH_AT: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish_now) && 'now' || '18:00' }}
+          MUSIC_START: ${{ vars.MUSIC_START }}
+          POST_MISSING: ${{ github.event_name == 'workflow_dispatch' && inputs.post_missing || 'false' }}
+          REMOTION_BROWSER: /usr/bin/google-chrome
+        run: python -m bot.main
+
+      - name: Keep the video for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-b-${{ github.run_number }}
+          path: |
+            out/reel.mp4
+            out/caption.txt
+            out/script.json
+            out/cover.jpg
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save posting history
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add data/b/history.json
+          git diff --cached --quiet || (git commit -m "Reel history $(date -u +%F)" && (git push || (git pull --rebase origin main && git push)))

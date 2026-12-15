@@ -70,3 +70,11 @@ Sonrasında her gün 17:35'te kendisi başlar ve 18:00'de paylaşır.
 ## Geliştirici notu
 
 Testler: `python -m unittest discover -s tests`
+
+## İkinci kanal grubu (B)
+
+İkinci bir Buffer hesabına bağlı hesaplar için her gün **ayrı ve farklı konulu** ikinci bir video üretilir
+(aynı sinematik format, İngilizce + Türkçe altyazı, 18:00). Ana hesaplara hiçbir şey göndermez.
+- Senaryo: Claude'daki ikinci zamanlanmış görev ~17:13'te `data/b/today.json` yazar (ana videonun konusundan ve formatından farklı).
+- Video ve paylaşım: `.github/workflows/daily-reel-b.yml`, geçmiş `data/b/history.json`.
+- Bağlantı: ikinci Buffer hesabının API anahtarı GitHub Secrets'ta `BUFFER_API_KEY_B` olarak durur. Anahtar yoksa iş hiçbir şey yapmadan biter.

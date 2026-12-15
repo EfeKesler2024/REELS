@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 APP_CLIPS = ASSETS / "app"
 MUSIC_DIR = ASSETS / "music"
-HISTORY_FILE = ROOT / "data" / "history.json"
+# Which channel set this run is for: "data" (main accounts) or e.g. "data/b" (second Buffer account,
+# its own daily video). Each set has its own today.json and history.json.
+DATA_DIR = ROOT / os.environ.get("REELS_DATA", "data")
+HISTORY_FILE = DATA_DIR / "history.json"
 OUT_DIR = Path(os.environ.get("OUT_DIR", ROOT / "out"))
 
 

@@ -41,10 +41,16 @@ TITLES = {
 }
 
 
-def format_for(history):
-    """Today's format from the feature rotation (same order as the older cartoon bot)."""
-    feature = config.FEATURE_CYCLE[len(history) % len(config.FEATURE_CYCLE)]
-    return next(f for f, feat in FORMATS.items() if feat == feature)
+def format_for(history, avoid=None):
+    """Today's format from the feature rotation (same order as the older cartoon bot).
+    avoid: a format already used today by the other channel set; the next one in the cycle is taken."""
+    n = len(history)
+    for step in range(len(config.FEATURE_CYCLE)):
+        feature = config.FEATURE_CYCLE[(n + step) % len(config.FEATURE_CYCLE)]
+        fmt = next(f for f, feat in FORMATS.items() if feat == feature)
+        if fmt != avoid:
+            return fmt
+    return fmt
 FPS = 30
 FRAMES = {"hook": 54, "beat": 48, "app": 156, "payoff": 54, "end": 66}  # keep in sync with CinemaReel.tsx
 

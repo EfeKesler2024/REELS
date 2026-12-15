@@ -23,7 +23,7 @@ def save_history(history):
     config.HISTORY_FILE.write_text(json.dumps(history[-60:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-TODAY_FILE = config.ROOT / "data" / "today.json"
+TODAY_FILE = config.DATA_DIR / "today.json"
 
 
 def local_today():
