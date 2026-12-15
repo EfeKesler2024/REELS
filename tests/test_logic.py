@@ -292,3 +292,21 @@ class YoutubeShortsTest(unittest.TestCase):
         self.assertEqual(p["metadata"]["youtube"]["title"], "Hi #Shorts")
         self.assertEqual(p["metadata"]["youtube"]["categoryId"], "26")
         self.assertNotIn("metadata", p["assets"][0]["video"])
+
+
+class BufferNoDoublePostTest(unittest.TestCase):
+    def test_timeout_is_not_retried(self):
+        from bot import buffer
+        calls = []
+
+        def fake_gql(*a, **k):
+            calls.append(1)
+            return {"createPost": {"__typename": "MutationError", "message": "Buffer error: The operation was aborted due to timeout"}}
+
+        orig = buffer.gql
+        buffer.gql = fake_gql
+        try:
+            self.assertIsNone(buffer.publish({"id": "c", "service": "tiktok", "name": "t"}, "x", "a", pause=0))
+        finally:
+            buffer.gql = orig
+        self.assertEqual(len(calls), 1)

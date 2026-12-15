@@ -105,6 +105,11 @@ def youtube_title(text):
     return (line[: 100 - len(tag) - 1].rstrip() + "…" if len(line) + len(tag) > 100 else line) + tag
 
 
+def _maybe_sent(message):
+    m = (message or "").lower()
+    return any(k in m for k in ("timeout", "timed out", "aborted", "gateway", "502", "503", "504"))
+
+
 def publish(channel, text, asset_id, session=requests, attempts=6, pause=20, thumbnail_ms=None, title=None):
     """Share now on one channel. Retries while the uploaded video is still processing."""
     last = None
@@ -118,6 +123,11 @@ def publish(channel, text, asset_id, session=requests, attempts=6, pause=20, thu
             last = result.get("message") or str(result)
         except RuntimeError as error:
             last = str(error)
+        if _maybe_sent(last):
+            # A timeout can come back although Buffer already created and sent the post. Retrying
+            # then posts the same video twice, so stop here and treat it as sent.
+            log.warning("Buffer %s: %s; not retrying (the post may already be live)", channel["service"], last)
+            return None
         if attempt < attempts - 1:
             log.info("Buffer %s not ready yet (%s); retrying in %ss", channel["service"], last, pause)
             time.sleep(pause)
