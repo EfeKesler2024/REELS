@@ -63,5 +63,17 @@
       "instagram:buffer",
       "tiktok:buffer"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "topic": "Progressive overload: log every set",
+    "feature": "workout_log",
+    "palette": null,
+    "music": "Dua Lipa - Training Season (Official Music Video) [ZjBZ8MUnB0E].mp3",
+    "posted": [
+      "youtube:buffer",
+      "instagram:buffer",
+      "tiktok:buffer"
+    ]
   }
 ]
