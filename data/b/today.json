@@ -1,0 +1,23 @@
+{
+  "style": "cinema",
+  "date": "2026-12-16",
+  "topic": "Daily protein needs for active people",
+  "format": "coach",
+  "hook": {"en": "How much *protein* do you need?", "tr": "Ne kadar proteine ihtiyacın var?", "npc": "npc57-shaker-rooftop-man"},
+  "cover": {"en": "How much *protein*, really?", "tr": "Gerçekte ne kadar protein?"},
+  "beats": [
+    {"en": "*1.4–2 g* per kg daily", "tr": "Günde kilo başına 1,4–2 g", "npc": "npc15-steak-eggs-man"},
+    {"en": "Spread it: *20–40 g* per meal", "tr": "Böl: öğün başına 20–40 g", "npc": "npc13-mealprep-eat-man"},
+    {"en": "Every *3–4 hours* works well", "tr": "3–4 saatte bir ideal", "npc": "npc59-mealprep-shaker-man"}
+  ],
+  "app": {
+    "npc": "npc52-phone-bench-man",
+    "question": "I lift 3 times a week and weigh 70 kg. How much protein do I need per day?",
+    "answer": "Most active people do well with 1.4–2.0 g of protein per kg of body weight per day. At 70 kg, that's roughly 100–140 g.\n\nSplit it into 3–4 meals of about 20–40 g each, every 3–4 hours. Build them on whole foods like eggs, chicken, fish, yogurt and legumes."
+  },
+  "payoff": {"en": "*Whole foods* first, shakes second", "tr": "Önce gerçek gıda, sonra shake", "npc": "npc47-smoothie-bar-woman"},
+  "cta": {"en": "How much *protein* do you eat?", "tr": "Sen ne kadar protein alıyorsun?"},
+  "caption_en": "The ISSN suggests 1.4–2.0 g of protein per kg of body weight per day for most active people, spread over meals of about 20–40 g. How close are you to your number?",
+  "caption_tr": "ISSN, aktif kişilerin çoğu için günde kilo başına 1,4–2,0 g protein öneriyor; bunu yaklaşık 20–40 g'lık öğünlere bölmek en iyisi. Sen kendi hedefine ne kadar yakınsın?",
+  "hashtags": ["protein", "sportsnutrition", "musclebuilding", "mealprep", "highprotein", "nutritiontips", "aicoach", "fitnesstracker", "fitness"]
+}
