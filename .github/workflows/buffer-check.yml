@@ -1,0 +1,22 @@
+name: Buffer post check (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      main_ids: {description: "Post ids in the main Buffer", default: ""}
+      b_ids: {description: "Post ids in the second Buffer", default: ""}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Main Buffer
+        if: inputs.main_ids != ''
+        env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+        run: python tools/buffer_check.py ${{ inputs.main_ids }}
+      - name: Second Buffer
+        if: inputs.b_ids != ''
+        env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY_B }}"}
+        run: python tools/buffer_check.py ${{ inputs.b_ids }}
