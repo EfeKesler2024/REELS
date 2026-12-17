@@ -1,28 +1,29 @@
 {
   "style": "cinema",
-  "date": "2026-12-16",
-  "topic": "Progressive overload: log every set",
-  "format": "workout_log",
-  "hook": {"en": "Lifting the *same weight* for months?", "tr": "Aylardır aynı ağırlığı mı kaldırıyorsun?", "npc": "npc29-curl-veteran-gym"},
-  "cover": {"en": "Stuck at the *same weight*?", "tr": "Hep aynı ağırlıkta mı takıldın?"},
+  "date": "2026-12-17",
+  "topic": "Train each muscle twice a week",
+  "format": "program",
+  "hook": {"en": "Training each muscle *once* a week?", "tr": "Her kası haftada bir kez mi çalıştırıyorsun?", "npc": "npc55-bench-spotter"},
+  "cover": {"en": "Is *once a week* enough?", "tr": "Haftada bir kez yeterli mi?"},
   "beats": [
-    {"en": "Muscles adapt to *familiar* loads", "tr": "Kaslar alıştığı yüke uyum sağlar", "npc": "npc03-dumbbell-teal-man"},
-    {"en": "Beat your reps, then *add weight*", "tr": "Tekrarları aş, sonra ağırlık ekle", "npc": "npc55-bench-spotter"},
-    {"en": "Small jumps: *2–10%* heavier", "tr": "Küçük adımlar: %2–10 daha ağır", "npc": "npc10-chalk-rack-veteran"}
+    {"en": "*Twice* a week grows more", "tr": "Haftada iki kez daha çok büyütür", "npc": "npc01-barbell-man"},
+    {"en": "Aim for *~10 sets* weekly", "tr": "Kas başına haftada ~10 set hedefle", "npc": "npc29-curl-veteran-gym"},
+    {"en": "*Consistency* beats complex plans", "tr": "Düzenlilik karmaşık planları yener", "npc": "npc25-coach-squat"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "workout_title": "Lower body A",
-    "exercises": [
-      {"name": "Squat", "sets": "4 sets × 8 reps · 62.5 kg"},
-      {"name": "Romanian deadlift", "sets": "3 sets × 10 reps · 50 kg"},
-      {"name": "Leg press", "sets": "3 sets × 12 reps · 100 kg"},
-      {"name": "Walking lunge", "sets": "3 sets × 10 reps · 2×12 kg"}
+    "npc": "npc52-phone-bench-man",
+    "plan_title": "Upper / Lower split",
+    "plan_meta": "Intermediate · 4 days / week · 50 min · Gym",
+    "days": [
+      {"title": "Upper body A", "detail": "Gym · 6 exercises · 50 min"},
+      {"title": "Lower body A", "detail": "Gym · 5 exercises · 50 min"},
+      {"title": "Upper body B", "detail": "Gym · 6 exercises · 50 min"},
+      {"title": "Lower body B", "detail": "Gym · 5 exercises · 50 min"}
     ]
   },
-  "payoff": {"en": "*Log it*, or you're guessing", "tr": "Kaydet, yoksa tahmin ediyorsun", "npc": "npc18-smartwatch-gym-man"},
-  "cta": {"en": "Do you *log* your sets?", "tr": "Setlerini kaydediyor musun?"},
-  "caption_en": "ACSM guidance: once you can do 1–2 reps more than your target, add about 2–10% to the load, and you can only know that if you write your sets down. Do you track your lifts or go by feel?",
-  "caption_tr": "ACSM önerisi: hedefinden 1–2 tekrar fazla yapabildiğinde yükü yaklaşık %2–10 artır; bunu bilmenin tek yolu setlerini kaydetmek. Sen kaldırışlarını kaydediyor musun, yoksa hisle mi gidiyorsun?",
-  "hashtags": ["progressiveoverload", "strengthtraining", "legday", "workoutlog", "gymtips", "liftingprogress", "squat", "fitnesstracker", "fitness"]
+  "payoff": {"en": "Every muscle, *twice* a week", "tr": "Her kas, haftada iki kez", "npc": "npc07-rack-veteran"},
+  "cta": {"en": "How often do you *train legs*?", "tr": "Bacak antrenmanını ne sıklıkla yapıyorsun?"},
+  "caption_en": "Research on training frequency found that hitting a muscle at least twice a week beats once a week for growth, and ACSM's 2026 guidance suggests around 10 weekly sets per muscle. An upper/lower split covers both in 4 days. How many times a week do you train each muscle?",
+  "caption_tr": "Antrenman sıklığı üzerine yapılan araştırmalar, bir kası haftada en az iki kez çalıştırmanın gelişim için tek seferden daha iyi olduğunu gösteriyor; ACSM'nin 2026 önerisi de kas başına haftada yaklaşık 10 set. Üst/alt vücut bölünmesi ikisini de 4 günde karşılar. Sen her kası haftada kaç kez çalıştırıyorsun?",
+  "hashtags": ["trainingfrequency", "upperlowersplit", "musclegain", "hypertrophy", "workoutplan", "strengthtraining", "gymtips", "fitnesstracker", "fitness"]
 }
