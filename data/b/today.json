@@ -1,23 +1,30 @@
 {
   "style": "cinema",
-  "date": "2026-12-16",
-  "topic": "Daily protein needs for active people",
-  "format": "coach",
-  "hook": {"en": "How much *protein* do you need?", "tr": "Ne kadar proteine ihtiyacın var?", "npc": "npc57-shaker-rooftop-man"},
-  "cover": {"en": "How much *protein*, really?", "tr": "Gerçekte ne kadar protein?"},
+  "date": "2026-12-17",
+  "topic": "Fiber: the nutrient most people miss",
+  "format": "meal_log",
+  "hook": {"en": "Most adults don't eat enough *fiber*", "tr": "Çoğu yetişkin yeterince lif yemiyor", "npc": "npc15-steak-eggs-man"},
+  "cover": {"en": "The nutrient *most* people miss?", "tr": "Çoğu insanın atladığı besin?"},
   "beats": [
-    {"en": "*1.4–2 g* per kg daily", "tr": "Günde kilo başına 1,4–2 g", "npc": "npc15-steak-eggs-man"},
-    {"en": "Spread it: *20–40 g* per meal", "tr": "Böl: öğün başına 20–40 g", "npc": "npc13-mealprep-eat-man"},
-    {"en": "Every *3–4 hours* works well", "tr": "3–4 saatte bir ideal", "npc": "npc59-mealprep-shaker-man"}
+    {"en": "*14 g* per 1,000 calories", "tr": "Her 1.000 kalori için 14 g lif", "npc": "npc38-poster-nutrition"},
+    {"en": "Half-cup lentils: *8 g* fiber", "tr": "Yarım su bardağı mercimek: 8 g lif", "npc": "npc16-cooking-woman"},
+    {"en": "A cup of raspberries: *8 g*", "tr": "Bir kase ahududu: 8 g lif", "npc": "npc51-green-smoothie-woman"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "question": "I lift 3 times a week and weigh 70 kg. How much protein do I need per day?",
-    "answer": "Most active people do well with 1.4–2.0 g of protein per kg of body weight per day. At 70 kg, that's roughly 100–140 g.\n\nSplit it into 3–4 meals of about 20–40 g each, every 3–4 hours. Build them on whole foods like eggs, chicken, fish, yogurt and legumes."
+    "npc": "npc53-gym-phone-woman",
+    "meals": [
+      {"name": "Breakfast", "items": "Oats, raspberries, chia, Greek yogurt", "kcal": 480},
+      {"name": "Lunch", "items": "Chicken, lentils, rice, broccoli", "kcal": 650},
+      {"name": "Dinner", "items": "Salmon, black beans, big salad", "kcal": 620}
+    ],
+    "target_kcal": 2200,
+    "protein": 120,
+    "carbs": 200,
+    "fat": 52
   },
-  "payoff": {"en": "*Whole foods* first, shakes second", "tr": "Önce gerçek gıda, sonra shake", "npc": "npc47-smoothie-bar-woman"},
-  "cta": {"en": "How much *protein* do you eat?", "tr": "Sen ne kadar protein alıyorsun?"},
-  "caption_en": "The ISSN suggests 1.4–2.0 g of protein per kg of body weight per day for most active people, spread over meals of about 20–40 g. How close are you to your number?",
-  "caption_tr": "ISSN, aktif kişilerin çoğu için günde kilo başına 1,4–2,0 g protein öneriyor; bunu yaklaşık 20–40 g'lık öğünlere bölmek en iyisi. Sen kendi hedefine ne kadar yakınsın?",
-  "hashtags": ["protein", "sportsnutrition", "musclebuilding", "mealprep", "highprotein", "nutritiontips", "aicoach", "fitnesstracker", "fitness"]
+  "payoff": {"en": "Add fiber *slowly*, drink water", "tr": "Lifi yavaş yavaş artır, su iç", "npc": "npc21-water-break-man"},
+  "cta": {"en": "How much *fiber* do you eat?", "tr": "Sen günde ne kadar lif yiyorsun?"},
+  "caption_en": "Guidelines suggest about 14 g of fiber per 1,000 calories, yet fewer than 1 in 10 US adults get there. Beans, lentils, berries and oats close the gap fast. How much fiber is on your plate today?",
+  "caption_tr": "Öneriler her 1.000 kalori için yaklaşık 14 g lif diyor, ama ABD'de yetişkinlerin 10'da 1'inden azı bu hedefe ulaşıyor. Fasulye, mercimek, meyveler ve yulaf bu açığı hızla kapatır. Bugün tabağında ne kadar lif var?",
+  "hashtags": ["fiber", "nutrition", "healthyeating", "mealprep", "macros", "caloriecounting", "fitnessnutrition", "fitnesstracker", "fitness"]
 }
