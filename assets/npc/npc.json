@@ -616,5 +616,170 @@
    "workout",
    "outdoor"
   ]
+ },
+ {
+  "file": "npc62-dumbbell-rack-hoodie-man.jpg",
+  "desc": "Man in a sleeveless hoodie lifting two dumbbells off the rack in a beach gym at sunset",
+  "tags": [
+   "dumbbell",
+   "strength",
+   "focus",
+   "gym",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc63-wallball-squat-woman.jpg",
+  "desc": "Woman squatting with a medicine ball before a wall-ball throw on the beach promenade",
+  "tags": [
+   "hiit",
+   "squat",
+   "conditioning",
+   "cardio",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc64-dips-bars-man.jpg",
+  "desc": "Man doing dips on parallel bars in an outdoor beach gym",
+  "tags": [
+   "calisthenics",
+   "bodyweight",
+   "strength",
+   "chest",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc65-overhead-press-woman.jpg",
+  "desc": "Woman pressing two dumbbells overhead in a beach gym at sunset",
+  "tags": [
+   "dumbbell",
+   "shoulders",
+   "strength",
+   "determined",
+   "workout"
+  ]
+ },
+ {
+  "file": "npc66-medball-twist-woman.jpg",
+  "desc": "Woman twisting with a medicine ball next to a concrete wall at the beach gym",
+  "tags": [
+   "core",
+   "conditioning",
+   "hiit",
+   "mobility",
+   "workout"
+  ]
+ },
+ {
+  "file": "npc67-dumbbell-row-man.jpg",
+  "desc": "Man straining through dumbbell rows on a bench in a beach gym",
+  "tags": [
+   "dumbbell",
+   "back",
+   "strength",
+   "effort",
+   "challenge"
+  ]
+ },
+ {
+  "file": "npc68-battle-ropes-woman.jpg",
+  "desc": "Woman doing battle-rope waves on the beach promenade at sunset",
+  "tags": [
+   "hiit",
+   "cardio",
+   "conditioning",
+   "energy",
+   "workout"
+  ]
+ },
+ {
+  "file": "npc69-barbell-squat-man.jpg",
+  "desc": "Man doing a barbell back squat in a squat rack on the beach",
+  "tags": [
+   "squat",
+   "barbell",
+   "legs",
+   "strength",
+   "gym"
+  ]
+ },
+ {
+  "file": "npc70-kettlebell-swing-woman.jpg",
+  "desc": "Woman swinging a kettlebell next to a squat rack on the beach",
+  "tags": [
+   "kettlebell",
+   "hiit",
+   "strength",
+   "conditioning",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc71-rings-hang-man.jpg",
+  "desc": "Man hanging from gymnastic rings at an outdoor beach gym",
+  "tags": [
+   "calisthenics",
+   "pullup",
+   "grip",
+   "bodyweight",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc72-medball-slam-woman.jpg",
+  "desc": "Woman lifting a medicine ball overhead for a slam at the beach gym",
+  "tags": [
+   "hiit",
+   "power",
+   "conditioning",
+   "cardio",
+   "energy"
+  ]
+ },
+ {
+  "file": "npc73-deadlift-man.jpg",
+  "desc": "Man pulling a heavy barbell deadlift with a strained face at the beach gym",
+  "tags": [
+   "deadlift",
+   "barbell",
+   "strength",
+   "effort",
+   "challenge"
+  ]
+ },
+ {
+  "file": "npc74-sandbag-man.jpg",
+  "desc": "Man lifting a heavy sandbag at an outdoor beach gym with tyres and kettlebells",
+  "tags": [
+   "functional",
+   "strength",
+   "conditioning",
+   "determined",
+   "outdoor"
+  ]
+ },
+ {
+  "file": "npc75-box-stepup-woman.jpg",
+  "desc": "Woman stepping up onto a plyo box on the beach promenade",
+  "tags": [
+   "legs",
+   "cardio",
+   "plyometric",
+   "energy",
+   "workout"
+  ]
+ },
+ {
+  "file": "npc76-clipboard-coach-man.jpg",
+  "desc": "Coach with a clipboard and towel explaining a workout at the beach gym",
+  "tags": [
+   "coaching",
+   "coach",
+   "program",
+   "advice",
+   "start"
+  ]
  }
 ]
