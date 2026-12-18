@@ -310,3 +310,32 @@ class BufferNoDoublePostTest(unittest.TestCase):
         finally:
             buffer.gql = orig
         self.assertEqual(len(calls), 1)
+
+
+class YoutubeDailyLimitTest(unittest.TestCase):
+    def _run(self, results, history):
+        import datetime as dt
+        from bot import main, buffer
+        sleeps, posts = [], []
+        now = lambda: dt.datetime(2026, 12, 19, 15, 0, 0, tzinfo=dt.timezone.utc)
+        with mock.patch.object(buffer, "publish", side_effect=lambda *a, **k: posts.append(1) or f"p{len(posts)}"), \
+             mock.patch.object(buffer, "post_result", side_effect=results):
+            entry = {}
+            try:
+                main.publish_youtube({"service": "youtube"}, "c", "a", "t", history, entry, sleep=sleeps.append, now=now)
+                err = None
+            except RuntimeError as e:
+                err = str(e)
+        return sleeps, posts, entry, err
+
+    def test_waits_for_24h_since_last_post(self):
+        sleeps, posts, entry, err = self._run([("sent", "2026-12-19T15:00:40Z", None)],
+                                              [{"youtube_at": "2026-12-18T15:00:05Z"}])
+        self.assertEqual(sleeps, [35.0]); self.assertEqual(entry["youtube_at"], "2026-12-19T15:00:40Z"); self.assertIsNone(err)
+
+    def test_daily_limit_retries_once_after_an_hour(self):
+        lim = "The daily posting limit for this channel has been reached!"
+        sleeps, posts, entry, err = self._run([("error", None, lim), ("sent", "2026-12-19T16:00:10Z", None)], [])
+        self.assertEqual((sleeps, len(posts), err), ([3600], 2, None))
+        sleeps, posts, entry, err = self._run([("error", None, lim), ("error", None, lim)], [])
+        self.assertEqual(len(posts), 2); self.assertIn("daily posting limit", err); self.assertNotIn("youtube_at", entry)

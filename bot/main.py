@@ -56,6 +56,37 @@ def seconds_until(publish_at, tz_name, now=None):
     return wait if 0 < wait <= 60 * 60 else 0
 
 
+YOUTUBE_GAP = dt.timedelta(hours=24, seconds=30)  # Buffer allows one YouTube post per rolling 24 h
+YOUTUBE_RETRY_S = 60 * 60  # on "daily posting limit": wait an hour, then try once more
+
+
+def last_youtube_at(history):
+    times = [h.get("youtube_at") for h in history if h.get("youtube_at")]
+    return max((dt.datetime.fromisoformat(t.replace("Z", "+00:00")) for t in times), default=None)
+
+
+def publish_youtube(channel, caption, asset_id, title, history, entry, sleep=time.sleep, now=None):
+    """Post the Short, keeping 24 h after the last YouTube post, and check that Buffer really sent it."""
+    now = now or (lambda: dt.datetime.now(dt.timezone.utc))
+    last = last_youtube_at(history)
+    if last:
+        wait = (last + YOUTUBE_GAP - now()).total_seconds()
+        if 0 < wait <= 3 * 60 * 60:
+            log.info("YouTube: last post %s; waiting %.0f s for the 24 h limit", last.isoformat(), wait)
+            sleep(wait)
+    for attempt in range(2):
+        post_id = buffer.publish(channel, caption, asset_id, title=title)
+        status, sent_at, error = buffer.post_result(post_id) if post_id else ("sent", None, None)
+        if status == "sent" or (status not in ("error",) and not error):
+            entry["youtube_at"] = sent_at or now().isoformat()
+            return
+        if attempt == 0 and buffer.is_daily_limit(error):
+            log.warning("YouTube: %s; retrying in %d min", error, YOUTUBE_RETRY_S // 60)
+            sleep(YOUTUBE_RETRY_S)
+            continue
+        raise RuntimeError(error or f"post {post_id} status {status}")
+
+
 def run():
     out = config.OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
@@ -108,6 +139,8 @@ def run():
     if buffer.enabled():
         org = buffer.organization_id()
         buffer_targets = [c for c in buffer.channels(org) if c["service"] not in done_today]
+        # YouTube last: it may have to wait for its 24 h limit, the others go out at PUBLISH_AT.
+        buffer_targets.sort(key=lambda c: c["service"] == "youtube")
         if buffer_targets:
             asset_id = buffer.upload(video, org)
         log.info("Buffer channels: %s", ", ".join(f"{c['service']}:{c['name']}" for c in buffer_targets) or "none")
@@ -134,7 +167,10 @@ def run():
     for channel in buffer_targets:
         try:
             title = (data.get("cover") or {}).get("en") or data["hook"]["en"]  # YouTube Shorts title
-            buffer.publish(channel, caption, asset_id, thumbnail_ms=thumbnail_ms, title=title)
+            if channel["service"] == "youtube":
+                publish_youtube(channel, caption, asset_id, title, history, entry)
+            else:
+                buffer.publish(channel, caption, asset_id, thumbnail_ms=thumbnail_ms, title=title)
             entry["posted"].append(f"{channel['service']}:buffer")
         except Exception as error:  # keep going with the other channels
             failures.append(f"{channel['service']} (buffer): {error}")

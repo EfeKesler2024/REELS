@@ -105,6 +105,24 @@ def youtube_title(text):
     return (line[: 100 - len(tag) - 1].rstrip() + "…" if len(line) + len(tag) > 100 else line) + tag
 
 
+POST_STATUS = "query P($id: PostId!) { post(input: {id: $id}) { status sentAt error { message } } }"
+
+
+def post_result(post_id, session=requests, timeout=300, poll=15):
+    """Wait until Buffer has sent the post or failed it. Returns (status, sentAt, error message)."""
+    deadline = time.time() + timeout
+    while True:
+        post = gql(POST_STATUS, {"id": post_id}, session=session).get("post") or {}
+        status = post.get("status")
+        if status in ("sent", "error") or time.time() >= deadline:
+            return status, post.get("sentAt"), (post.get("error") or {}).get("message")
+        time.sleep(poll)
+
+
+def is_daily_limit(message):
+    return "daily posting limit" in (message or "").lower()
+
+
 def _maybe_sent(message):
     m = (message or "").lower()
     return any(k in m for k in ("timeout", "timed out", "aborted", "gateway", "502", "503", "504"))
