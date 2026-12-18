@@ -1,30 +1,26 @@
 {
   "style": "cinema",
-  "date": "2026-12-17",
-  "topic": "Fiber: the nutrient most people miss",
-  "format": "meal_log",
-  "hook": {"en": "Most adults don't eat enough *fiber*", "tr": "Çoğu yetişkin yeterince lif yemiyor", "npc": "npc15-steak-eggs-man"},
-  "cover": {"en": "The nutrient *most* people miss?", "tr": "Çoğu insanın atladığı besin?"},
+  "date": "2026-12-18",
+  "topic": "Loaded oatmeal bowl calories",
+  "format": "meal",
+  "hook": {"en": "Your healthy oatmeal: *580* calories?", "tr": "Sağlıklı yulafın 580 kalori mi?", "npc": "npc47-smoothie-bar-woman"},
+  "cover": {"en": "Oatmeal: *190* or *580* kcal?", "tr": "Yulaf: 190 mı, 580 kalori mi?"},
   "beats": [
-    {"en": "*14 g* per 1,000 calories", "tr": "Her 1.000 kalori için 14 g lif", "npc": "npc38-poster-nutrition"},
-    {"en": "Half-cup lentils: *8 g* fiber", "tr": "Yarım su bardağı mercimek: 8 g lif", "npc": "npc16-cooking-woman"},
-    {"en": "A cup of raspberries: *8 g*", "tr": "Bir kase ahududu: 8 g lif", "npc": "npc51-green-smoothie-woman"}
+    {"en": "Oats alone? About *190* kcal.", "tr": "Sadece yulaf? Yaklaşık 190 kalori.", "npc": "npc51-green-smoothie-woman"},
+    {"en": "Toppings add *390* more.", "tr": "Malzemeler 390 kalori daha ekliyor.", "npc": "npc38-poster-nutrition"},
+    {"en": "Don't skip it, *measure* it.", "tr": "Bırakma, sadece ölç.", "npc": "npc76-clipboard-coach-man"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "meals": [
-      {"name": "Breakfast", "items": "Oats, raspberries, chia, Greek yogurt", "kcal": 480},
-      {"name": "Lunch", "items": "Chicken, lentils, rice, broccoli", "kcal": 650},
-      {"name": "Dinner", "items": "Salmon, black beans, big salad", "kcal": 620}
-    ],
-    "target_kcal": 2200,
-    "protein": 120,
-    "carbs": 200,
-    "fat": 52
+    "npc": "npc52-phone-bench-man",
+    "meal": "Milk oats, banana, peanut butter, honey",
+    "kcal": 580,
+    "protein": 18,
+    "carbs": 91,
+    "fat": 19
   },
-  "payoff": {"en": "Add fiber *slowly*, drink water", "tr": "Lifi yavaş yavaş artır, su iç", "npc": "npc21-water-break-man"},
-  "cta": {"en": "How much *fiber* do you eat?", "tr": "Sen günde ne kadar lif yiyorsun?"},
-  "caption_en": "Guidelines suggest about 14 g of fiber per 1,000 calories, yet fewer than 1 in 10 US adults get there. Beans, lentils, berries and oats close the gap fast. How much fiber is on your plate today?",
-  "caption_tr": "Öneriler her 1.000 kalori için yaklaşık 14 g lif diyor, ama ABD'de yetişkinlerin 10'da 1'inden azı bu hedefe ulaşıyor. Fasulye, mercimek, meyveler ve yulaf bu açığı hızla kapatır. Bugün tabağında ne kadar lif var?",
-  "hashtags": ["fiber", "nutrition", "healthyeating", "mealprep", "macros", "caloriecounting", "fitnessnutrition", "fitnesstracker", "fitness"]
+  "payoff": {"en": "Count the toppings, not just *oats*.", "tr": "Sadece yulafı değil, malzemeleri de say.", "npc": "npc49-beach-high-five"},
+  "cta": {"en": "What's on *your* oatmeal?", "tr": "Senin yulafında neler var?"},
+  "caption_en": "50 g of oats is only about 190 kcal, but milk, banana, peanut butter and honey can push the bowl near 580. What do you top your oatmeal with?",
+  "caption_tr": "50 g yulaf sadece yaklaşık 190 kalori, ama süt, muz, fıstık ezmesi ve bal kaseyi 580 kaloriye yaklaştırabilir. Sen yulafına neler koyuyorsun?",
+  "hashtags": ["oatmeal", "breakfast", "calories", "healthybreakfast", "nutritiontips", "macros", "caloriecounting", "fitness", "fitnesstracker"]
 }
