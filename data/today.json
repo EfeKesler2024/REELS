@@ -1,29 +1,23 @@
 {
   "style": "cinema",
-  "date": "2026-12-17",
-  "topic": "Train each muscle twice a week",
-  "format": "program",
-  "hook": {"en": "Training each muscle *once* a week?", "tr": "Her kası haftada bir kez mi çalıştırıyorsun?", "npc": "npc55-bench-spotter"},
-  "cover": {"en": "Is *once a week* enough?", "tr": "Haftada bir kez yeterli mi?"},
+  "date": "2026-12-18",
+  "topic": "Protein per meal",
+  "format": "coach",
+  "hook": {"en": "Eating all your protein at *dinner*?", "tr": "Tüm proteinini akşam yemeğinde mi alıyorsun?", "npc": "npc13-mealprep-eat-man"},
+  "cover": {"en": "Protein: *one meal* or four?", "tr": "Protein: tek öğün mü, dört öğün mü?"},
   "beats": [
-    {"en": "*Twice* a week grows more", "tr": "Haftada iki kez daha çok büyütür", "npc": "npc01-barbell-man"},
-    {"en": "Aim for *~10 sets* weekly", "tr": "Kas başına haftada ~10 set hedefle", "npc": "npc29-curl-veteran-gym"},
-    {"en": "*Consistency* beats complex plans", "tr": "Düzenlilik karmaşık planları yener", "npc": "npc25-coach-squat"}
+    {"en": "Tiny breakfast, *huge* steak dinner.", "tr": "Minik kahvaltı, dev bir biftek akşamı.", "npc": "npc15-steak-eggs-man"},
+    {"en": "Muscles like *steady* protein doses.", "tr": "Kaslar düzenli protein dozlarını sever.", "npc": "npc14-shake-kitchen-woman"},
+    {"en": "So how much per *meal*?", "tr": "Peki öğün başına ne kadar?", "npc": "npc16-cooking-woman"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "plan_title": "Upper / Lower split",
-    "plan_meta": "Intermediate · 4 days / week · 50 min · Gym",
-    "days": [
-      {"title": "Upper body A", "detail": "Gym · 6 exercises · 50 min"},
-      {"title": "Lower body A", "detail": "Gym · 5 exercises · 50 min"},
-      {"title": "Upper body B", "detail": "Gym · 6 exercises · 50 min"},
-      {"title": "Lower body B", "detail": "Gym · 5 exercises · 50 min"}
-    ]
+    "npc": "npc53-gym-phone-woman",
+    "question": "How much protein should I eat per meal to build muscle?",
+    "answer": "Aim for about 0.25 g per kg of body weight per meal, roughly 20–40 g, spread every 3–4 hours.\n\nExample: at 80 kg, 4 meals of 30–40 g give 120–160 g a day, inside the 1.4–2.0 g/kg range most active people need."
   },
-  "payoff": {"en": "Every muscle, *twice* a week", "tr": "Her kas, haftada iki kez", "npc": "npc07-rack-veteran"},
-  "cta": {"en": "How often do you *train legs*?", "tr": "Bacak antrenmanını ne sıklıkla yapıyorsun?"},
-  "caption_en": "Research on training frequency found that hitting a muscle at least twice a week beats once a week for growth, and ACSM's 2026 guidance suggests around 10 weekly sets per muscle. An upper/lower split covers both in 4 days. How many times a week do you train each muscle?",
-  "caption_tr": "Antrenman sıklığı üzerine yapılan araştırmalar, bir kası haftada en az iki kez çalıştırmanın gelişim için tek seferden daha iyi olduğunu gösteriyor; ACSM'nin 2026 önerisi de kas başına haftada yaklaşık 10 set. Üst/alt vücut bölünmesi ikisini de 4 günde karşılar. Sen her kası haftada kaç kez çalıştırıyorsun?",
-  "hashtags": ["trainingfrequency", "upperlowersplit", "musclegain", "hypertrophy", "workoutplan", "strengthtraining", "gymtips", "fitnesstracker", "fitness"]
+  "payoff": {"en": "*20–40 g* every 3–4 hours", "tr": "Her 3-4 saatte 20-40 g", "npc": "npc59-mealprep-shaker-man"},
+  "cta": {"en": "How many meals do *you* eat?", "tr": "Sen günde kaç öğün yiyorsun?"},
+  "caption_en": "Spreading protein across the day beats cramming it into one big dinner: about 20–40 g per meal, every 3–4 hours. How do you split your protein?",
+  "caption_tr": "Proteini tek bir büyük akşam yemeğine sıkıştırmak yerine güne yaymak daha iyi: öğün başına yaklaşık 20-40 g, her 3-4 saatte bir. Sen proteinini nasıl bölüyorsun?",
+  "hashtags": ["protein", "proteinpermeal", "musclegain", "sportsnutrition", "mealtiming", "highprotein", "nutritiontips", "fitness", "aicoach", "fitnesstracker"]
 }
