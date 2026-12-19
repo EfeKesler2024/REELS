@@ -1,23 +1,29 @@
 {
   "style": "cinema",
-  "date": "2026-12-18",
-  "topic": "Protein per meal",
-  "format": "coach",
-  "hook": {"en": "Eating all your protein at *dinner*?", "tr": "Tüm proteinini akşam yemeğinde mi alıyorsun?", "npc": "npc13-mealprep-eat-man"},
-  "cover": {"en": "Protein: *one meal* or four?", "tr": "Protein: tek öğün mü, dört öğün mü?"},
+  "date": "2026-12-19",
+  "topic": "Strength plus cardio each week",
+  "format": "program",
+  "hook": {"en": "Lifting or cardio? Wrong *question*.", "tr": "Ağırlık mı, kardiyo mu? Yanlış soru.", "npc": "npc73-deadlift-man"},
+  "cover": {"en": "Weights or cardio? *Both*.", "tr": "Ağırlık mı, kardiyo mu? İkisi de."},
   "beats": [
-    {"en": "Tiny breakfast, *huge* steak dinner.", "tr": "Minik kahvaltı, dev bir biftek akşamı.", "npc": "npc15-steak-eggs-man"},
-    {"en": "Muscles like *steady* protein doses.", "tr": "Kaslar düzenli protein dozlarını sever.", "npc": "npc14-shake-kitchen-woman"},
-    {"en": "So how much per *meal*?", "tr": "Peki öğün başına ne kadar?", "npc": "npc16-cooking-woman"}
+    {"en": "Lifters skip *cardio*.", "tr": "Ağırlıkçılar kardiyoyu atlar.", "npc": "npc69-barbell-squat-man"},
+    {"en": "Runners skip *weights*.", "tr": "Koşucular ağırlığı atlar.", "npc": "npc28-beach-run-woman"},
+    {"en": "Guidelines say: do *both*.", "tr": "Kılavuzlar diyor ki: ikisini de yap.", "npc": "npc76-clipboard-coach-man"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "question": "How much protein should I eat per meal to build muscle?",
-    "answer": "Aim for about 0.25 g per kg of body weight per meal, roughly 20–40 g, spread every 3–4 hours.\n\nExample: at 80 kg, 4 meals of 30–40 g give 120–160 g a day, inside the 1.4–2.0 g/kg range most active people need."
+    "npc": "npc52-phone-bench-man",
+    "plan_title": "Strength + cardio plan",
+    "plan_meta": "Beginner · 4 days / week · 50–60 min · Gym",
+    "days": [
+      {"title": "Full body A", "detail": "Gym · 5 exercises + 15 min bike · 50 min"},
+      {"title": "Steady cardio", "detail": "Brisk walk or cycling · 60 min"},
+      {"title": "Full body B", "detail": "Gym · 5 exercises + 15 min bike · 50 min"},
+      {"title": "Cardio + mobility", "detail": "Easy run/walk 60 min · 10 min stretch"}
+    ]
   },
-  "payoff": {"en": "*20–40 g* every 3–4 hours", "tr": "Her 3-4 saatte 20-40 g", "npc": "npc59-mealprep-shaker-man"},
-  "cta": {"en": "How many meals do *you* eat?", "tr": "Sen günde kaç öğün yiyorsun?"},
-  "caption_en": "Spreading protein across the day beats cramming it into one big dinner: about 20–40 g per meal, every 3–4 hours. How do you split your protein?",
-  "caption_tr": "Proteini tek bir büyük akşam yemeğine sıkıştırmak yerine güne yaymak daha iyi: öğün başına yaklaşık 20-40 g, her 3-4 saatte bir. Sen proteinini nasıl bölüyorsun?",
-  "hashtags": ["protein", "proteinpermeal", "musclegain", "sportsnutrition", "mealtiming", "highprotein", "nutritiontips", "fitness", "aicoach", "fitnesstracker"]
+  "payoff": {"en": "2 lift days, *150* cardio min", "tr": "Haftada 2 gün ağırlık, 150 dk kardiyo", "npc": "npc49-beach-high-five"},
+  "cta": {"en": "Lifter, runner, or *both*?", "tr": "Ağırlıkçı mı, koşucu mu, ikisi de mi?"},
+  "caption_en": "WHO guidelines for adults: at least 150 minutes of moderate cardio a week plus muscle-strengthening on 2 or more days. Which side do you usually skip?",
+  "caption_tr": "DSÖ'nün yetişkinler için önerisi: haftada en az 150 dakika orta tempolu kardiyo ve en az 2 gün kas güçlendirme. Sen genelde hangisini atlıyorsun?",
+  "hashtags": ["strengthtraining", "cardio", "workoutplan", "beginnerworkout", "fullbodyworkout", "hybridtraining", "fitnessroutine", "healthyhabits", "aicoach", "fitnesstracker"]
 }
