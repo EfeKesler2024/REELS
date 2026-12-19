@@ -1,26 +1,28 @@
 {
   "style": "cinema",
-  "date": "2026-12-18",
-  "topic": "Loaded oatmeal bowl calories",
-  "format": "meal",
-  "hook": {"en": "Your healthy oatmeal: *580* calories?", "tr": "Sağlıklı yulafın 580 kalori mi?", "npc": "npc47-smoothie-bar-woman"},
-  "cover": {"en": "Oatmeal: *190* or *580* kcal?", "tr": "Yulaf: 190 mı, 580 kalori mi?"},
+  "date": "2026-12-19",
+  "topic": "Warm-up sets before heavy lifts",
+  "format": "workout_log",
+  "hook": {"en": "Stop starting with your *heaviest* set.", "tr": "En ağır setinle başlamayı bırak.", "npc": "npc10-chalk-rack-veteran"},
+  "cover": {"en": "Skipping your *warm-up* sets?", "tr": "Isınma setlerini atlıyor musun?"},
   "beats": [
-    {"en": "Oats alone? About *190* kcal.", "tr": "Sadece yulaf? Yaklaşık 190 kalori.", "npc": "npc51-green-smoothie-woman"},
-    {"en": "Toppings add *390* more.", "tr": "Malzemeler 390 kalori daha ekliyor.", "npc": "npc38-poster-nutrition"},
-    {"en": "Don't skip it, *measure* it.", "tr": "Bırakma, sadece ölç.", "npc": "npc76-clipboard-coach-man"}
+    {"en": "5–10 min light *cardio* first.", "tr": "Önce 5–10 dk hafif kardiyo.", "npc": "npc33-cyclist-man"},
+    {"en": "Then 2–4 *ramp-up* sets.", "tr": "Sonra 2–4 kademeli ısınma seti.", "npc": "npc01-barbell-man"},
+    {"en": "Skip long *static* stretches.", "tr": "Uzun statik esnemeleri atla.", "npc": "npc22-stretching-woman"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "meal": "Milk oats, banana, peanut butter, honey",
-    "kcal": 580,
-    "protein": 18,
-    "carbs": 91,
-    "fat": 19
+    "npc": "npc53-gym-phone-woman",
+    "workout_title": "Leg day + warm-up",
+    "exercises": [
+      {"name": "Squat warm-up", "sets": "3 sets · 10/5/3 reps · 20→60 kg"},
+      {"name": "Back squat", "sets": "4 sets × 6 reps · 80 kg"},
+      {"name": "Romanian deadlift", "sets": "3 sets × 8 reps · 60 kg"},
+      {"name": "Walking lunge", "sets": "3 sets × 10 reps · 12 kg"}
+    ]
   },
-  "payoff": {"en": "Count the toppings, not just *oats*.", "tr": "Sadece yulafı değil, malzemeleri de say.", "npc": "npc49-beach-high-five"},
-  "cta": {"en": "What's on *your* oatmeal?", "tr": "Senin yulafında neler var?"},
-  "caption_en": "50 g of oats is only about 190 kcal, but milk, banana, peanut butter and honey can push the bowl near 580. What do you top your oatmeal with?",
-  "caption_tr": "50 g yulaf sadece yaklaşık 190 kalori, ama süt, muz, fıstık ezmesi ve bal kaseyi 580 kaloriye yaklaştırabilir. Sen yulafına neler koyuyorsun?",
-  "hashtags": ["oatmeal", "breakfast", "calories", "healthybreakfast", "nutritiontips", "macros", "caloriecounting", "fitness", "fitnesstracker"]
+  "payoff": {"en": "Feel snappy, then go *heavy*.", "tr": "Önce açıl, sonra ağıra geç.", "npc": "npc55-bench-spotter"},
+  "cta": {"en": "Do you *warm up* first?", "tr": "Sen önce ısınıyor musun?"},
+  "caption_en": "A few minutes of light cardio plus 2–4 lighter ramp-up sets gets you ready for your first heavy set; warm-ups should feel snappy, not tiring. Do you warm up or jump straight in?",
+  "caption_tr": "Birkaç dakika hafif kardiyo ve 2–4 hafif kademeli set seni ilk ağır setine hazırlar; ısınma setleri yormamalı, açmalı. Sen ısınıyor musun, yoksa direkt mi başlıyorsun?",
+  "hashtags": ["warmup", "strengthtraining", "legday", "squat", "gymtips", "workoutlog", "liftingtips", "fitnessroutine", "fitnesstracker"]
 }
