@@ -1,29 +1,23 @@
 {
   "style": "cinema",
-  "date": "2026-12-19",
-  "topic": "Strength plus cardio each week",
-  "format": "program",
-  "hook": {"en": "Lifting or cardio? Wrong *question*.", "tr": "Ağırlık mı, kardiyo mu? Yanlış soru.", "npc": "npc73-deadlift-man"},
-  "cover": {"en": "Weights or cardio? *Both*.", "tr": "Ağırlık mı, kardiyo mu? İkisi de."},
+  "date": "2026-12-20",
+  "topic": "Hydrating before a workout",
+  "format": "coach",
+  "hook": {"en": "How much water *before* training?", "tr": "Antrenmandan önce ne kadar su?", "npc": "npc54-water-break-man"},
+  "cover": {"en": "Water *before* training: how much?", "tr": "Antrenman öncesi su: ne kadar?"},
   "beats": [
-    {"en": "Lifters skip *cardio*.", "tr": "Ağırlıkçılar kardiyoyu atlar.", "npc": "npc69-barbell-squat-man"},
-    {"en": "Runners skip *weights*.", "tr": "Koşucular ağırlığı atlar.", "npc": "npc28-beach-run-woman"},
-    {"en": "Guidelines say: do *both*.", "tr": "Kılavuzlar diyor ki: ikisini de yap.", "npc": "npc76-clipboard-coach-man"}
+    {"en": "Chugging water *mid-set*?", "tr": "Setin ortasında su mu deviriyorsun?", "npc": "npc68-battle-ropes-woman"},
+    {"en": "Or *forgetting* it entirely?", "tr": "Yoksa tamamen unutuyor musun?", "npc": "npc11-box-rest-woman"},
+    {"en": "There's a simple *per-kg* rule.", "tr": "Kilo başına basit bir kural var.", "npc": "npc76-clipboard-coach-man"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "plan_title": "Strength + cardio plan",
-    "plan_meta": "Beginner · 4 days / week · 50–60 min · Gym",
-    "days": [
-      {"title": "Full body A", "detail": "Gym · 5 exercises + 15 min bike · 50 min"},
-      {"title": "Steady cardio", "detail": "Brisk walk or cycling · 60 min"},
-      {"title": "Full body B", "detail": "Gym · 5 exercises + 15 min bike · 50 min"},
-      {"title": "Cardio + mobility", "detail": "Easy run/walk 60 min · 10 min stretch"}
-    ]
+    "npc": "npc53-gym-phone-woman",
+    "question": "How much water should I drink before a workout?",
+    "answer": "Sip about 5–7 mL per kg of body weight at least 4 hours before training. At 70 kg, that's roughly 350–490 mL.\n\nDuring training, try not to lose more than 2% of your body weight in sweat. Weigh yourself before and after to learn your sweat rate."
   },
-  "payoff": {"en": "2 lift days, *150* cardio min", "tr": "Haftada 2 gün ağırlık, 150 dk kardiyo", "npc": "npc49-beach-high-five"},
-  "cta": {"en": "Lifter, runner, or *both*?", "tr": "Ağırlıkçı mı, koşucu mu, ikisi de mi?"},
-  "caption_en": "WHO guidelines for adults: at least 150 minutes of moderate cardio a week plus muscle-strengthening on 2 or more days. Which side do you usually skip?",
-  "caption_tr": "DSÖ'nün yetişkinler için önerisi: haftada en az 150 dakika orta tempolu kardiyo ve en az 2 gün kas güçlendirme. Sen genelde hangisini atlıyorsun?",
-  "hashtags": ["strengthtraining", "cardio", "workoutplan", "beginnerworkout", "fullbodyworkout", "hybridtraining", "fitnessroutine", "healthyhabits", "aicoach", "fitnesstracker"]
+  "payoff": {"en": "5–7 mL per kg, *4h* before", "tr": "Kilo başına 5–7 mL, 4 saat önce", "npc": "npc21-water-break-man"},
+  "cta": {"en": "Do you drink *before* training?", "tr": "Antrenmandan önce su içiyor musun?"},
+  "caption_en": "The ACSM's hydration guidance: about 5–7 mL of fluid per kg of body weight at least 4 hours before exercise, and keep sweat losses under 2% of body weight. Do you plan your water or just wing it?",
+  "caption_tr": "ACSM'nin sıvı önerisi: egzersizden en az 4 saat önce vücut ağırlığının kilogramı başına yaklaşık 5–7 mL sıvı ve ter kaybını vücut ağırlığının %2'sinin altında tutmak. Sen suyunu planlıyor musun, yoksa rastgele mi içiyorsun?",
+  "hashtags": ["hydration", "preworkout", "drinkwater", "sweatrate", "workouttips", "sportsnutrition", "gymtips", "aicoach", "fitnesstracker"]
 }
