@@ -1,28 +1,29 @@
 {
   "style": "cinema",
-  "date": "2026-12-19",
-  "topic": "Warm-up sets before heavy lifts",
-  "format": "workout_log",
-  "hook": {"en": "Stop starting with your *heaviest* set.", "tr": "En ağır setinle başlamayı bırak.", "npc": "npc10-chalk-rack-veteran"},
-  "cover": {"en": "Skipping your *warm-up* sets?", "tr": "Isınma setlerini atlıyor musun?"},
+  "date": "2026-12-20",
+  "topic": "4-day dumbbell plan at home",
+  "format": "program",
+  "hook": {"en": "No gym? Build *muscle* at home.", "tr": "Spor salonu yok mu? Evde kas yap.", "npc": "npc62-dumbbell-rack-hoodie-man"},
+  "cover": {"en": "4-day plan, *just dumbbells*", "tr": "4 günlük plan, sadece dambıl"},
   "beats": [
-    {"en": "5–10 min light *cardio* first.", "tr": "Önce 5–10 dk hafif kardiyo.", "npc": "npc33-cyclist-man"},
-    {"en": "Then 2–4 *ramp-up* sets.", "tr": "Sonra 2–4 kademeli ısınma seti.", "npc": "npc01-barbell-man"},
-    {"en": "Skip long *static* stretches.", "tr": "Uzun statik esnemeleri atla.", "npc": "npc22-stretching-woman"}
+    {"en": "Split *upper* and *lower* days.", "tr": "Üst ve alt vücut günlerini ayır.", "npc": "npc65-overhead-press-woman"},
+    {"en": "Aim for *8–12* reps.", "tr": "8–12 tekrarı hedefle.", "npc": "npc67-dumbbell-row-man"},
+    {"en": "Rest *1–2 min* between sets.", "tr": "Setler arası 1–2 dakika dinlen.", "npc": "npc31-shake-steps-man"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "workout_title": "Leg day + warm-up",
-    "exercises": [
-      {"name": "Squat warm-up", "sets": "3 sets · 10/5/3 reps · 20→60 kg"},
-      {"name": "Back squat", "sets": "4 sets × 6 reps · 80 kg"},
-      {"name": "Romanian deadlift", "sets": "3 sets × 8 reps · 60 kg"},
-      {"name": "Walking lunge", "sets": "3 sets × 10 reps · 12 kg"}
+    "npc": "npc52-phone-bench-man",
+    "plan_title": "Home Dumbbell Upper/Lower",
+    "plan_meta": "Intermediate · 4 days / week · 45 min · Home",
+    "days": [
+      {"title": "Day 1 · Upper A", "detail": "Floor press, one-arm row, shoulder press, curls · 3 × 8–12"},
+      {"title": "Day 2 · Lower A", "detail": "Goblet squat, Romanian deadlift, lunges, calf raises · 3 × 8–12"},
+      {"title": "Day 3 · Upper B", "detail": "Push-ups, bent-over row, lateral raises, triceps extension · 3 × 8–12"},
+      {"title": "Day 4 · Lower B", "detail": "Split squat, hip thrust, step-ups, plank · 3 × 8–12"}
     ]
   },
-  "payoff": {"en": "Feel snappy, then go *heavy*.", "tr": "Önce açıl, sonra ağıra geç.", "npc": "npc55-bench-spotter"},
-  "cta": {"en": "Do you *warm up* first?", "tr": "Sen önce ısınıyor musun?"},
-  "caption_en": "A few minutes of light cardio plus 2–4 lighter ramp-up sets gets you ready for your first heavy set; warm-ups should feel snappy, not tiring. Do you warm up or jump straight in?",
-  "caption_tr": "Birkaç dakika hafif kardiyo ve 2–4 hafif kademeli set seni ilk ağır setine hazırlar; ısınma setleri yormamalı, açmalı. Sen ısınıyor musun, yoksa direkt mi başlıyorsun?",
-  "hashtags": ["warmup", "strengthtraining", "legday", "squat", "gymtips", "workoutlog", "liftingtips", "fitnessroutine", "fitnesstracker"]
+  "payoff": {"en": "Four days. *Dumbbells* only.", "tr": "Dört gün. Sadece dambıl.", "npc": "npc57-shaker-rooftop-man"},
+  "cta": {"en": "Gym or *home* workouts?", "tr": "Salon mu, ev antrenmanı mı?"},
+  "caption_en": "A pair of dumbbells and four days a week is enough for a solid upper/lower split: 3 sets of 8–12 reps with 1–2 minutes of rest. Do you train at home or at the gym?",
+  "caption_tr": "Bir çift dambıl ve haftada dört gün, sağlam bir üst/alt vücut programı için yeterli: 8–12 tekrarlık 3 set, setler arası 1–2 dakika dinlenme. Sen evde mi çalışıyorsun, salonda mı?",
+  "hashtags": ["homeworkout", "dumbbellworkout", "upperlowersplit", "workoutplan", "strengthtraining", "gymtips", "fitnessprogram", "aicoach", "fitnesstracker"]
 }
