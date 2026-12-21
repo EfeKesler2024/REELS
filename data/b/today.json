@@ -1,29 +1,22 @@
 {
   "style": "cinema",
-  "date": "2026-12-20",
-  "topic": "4-day dumbbell plan at home",
-  "format": "program",
-  "hook": {"en": "No gym? Build *muscle* at home.", "tr": "Spor salonu yok mu? Evde kas yap.", "npc": "npc62-dumbbell-rack-hoodie-man"},
-  "cover": {"en": "4-day plan, *just dumbbells*", "tr": "4 günlük plan, sadece dambıl"},
+  "date": "2026-12-21",
+  "topic": "Is 10,000 steps a day a magic number?",
+  "format": "stats",
+  "hook": {"en": "Who decided on *10,000 steps*?", "tr": "10.000 adımı kim belirledi?", "npc": "npc28-beach-run-woman"},
+  "cover": {"en": "Is *10,000 steps* a myth?", "tr": "10.000 adım bir efsane mi?"},
   "beats": [
-    {"en": "Split *upper* and *lower* days.", "tr": "Üst ve alt vücut günlerini ayır.", "npc": "npc65-overhead-press-woman"},
-    {"en": "Aim for *8–12* reps.", "tr": "8–12 tekrarı hedefle.", "npc": "npc67-dumbbell-row-man"},
-    {"en": "Rest *1–2 min* between sets.", "tr": "Setler arası 1–2 dakika dinlen.", "npc": "npc31-shake-steps-man"}
+    {"en": "A *1965* pedometer slogan", "tr": "1965'te bir adımsayar sloganı", "npc": "npc76-clipboard-coach-man"},
+    {"en": "Biggest gains come *early*", "tr": "En büyük kazanç ilk adımlarda", "npc": "npc23-shoelace-woman"},
+    {"en": "Leveling off near *7,000*", "tr": "7.000 civarında yavaşlıyor", "npc": "npc30-mountain-hike-woman"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "plan_title": "Home Dumbbell Upper/Lower",
-    "plan_meta": "Intermediate · 4 days / week · 45 min · Home",
-    "days": [
-      {"title": "Day 1 · Upper A", "detail": "Floor press, one-arm row, shoulder press, curls · 3 × 8–12"},
-      {"title": "Day 2 · Lower A", "detail": "Goblet squat, Romanian deadlift, lunges, calf raises · 3 × 8–12"},
-      {"title": "Day 3 · Upper B", "detail": "Push-ups, bent-over row, lateral raises, triceps extension · 3 × 8–12"},
-      {"title": "Day 4 · Lower B", "detail": "Split squat, hip thrust, step-ups, plank · 3 × 8–12"}
-    ]
+    "npc": "npc18-smartwatch-gym-man",
+    "week_steps": [6200, 8100, 7400, 5900, 9300, 10800, 7600]
   },
-  "payoff": {"en": "Four days. *Dumbbells* only.", "tr": "Dört gün. Sadece dambıl.", "npc": "npc57-shaker-rooftop-man"},
-  "cta": {"en": "Gym or *home* workouts?", "tr": "Salon mu, ev antrenmanı mı?"},
-  "caption_en": "A pair of dumbbells and four days a week is enough for a solid upper/lower split: 3 sets of 8–12 reps with 1–2 minutes of rest. Do you train at home or at the gym?",
-  "caption_tr": "Bir çift dambıl ve haftada dört gün, sağlam bir üst/alt vücut programı için yeterli: 8–12 tekrarlık 3 set, setler arası 1–2 dakika dinlenme. Sen evde mi çalışıyorsun, salonda mı?",
-  "hashtags": ["homeworkout", "dumbbellworkout", "upperlowersplit", "workoutplan", "strengthtraining", "gymtips", "fitnessprogram", "aicoach", "fitnesstracker"]
+  "payoff": {"en": "Your *weekly average* matters more", "tr": "Haftalık ortalaman daha önemli", "npc": "npc49-beach-high-five"},
+  "cta": {"en": "What's *your* daily average?", "tr": "Senin günlük ortalaman kaç?"},
+  "caption_en": "10,000 steps started as the name of a 1965 Japanese pedometer, the Manpo-kei, and large reviews find the benefits of walking rise fastest at the low end and start leveling off around 7,000 steps a day. How many steps do you average in a week?",
+  "caption_tr": "10.000 adım, 1965'te Japonya'da satılan Manpo-kei adlı bir adımsayarın adından geliyor; büyük derlemeler yürüyüşün faydasının en hızlı düşük adım sayılarında arttığını ve günde 7.000 adım civarında yavaşladığını gösteriyor. Sen haftada ortalama kaç adım atıyorsun?",
+  "hashtags": ["10000steps", "steps", "walking", "stepcount", "dailysteps", "fitnesstracker", "fitness", "healthyhabits", "cardio"]
 }
