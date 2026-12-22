@@ -1,26 +1,28 @@
 {
   "style": "cinema",
-  "date": "2026-12-21",
-  "topic": "Salmon and sweet potato plate calories",
-  "format": "meal",
-  "hook": {"en": "Guess this *healthy* plate's calories", "tr": "Bu sağlıklı tabağın kalorisini tahmin et", "npc": "npc16-cooking-woman"},
-  "cover": {"en": "Salmon plate: how many *calories*?", "tr": "Somon tabağı: kaç kalori?"},
+  "date": "2026-12-22",
+  "topic": "Light vs heavy weights for muscle",
+  "format": "workout_log",
+  "hook": {"en": "Only *heavy* weights build muscle?", "tr": "Kas sadece ağır kilolarla mı gelişir?", "npc": "npc55-bench-spotter"},
+  "cover": {"en": "Do *light weights* build muscle?", "tr": "Hafif ağırlıklar kas yapar mı?"},
   "beats": [
-    {"en": "Salmon, sweet potato, *broccoli*", "tr": "Somon, tatlı patates, brokoli", "npc": "npc13-mealprep-eat-man"},
-    {"en": "Looks light, right?", "tr": "Hafif görünüyor, değil mi?", "npc": "npc51-green-smoothie-woman"},
-    {"en": "Salmon brings the *fat*", "tr": "Yağın çoğu somondan geliyor", "npc": "npc59-mealprep-shaker-man"}
+    {"en": "Heavy sets of *six*? Works.", "tr": "Ağır 6 tekrarlık setler? İşe yarar.", "npc": "npc62-dumbbell-rack-hoodie-man"},
+    {"en": "Light sets of *twenty*? Also works.", "tr": "Hafif 20 tekrarlık setler? O da işe yarar.", "npc": "npc67-dumbbell-row-man"},
+    {"en": "The key: finish *near failure*", "tr": "Anahtar: setleri tükenişe yakın bitir", "npc": "npc65-overhead-press-woman"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "meal": "Salmon, sweet potato, broccoli",
-    "kcal": 520,
-    "protein": 39,
-    "carbs": 48,
-    "fat": 19
+    "npc": "npc53-gym-phone-woman",
+    "workout_title": "Upper body A",
+    "exercises": [
+      {"name": "Bench press", "sets": "4 sets × 6 reps · 70 kg"},
+      {"name": "Dumbbell row", "sets": "3 sets × 10 reps · 26 kg"},
+      {"name": "Shoulder press", "sets": "3 sets × 12 reps · 14 kg"},
+      {"name": "Cable curl", "sets": "2 sets × 20 reps · 15 kg"}
+    ]
   },
-  "payoff": {"en": "About *520 kcal*, 39 g protein", "tr": "Yaklaşık 520 kcal, 39 g protein", "npc": "npc15-steak-eggs-man"},
-  "cta": {"en": "What was *your* guess?", "tr": "Senin tahminin neydi?"},
-  "caption_en": "150 g of cooked salmon, 200 g of baked sweet potato and 100 g of broccoli comes to roughly 520 kcal with about 39 g of protein, and most of the fat comes from the fish. Did you guess higher or lower?",
-  "caption_tr": "150 g pişmiş somon, 200 g fırında tatlı patates ve 100 g brokoli yaklaşık 520 kcal ve 39 g protein ediyor; yağın çoğu balıktan geliyor. Tahminin daha yüksek miydi, düşük mü?",
-  "hashtags": ["salmon", "sweetpotato", "healthymeals", "calories", "macros", "highprotein", "mealprep", "nutrition", "fitnesstracker", "fitness"]
+  "payoff": {"en": "*Effort* beats the rep number", "tr": "Tekrar sayısından çok efor önemli", "npc": "npc29-curl-veteran-gym"},
+  "cta": {"en": "Heavy or light: *your* pick?", "tr": "Ağır mı hafif mi: senin tercihin?"},
+  "caption_en": "Research comparing heavy and light loads finds similar muscle growth when sets are taken close to failure, so mixing rep ranges is a smart way to train. Are you team heavy or team light?",
+  "caption_tr": "Ağır ve hafif yükleri karşılaştıran araştırmalar, setler tükenişe yakın bitirildiğinde benzer kas gelişimi buluyor; yani farklı tekrar aralıklarını karıştırmak akıllıca. Sen ağır mı, hafif mi takımındasın?",
+  "hashtags": ["hypertrophy", "musclegrowth", "repranges", "strengthtraining", "gymtips", "workoutlog", "upperbody", "fitnesstracker", "fitness"]
 }
