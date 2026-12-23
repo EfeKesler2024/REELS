@@ -1,23 +1,63 @@
 {
   "style": "cinema",
-  "date": "2026-12-22",
-  "topic": "Is muscle soreness a sign of progress?",
-  "format": "coach",
-  "hook": {"en": "No soreness means no *gains*?", "tr": "Ağrı yoksa gelişme de yok mu?", "npc": "npc48-shoulder-tape-man"},
-  "cover": {"en": "Is *soreness* a good sign?", "tr": "Kas ağrısı iyi bir işaret mi?"},
+  "date": "2026-12-23",
+  "topic": "Holiday turkey dinner plate calories",
+  "format": "meal",
+  "hook": {
+    "en": "How many calories is *holiday dinner*?",
+    "tr": "Yılbaşı yemeği kaç kalori?",
+    "npc": "npc84-xmas-mealprep-man"
+  },
+  "cover": {
+    "en": "Holiday plate: how many *calories*?",
+    "tr": "Yılbaşı tabağı kaç kalori?"
+  },
   "beats": [
-    {"en": "It peaks *1–3 days* later", "tr": "Ağrı 1-3 gün sonra zirve yapar", "npc": "npc11-box-rest-woman"},
-    {"en": "It *fades* as muscles adapt", "tr": "Kaslar alıştıkça azalır", "npc": "npc08-dumbbell-smile-man"},
-    {"en": "Gentle *movement* can ease it", "tr": "Hafif hareket rahatlatabilir", "npc": "npc30-mountain-hike-woman"}
+    {
+      "en": "Turkey breast is *lean protein*.",
+      "tr": "Hindi göğsü yağsız protein.",
+      "npc": "npc80-xmas-shaker-man"
+    },
+    {
+      "en": "Mash and stuffing bring *carbs*.",
+      "tr": "Püre ve iç harç karbonhidrat getirir.",
+      "npc": "npc85-xmas-rings-man"
+    },
+    {
+      "en": "Butter hides in the *mash*.",
+      "tr": "Tereyağı pürenin içinde saklanır.",
+      "npc": "npc81-xmas-runner-stretch-man"
+    }
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "question": "I'm not sore after workouts anymore. Am I still making progress?",
-    "answer": "Likely yes. Soreness usually starts 12–24 h after new or harder training, peaks around 1–3 days, and fades as your body adapts.\n\nJudge progress by your log instead: more reps or more weight over the weeks. Keep raising the challenge gradually and recover well."
+    "npc": "npc82-xmas-box-stepup-woman",
+    "meal": "Turkey, mash, stuffing, gravy & sides",
+    "kcal": 740,
+    "protein": 46,
+    "carbs": 82,
+    "fat": 26
   },
-  "payoff": {"en": "Track *progress*, not pain", "tr": "Ağrıyı değil, gelişimi takip et", "npc": "npc49-beach-high-five"},
-  "cta": {"en": "Sore today? *Which* muscle?", "tr": "Bugün ağrın var mı? Hangi kas?"},
-  "caption_en": "Soreness usually peaks 1–3 days after a new or harder workout and fades as you adapt, so less soreness doesn't mean less progress. Which muscle is sore for you today?",
-  "caption_tr": "Kas ağrısı genelde yeni ya da daha zorlu bir antrenmandan 1-3 gün sonra zirve yapar ve vücudun alıştıkça azalır; yani daha az ağrı daha az gelişim demek değil. Bugün hangi kasın ağrıyor?",
-  "hashtags": ["doms", "musclesoreness", "recovery", "progressiveoverload", "gymtips", "strengthtraining", "aicoach", "fitnesstracker", "fitness"]
+  "payoff": {
+    "en": "Roughly *740 kcal* per plate.",
+    "tr": "Tabak başına yaklaşık 740 kcal.",
+    "npc": "npc79-xmas-yoga-mat-woman"
+  },
+  "cta": {
+    "en": "What's on your *holiday plate*?",
+    "tr": "Senin yılbaşı tabağında ne var?"
+  },
+  "caption_en": "A classic turkey dinner with mash, stuffing, gravy, veggies and cranberry sauce lands around 700-750 kcal, with over 40 g of protein mostly from the turkey. What's always on your holiday plate?",
+  "caption_tr": "Püre, iç harç, sos, sebze ve kızılcık sosuyla klasik bir hindi tabağı yaklaşık 700-750 kcal ediyor ve çoğu hindiden gelen 40 g'ın üzerinde protein içeriyor. Senin yılbaşı tabağında hep ne olur?",
+  "hashtags": [
+    "holidaydinner",
+    "christmasdinner",
+    "turkeydinner",
+    "calories",
+    "macros",
+    "nutritiontips",
+    "caloriecounting",
+    "healthyholidays",
+    "fitnesstracker",
+    "aifitness"
+  ]
 }
