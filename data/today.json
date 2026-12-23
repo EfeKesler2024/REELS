@@ -1,28 +1,29 @@
 {
   "style": "cinema",
-  "date": "2026-12-22",
-  "topic": "Light vs heavy weights for muscle",
-  "format": "workout_log",
-  "hook": {"en": "Only *heavy* weights build muscle?", "tr": "Kas sadece ağır kilolarla mı gelişir?", "npc": "npc55-bench-spotter"},
-  "cover": {"en": "Do *light weights* build muscle?", "tr": "Hafif ağırlıklar kas yapar mı?"},
+  "date": "2026-12-23",
+  "topic": "Holiday minimum-dose training",
+  "format": "program",
+  "hook": {"en": "Will the *holidays* erase your gains?", "tr": "Tatil, kazanımlarını siler mi?", "npc": "npc78-xmas-rack-man"},
+  "cover": {"en": "Do holidays *erase* your gains?", "tr": "Tatiller kazanımlarını siler mi?"},
   "beats": [
-    {"en": "Heavy sets of *six*? Works.", "tr": "Ağır 6 tekrarlık setler? İşe yarar.", "npc": "npc62-dumbbell-rack-hoodie-man"},
-    {"en": "Light sets of *twenty*? Also works.", "tr": "Hafif 20 tekrarlık setler? O da işe yarar.", "npc": "npc67-dumbbell-row-man"},
-    {"en": "The key: finish *near failure*", "tr": "Anahtar: setleri tükenişe yakın bitir", "npc": "npc65-overhead-press-woman"}
+    {"en": "Busy weeks, *skipped* sessions.", "tr": "Yoğun haftalar, kaçan antrenmanlar.", "npc": "npc80-xmas-shaker-man"},
+    {"en": "Keep the weight *heavy*.", "tr": "Ağırlığı yüksek tut.", "npc": "npc86-xmas-barbell-squat-man"},
+    {"en": "Just do fewer *sets*.", "tr": "Sadece daha az set yap.", "npc": "npc87-xmas-kettlebell-woman"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "workout_title": "Upper body A",
-    "exercises": [
-      {"name": "Bench press", "sets": "4 sets × 6 reps · 70 kg"},
-      {"name": "Dumbbell row", "sets": "3 sets × 10 reps · 26 kg"},
-      {"name": "Shoulder press", "sets": "3 sets × 12 reps · 14 kg"},
-      {"name": "Cable curl", "sets": "2 sets × 20 reps · 15 kg"}
+    "npc": "npc83-xmas-clipboard-coach",
+    "plan_title": "Holiday maintenance plan",
+    "plan_meta": "All levels · 4 days / week · 25 min · Home or gym",
+    "days": [
+      {"title": "Full body A", "detail": "Strength · 5 exercises · 1-2 sets · 25 min"},
+      {"title": "Brisk walk", "detail": "Cardio · Moderate pace · 30 min"},
+      {"title": "Full body B", "detail": "Strength · 5 exercises · 1-2 sets · 25 min"},
+      {"title": "Mobility", "detail": "Stretching · Full body · 15 min"}
     ]
   },
-  "payoff": {"en": "*Effort* beats the rep number", "tr": "Tekrar sayısından çok efor önemli", "npc": "npc29-curl-veteran-gym"},
-  "cta": {"en": "Heavy or light: *your* pick?", "tr": "Ağır mı hafif mi: senin tercihin?"},
-  "caption_en": "Research comparing heavy and light loads finds similar muscle growth when sets are taken close to failure, so mixing rep ranges is a smart way to train. Are you team heavy or team light?",
-  "caption_tr": "Ağır ve hafif yükleri karşılaştıran araştırmalar, setler tükenişe yakın bitirildiğinde benzer kas gelişimi buluyor; yani farklı tekrar aralıklarını karıştırmak akıllıca. Sen ağır mı, hafif mi takımındasın?",
-  "hashtags": ["hypertrophy", "musclegrowth", "repranges", "strengthtraining", "gymtips", "workoutlog", "upperbody", "fitnesstracker", "fitness"]
+  "payoff": {"en": "*Intensity* protects your strength.", "tr": "Gücünü yoğunluk korur.", "npc": "npc77-xmas-rack-woman"},
+  "cta": {"en": "How will you train this week?", "tr": "Bu hafta nasıl antrenman yapacaksın?"},
+  "caption_en": "Research suggests strength and muscle can be maintained with as little as one session a week, as long as the load stays challenging. What does your holiday training look like?",
+  "caption_tr": "Araştırmalar, ağırlıklar zorlayıcı kaldığı sürece haftada bir antrenmanla bile güç ve kasın korunabileceğini gösteriyor. Senin tatil antrenmanın nasıl?",
+  "hashtags": ["holidayfitness", "strengthtraining", "minimumdose", "workoutplan", "christmasworkout", "fitnessmotivation", "gymlife", "trainingtips", "aifitness", "fitnesstracker"]
 }
