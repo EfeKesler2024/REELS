@@ -62,8 +62,21 @@ def _npcs():
         return []
 
 
-def npc_ids():
-    return [Path(e["file"]).stem for e in _npcs()]
+def _in_season(e, day):
+    return str(e.get("from", "")) <= day <= str(e.get("until", "9999"))
+
+
+def npc_ids(day=None):
+    """NPCs usable on `day` (YYYY-MM-DD). Seasonal ones ("from"/"until") are used only inside their window,
+    and while a seasonal set is active, only that set is used."""
+    entries = _npcs()
+    if day:
+        seasonal = [e for e in entries if e.get("season") and _in_season(e, day)]
+        if seasonal:
+            entries = seasonal
+        else:
+            entries = [e for e in entries if not e.get("season")]
+    return [Path(e["file"]).stem for e in entries]
 
 
 def poster_ids():
@@ -101,7 +114,7 @@ def validate(data):
             raise ValueError(f"Script is missing: {key}")
     if not 2 <= len(data["beats"]) <= 4:
         raise ValueError("Script needs 2-4 beats")
-    known = npc_ids()
+    known = npc_ids(str(data.get("date") or ""))
     posters = poster_ids()
     used = []
 

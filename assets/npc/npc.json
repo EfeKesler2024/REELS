@@ -781,5 +781,159 @@
    "advice",
    "start"
   ]
+ },
+ {
+  "file": "npc77-xmas-rack-woman.jpg",
+  "desc": "Woman in a Santa hat and lifting belt posing at a squat rack decorated with Christmas lights on a snowy beach",
+  "tags": [
+   "strength",
+   "barbell",
+   "confident",
+   "christmas",
+   "gym"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc78-xmas-rack-man.jpg",
+  "desc": "Older tattooed man in a Santa hat, arms crossed by a squat rack with a Christmas wreath",
+  "tags": [
+   "strength",
+   "confident",
+   "coach",
+   "christmas",
+   "gym"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc79-xmas-yoga-mat-woman.jpg",
+  "desc": "Woman in a beanie walking along a festive beach promenade with a yoga mat tied with a bow",
+  "tags": [
+   "mobility",
+   "stretching",
+   "walking",
+   "christmas",
+   "outdoor"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc80-xmas-shaker-man.jpg",
+  "desc": "Man in a Santa hat holding a protein shaker on a snowy rooftop gym with Christmas trees",
+  "tags": [
+   "protein",
+   "shake",
+   "nutrition",
+   "christmas",
+   "rest"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc81-xmas-runner-stretch-man.jpg",
+  "desc": "Runner in a Santa hat stretching his leg on a snowy rooftop overlooking the bay",
+  "tags": [
+   "running",
+   "stretching",
+   "cardio",
+   "christmas",
+   "outdoor"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc82-xmas-box-stepup-woman.jpg",
+  "desc": "Woman stepping up on a plyo box wrapped like a Christmas present on a snowy promenade",
+  "tags": [
+   "legs",
+   "cardio",
+   "plyometric",
+   "christmas",
+   "energy"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc83-xmas-clipboard-coach.jpg",
+  "desc": "Coach in a Santa hat with a clipboard explaining a workout at a festive beach gym",
+  "tags": [
+   "coaching",
+   "coach",
+   "program",
+   "advice",
+   "christmas"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc84-xmas-mealprep-man.jpg",
+  "desc": "Man in a Santa hat with a shaker and a meal-prep box outside a decorated juice bar",
+  "tags": [
+   "nutrition",
+   "mealprep",
+   "protein",
+   "eating",
+   "christmas"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc85-xmas-rings-man.jpg",
+  "desc": "Man in a Santa hat standing under gymnastic rings decorated with Christmas garland",
+  "tags": [
+   "calisthenics",
+   "bodyweight",
+   "start",
+   "christmas",
+   "outdoor"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc86-xmas-barbell-squat-man.jpg",
+  "desc": "Man in a Santa hat doing a barbell back squat in a rack with a Christmas wreath",
+  "tags": [
+   "squat",
+   "barbell",
+   "legs",
+   "strength",
+   "christmas"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
+ },
+ {
+  "file": "npc87-xmas-kettlebell-woman.jpg",
+  "desc": "Woman in a Santa hat swinging a kettlebell on a snowy, decorated marina boardwalk",
+  "tags": [
+   "kettlebell",
+   "hiit",
+   "strength",
+   "christmas",
+   "outdoor"
+  ],
+  "season": "christmas",
+  "from": "2026-12-23",
+  "until": "2026-12-25"
  }
 ]

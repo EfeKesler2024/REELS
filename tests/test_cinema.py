@@ -67,3 +67,14 @@ class CinemaTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SeasonalNpcTest(unittest.TestCase):
+    def test_christmas_set_only_inside_its_window(self):
+        from bot import cinema
+        xmas = cinema.npc_ids("2026-12-24")
+        self.assertTrue(xmas and all("xmas" in n for n in xmas))
+        normal = cinema.npc_ids("2026-12-26")
+        self.assertFalse(any("xmas" in n for n in normal))
+        self.assertIn("npc01-barbell-man", normal)
+        self.assertEqual(cinema.npc_ids("2026-12-22"), normal)
