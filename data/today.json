@@ -1,29 +1,57 @@
 {
   "style": "cinema",
-  "date": "2026-12-23",
-  "topic": "Holiday minimum-dose training",
-  "format": "program",
-  "hook": {"en": "Will the *holidays* erase your gains?", "tr": "Tatil, kazanımlarını siler mi?", "npc": "npc78-xmas-rack-man"},
-  "cover": {"en": "Do holidays *erase* your gains?", "tr": "Tatiller kazanımlarını siler mi?"},
+  "date": "2026-12-24",
+  "topic": "One feast vs your weekly trend",
+  "format": "stats",
+  "hook": {
+    "en": "Did *one feast* ruin your progress?",
+    "tr": "Tek bir ziyafet ilerlemeni bozdu mu?",
+    "npc": "npc84-xmas-mealprep-man"
+  },
+  "cover": {
+    "en": "Does one *feast* ruin it?",
+    "tr": "Tek ziyafet her şeyi bozar mı?"
+  },
   "beats": [
-    {"en": "Busy weeks, *skipped* sessions.", "tr": "Yoğun haftalar, kaçan antrenmanlar.", "npc": "npc80-xmas-shaker-man"},
-    {"en": "Keep the weight *heavy*.", "tr": "Ağırlığı yüksek tut.", "npc": "npc86-xmas-barbell-squat-man"},
-    {"en": "Just do fewer *sets*.", "tr": "Sadece daha az set yap.", "npc": "npc87-xmas-kettlebell-woman"}
+    {
+      "en": "Scale jumps the *next morning*",
+      "tr": "Ertesi sabah tartı yükselir",
+      "npc": "npc79-xmas-yoga-mat-woman"
+    },
+    {
+      "en": "Mostly *water*, salt and food",
+      "tr": "Çoğu su, tuz ve yiyecek",
+      "npc": "npc80-xmas-shaker-man"
+    },
+    {
+      "en": "Then just *eat normally* again",
+      "tr": "Sonra normal beslenmeye dön",
+      "npc": "npc83-xmas-clipboard-coach"
+    }
   ],
   "app": {
-    "npc": "npc83-xmas-clipboard-coach",
-    "plan_title": "Holiday maintenance plan",
-    "plan_meta": "All levels · 4 days / week · 25 min · Home or gym",
-    "days": [
-      {"title": "Full body A", "detail": "Strength · 5 exercises · 1-2 sets · 25 min"},
-      {"title": "Brisk walk", "detail": "Cardio · Moderate pace · 30 min"},
-      {"title": "Full body B", "detail": "Strength · 5 exercises · 1-2 sets · 25 min"},
-      {"title": "Mobility", "detail": "Stretching · Full body · 15 min"}
-    ]
+    "npc": "npc81-xmas-runner-stretch-man"
   },
-  "payoff": {"en": "*Intensity* protects your strength.", "tr": "Gücünü yoğunluk korur.", "npc": "npc77-xmas-rack-woman"},
-  "cta": {"en": "How will you train this week?", "tr": "Bu hafta nasıl antrenman yapacaksın?"},
-  "caption_en": "Research suggests strength and muscle can be maintained with as little as one session a week, as long as the load stays challenging. What does your holiday training look like?",
-  "caption_tr": "Araştırmalar, ağırlıklar zorlayıcı kaldığı sürece haftada bir antrenmanla bile güç ve kasın korunabileceğini gösteriyor. Senin tatil antrenmanın nasıl?",
-  "hashtags": ["holidayfitness", "strengthtraining", "minimumdose", "workoutplan", "christmasworkout", "fitnessmotivation", "gymlife", "trainingtips", "aifitness", "fitnesstracker"]
+  "payoff": {
+    "en": "Watch the *weekly* average",
+    "tr": "Haftalık ortalamaya bak",
+    "npc": "npc78-xmas-rack-man"
+  },
+  "cta": {
+    "en": "Do you *weigh in* after feasts?",
+    "tr": "Ziyafetten sonra tartılır mısın?"
+  },
+  "caption_en": "A big holiday meal can bump the scale the next morning, but that jump is mostly water, salt and food still in your system, not fat gained overnight. Your weekly trend tells the real story, so how do you handle the day after a feast?",
+  "caption_tr": "Büyük bir bayram sofrası ertesi sabah tartıyı yükseltebilir, ama bu artışın çoğu su, tuz ve sindirilmekte olan yiyecektir, bir gecede kazanılmış yağ değil. Asıl hikâyeyi haftalık trendin anlatır; sen ziyafetin ertesi günü ne yapıyorsun?",
+  "hashtags": [
+    "holidayeating",
+    "christmasdinner",
+    "waterweight",
+    "weeklytrends",
+    "caloriesinbalance",
+    "mindfuleating",
+    "nutritiontips",
+    "fitnesstracker",
+    "fitness"
+  ]
 }
