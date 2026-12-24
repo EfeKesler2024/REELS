@@ -1,63 +1,30 @@
 {
   "style": "cinema",
-  "date": "2026-12-23",
-  "topic": "Holiday turkey dinner plate calories",
-  "format": "meal",
-  "hook": {
-    "en": "How many calories is *holiday dinner*?",
-    "tr": "Yılbaşı yemeği kaç kalori?",
-    "npc": "npc84-xmas-mealprep-man"
-  },
-  "cover": {
-    "en": "Holiday plate: how many *calories*?",
-    "tr": "Yılbaşı tabağı kaç kalori?"
-  },
+  "date": "2026-12-24",
+  "topic": "Hidden calories in drinks",
+  "format": "meal_log",
+  "hook": {"en": "Are your *drinks* sneaking in calories?", "tr": "İçeceklerin gizlice kalori mi ekliyor?", "npc": "npc77-xmas-rack-woman"},
+  "cover": {"en": "Do *drinks* count as calories?", "tr": "İçecekler kaloriye sayılır mı?"},
   "beats": [
-    {
-      "en": "Turkey breast is *lean protein*.",
-      "tr": "Hindi göğsü yağsız protein.",
-      "npc": "npc80-xmas-shaker-man"
-    },
-    {
-      "en": "Mash and stuffing bring *carbs*.",
-      "tr": "Püre ve iç harç karbonhidrat getirir.",
-      "npc": "npc85-xmas-rings-man"
-    },
-    {
-      "en": "Butter hides in the *mash*.",
-      "tr": "Tereyağı pürenin içinde saklanır.",
-      "npc": "npc81-xmas-runner-stretch-man"
-    }
+    {"en": "A can of soda: *~150 kcal*", "tr": "Bir kutu gazoz: yaklaşık 150 kalori", "npc": "npc80-xmas-shaker-man"},
+    {"en": "Juice adds up *just as fast*", "tr": "Meyve suyu da aynı hızla birikir", "npc": "npc82-xmas-box-stepup-woman"},
+    {"en": "Drinks don't *fill you up*", "tr": "İçecekler seni tok tutmaz", "npc": "npc85-xmas-rings-man"}
   ],
   "app": {
-    "npc": "npc82-xmas-box-stepup-woman",
-    "meal": "Turkey, mash, stuffing, gravy & sides",
-    "kcal": 740,
-    "protein": 46,
-    "carbs": 82,
-    "fat": 26
+    "npc": "npc87-xmas-kettlebell-woman",
+    "meals": [
+      {"name": "Breakfast", "items": "Oatmeal, banana, orange juice", "kcal": 370},
+      {"name": "Lunch", "items": "Chicken wrap + can of soda", "kcal": 600},
+      {"name": "Dinner", "items": "Salmon, rice, salad + sweet tea", "kcal": 710}
+    ],
+    "target_kcal": 2200,
+    "protein": 82,
+    "carbs": 228,
+    "fat": 50
   },
-  "payoff": {
-    "en": "Roughly *740 kcal* per plate.",
-    "tr": "Tabak başına yaklaşık 740 kcal.",
-    "npc": "npc79-xmas-yoga-mat-woman"
-  },
-  "cta": {
-    "en": "What's on your *holiday plate*?",
-    "tr": "Senin yılbaşı tabağında ne var?"
-  },
-  "caption_en": "A classic turkey dinner with mash, stuffing, gravy, veggies and cranberry sauce lands around 700-750 kcal, with over 40 g of protein mostly from the turkey. What's always on your holiday plate?",
-  "caption_tr": "Püre, iç harç, sos, sebze ve kızılcık sosuyla klasik bir hindi tabağı yaklaşık 700-750 kcal ediyor ve çoğu hindiden gelen 40 g'ın üzerinde protein içeriyor. Senin yılbaşı tabağında hep ne olur?",
-  "hashtags": [
-    "holidaydinner",
-    "christmasdinner",
-    "turkeydinner",
-    "calories",
-    "macros",
-    "nutritiontips",
-    "caloriecounting",
-    "healthyholidays",
-    "fitnesstracker",
-    "aifitness"
-  ]
+  "payoff": {"en": "Water first, *log the rest*", "tr": "Önce su, gerisini kaydet", "npc": "npc86-xmas-barbell-squat-man"},
+  "cta": {"en": "What's your *go-to* drink?", "tr": "En sevdiğin içecek hangisi?"},
+  "caption_en": "A regular can of soda has about 150 calories, and juice or sweet tea add up just as quickly, yet drinks don't fill you up like food does. Logging them shows where a few hundred calories quietly go, so what's in your glass most days?",
+  "caption_tr": "Normal bir kutu gazozda yaklaşık 150 kalori var; meyve suyu ve şekerli çay da aynı hızla birikiyor, ama içecekler yemek kadar tok tutmuyor. Onları kaydetmek birkaç yüz kalorinin sessizce nereye gittiğini gösterir; senin bardağında çoğu gün ne var?",
+  "hashtags": ["liquidcalories", "rethinkyourdrink", "caloriecounting", "mealtracking", "macros", "nutritiontips", "hydration", "fitnesstracker", "fitness"]
 }
