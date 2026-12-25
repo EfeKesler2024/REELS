@@ -1,57 +1,59 @@
 {
   "style": "cinema",
-  "date": "2026-12-24",
-  "topic": "One feast vs your weekly trend",
-  "format": "stats",
+  "date": "2026-12-25",
+  "topic": "How much fiber per day",
+  "format": "coach",
   "hook": {
-    "en": "Did *one feast* ruin your progress?",
-    "tr": "Tek bir ziyafet ilerlemeni bozdu mu?",
-    "npc": "npc84-xmas-mealprep-man"
+    "en": "You're probably missing this *one nutrient*",
+    "tr": "Muhtemelen bu besini eksik alıyorsun",
+    "npc": "npc81-xmas-runner-stretch-man"
   },
   "cover": {
-    "en": "Does one *feast* ruin it?",
-    "tr": "Tek ziyafet her şeyi bozar mı?"
+    "en": "How much *fiber* daily?",
+    "tr": "Günde ne kadar lif?"
   },
   "beats": [
     {
-      "en": "Scale jumps the *next morning*",
-      "tr": "Ertesi sabah tartı yükselir",
-      "npc": "npc79-xmas-yoga-mat-woman"
-    },
-    {
-      "en": "Mostly *water*, salt and food",
-      "tr": "Çoğu su, tuz ve yiyecek",
+      "en": "Protein gets all the *hype*",
+      "tr": "Tüm ilgi proteine gidiyor",
       "npc": "npc80-xmas-shaker-man"
     },
     {
-      "en": "Then just *eat normally* again",
-      "tr": "Sonra normal beslenmeye dön",
-      "npc": "npc83-xmas-clipboard-coach"
+      "en": "But *fiber* keeps you full",
+      "tr": "Ama lif seni tok tutar",
+      "npc": "npc84-xmas-mealprep-man"
+    },
+    {
+      "en": "Most people *fall short*",
+      "tr": "Çoğu insan yeterince almıyor",
+      "npc": "npc79-xmas-yoga-mat-woman"
     }
   ],
   "app": {
-    "npc": "npc81-xmas-runner-stretch-man"
+    "npc": "npc83-xmas-clipboard-coach",
+    "question": "How much fiber should I eat per day?",
+    "answer": "Aim for about 14 g of fiber per 1,000 kcal you eat. At 2,000 kcal that's about 28 g a day; at 2,500 kcal, about 35 g.\n\nGet it from beans, oats, whole grains, fruit and vegetables. Add it gradually and drink plenty of fluids so your gut can adjust."
   },
   "payoff": {
-    "en": "Watch the *weekly* average",
-    "tr": "Haftalık ortalamaya bak",
-    "npc": "npc78-xmas-rack-man"
+    "en": "*14 g* per 1,000 kcal",
+    "tr": "Her 1.000 kcal için 14 g",
+    "npc": "npc77-xmas-rack-woman"
   },
   "cta": {
-    "en": "Do you *weigh in* after feasts?",
-    "tr": "Ziyafetten sonra tartılır mısın?"
+    "en": "What's your *top fiber* food?",
+    "tr": "En sevdiğin lifli yiyecek ne?"
   },
-  "caption_en": "A big holiday meal can bump the scale the next morning, but that jump is mostly water, salt and food still in your system, not fat gained overnight. Your weekly trend tells the real story, so how do you handle the day after a feast?",
-  "caption_tr": "Büyük bir bayram sofrası ertesi sabah tartıyı yükseltebilir, ama bu artışın çoğu su, tuz ve sindirilmekte olan yiyecektir, bir gecede kazanılmış yağ değil. Asıl hikâyeyi haftalık trendin anlatır; sen ziyafetin ertesi günü ne yapıyorsun?",
+  "caption_en": "Fiber is the quiet nutrient most of us under-eat: a simple guide is about 14 g for every 1,000 calories, built up slowly with plenty of fluids. Which high-fiber food is always on your plate?",
+  "caption_tr": "Lif, çoğumuzun yeterince almadığı sessiz besin: basit bir ölçü her 1.000 kalori için yaklaşık 14 gram, yavaş yavaş artırıp bol sıvıyla. Tabağından hiç eksik olmayan lifli yiyecek hangisi?",
   "hashtags": [
-    "holidayeating",
-    "christmasdinner",
-    "waterweight",
-    "weeklytrends",
-    "caloriesinbalance",
-    "mindfuleating",
+    "fiber",
+    "dietaryfiber",
+    "nutrition",
+    "healthyeating",
+    "guthealth",
+    "wholegrains",
     "nutritiontips",
-    "fitnesstracker",
-    "fitness"
+    "aicoach",
+    "fitnesstracker"
   ]
 }
