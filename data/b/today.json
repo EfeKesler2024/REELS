@@ -1,30 +1,65 @@
 {
   "style": "cinema",
-  "date": "2026-12-24",
-  "topic": "Hidden calories in drinks",
-  "format": "meal_log",
-  "hook": {"en": "Are your *drinks* sneaking in calories?", "tr": "İçeceklerin gizlice kalori mi ekliyor?", "npc": "npc77-xmas-rack-woman"},
-  "cover": {"en": "Do *drinks* count as calories?", "tr": "İçecekler kaloriye sayılır mı?"},
+  "date": "2026-12-25",
+  "topic": "No-equipment beginner home plan",
+  "format": "program",
+  "hook": {
+    "en": "You don't need a *gym* to start",
+    "tr": "Başlamak için spor salonu gerekmez",
+    "npc": "npc23-shoelace-woman"
+  },
+  "cover": {
+    "en": "No gym? *Start here*",
+    "tr": "Spor salonu yok mu? Buradan başla"
+  },
   "beats": [
-    {"en": "A can of soda: *~150 kcal*", "tr": "Bir kutu gazoz: yaklaşık 150 kalori", "npc": "npc80-xmas-shaker-man"},
-    {"en": "Juice adds up *just as fast*", "tr": "Meyve suyu da aynı hızla birikir", "npc": "npc82-xmas-box-stepup-woman"},
-    {"en": "Drinks don't *fill you up*", "tr": "İçecekler seni tok tutmaz", "npc": "npc85-xmas-rings-man"}
+    {
+      "en": "Your *bodyweight* is enough",
+      "tr": "Kendi vücut ağırlığın yeterli",
+      "npc": "npc64-dips-bars-man"
+    },
+    {
+      "en": "Strength work *twice a week*",
+      "tr": "Haftada iki gün kuvvet çalış",
+      "npc": "npc56-coach-pushup-senior"
+    },
+    {
+      "en": "Add *brisk walks* between",
+      "tr": "Aralara tempolu yürüyüş ekle",
+      "npc": "npc30-mountain-hike-woman"
+    }
   ],
   "app": {
-    "npc": "npc87-xmas-kettlebell-woman",
-    "meals": [
-      {"name": "Breakfast", "items": "Oatmeal, banana, orange juice", "kcal": 370},
-      {"name": "Lunch", "items": "Chicken wrap + can of soda", "kcal": 600},
-      {"name": "Dinner", "items": "Salmon, rice, salad + sweet tea", "kcal": 710}
-    ],
-    "target_kcal": 2200,
-    "protein": 82,
-    "carbs": 228,
-    "fat": 50
+    "npc": "npc76-clipboard-coach-man",
+    "plan_title": "No-Equipment Starter Plan",
+    "plan_meta": "Beginner · 4 days / week · 35 min · Home",
+    "days": [
+      {"title": "Day 1 · Full body A", "detail": "Squats, push-ups, glute bridges · 3 × 10–15"},
+      {"title": "Day 2 · Brisk walk", "detail": "30–35 min at a pace where you can still talk"},
+      {"title": "Day 3 · Full body B", "detail": "Lunges, incline push-ups, plank · 3 rounds"},
+      {"title": "Day 4 · Cardio + core", "detail": "30 min walk or bike + dead bugs, side planks"}
+    ]
   },
-  "payoff": {"en": "Water first, *log the rest*", "tr": "Önce su, gerisini kaydet", "npc": "npc86-xmas-barbell-squat-man"},
-  "cta": {"en": "What's your *go-to* drink?", "tr": "En sevdiğin içecek hangisi?"},
-  "caption_en": "A regular can of soda has about 150 calories, and juice or sweet tea add up just as quickly, yet drinks don't fill you up like food does. Logging them shows where a few hundred calories quietly go, so what's in your glass most days?",
-  "caption_tr": "Normal bir kutu gazozda yaklaşık 150 kalori var; meyve suyu ve şekerli çay da aynı hızla birikiyor, ama içecekler yemek kadar tok tutmuyor. Onları kaydetmek birkaç yüz kalorinin sessizce nereye gittiğini gösterir; senin bardağında çoğu gün ne var?",
-  "hashtags": ["liquidcalories", "rethinkyourdrink", "caloriecounting", "mealtracking", "macros", "nutritiontips", "hydration", "fitnesstracker", "fitness"]
+  "payoff": {
+    "en": "Add *reps* as it gets easy",
+    "tr": "Kolaylaştıkça tekrar sayısını artır",
+    "npc": "npc75-box-stepup-woman"
+  },
+  "cta": {
+    "en": "Your favorite *home* exercise?",
+    "tr": "Evde en sevdiğin egzersiz hangisi?"
+  },
+  "caption_en": "No gym, no gear, no problem: two full-body bodyweight days plus brisk walks is a solid start, and the WHO recommends muscle-strengthening on at least 2 days a week. What's the one move you can always do at home?",
+  "caption_tr": "Salon yok, ekipman yok, sorun yok: iki gün tüm vücut ağırlık egzersizi artı tempolu yürüyüşler sağlam bir başlangıç; DSÖ de haftada en az 2 gün kas güçlendirme öneriyor. Evde her zaman yapabildiğin hareket hangisi?",
+  "hashtags": [
+    "homeworkout",
+    "bodyweighttraining",
+    "noequipment",
+    "beginnerworkout",
+    "workoutplan",
+    "fitnessmotivation",
+    "strengthtraining",
+    "aicoach",
+    "fitnesstracker"
+  ]
 }
