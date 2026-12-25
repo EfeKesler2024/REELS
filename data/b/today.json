@@ -6,7 +6,7 @@
   "hook": {
     "en": "You don't need a *gym* to start",
     "tr": "Başlamak için spor salonu gerekmez",
-    "npc": "npc23-shoelace-woman"
+    "npc": "npc85-xmas-rings-man"
   },
   "cover": {
     "en": "No gym? *Start here*",
@@ -16,34 +16,46 @@
     {
       "en": "Your *bodyweight* is enough",
       "tr": "Kendi vücut ağırlığın yeterli",
-      "npc": "npc64-dips-bars-man"
+      "npc": "npc82-xmas-box-stepup-woman"
     },
     {
       "en": "Strength work *twice a week*",
       "tr": "Haftada iki gün kuvvet çalış",
-      "npc": "npc56-coach-pushup-senior"
+      "npc": "npc78-xmas-rack-man"
     },
     {
       "en": "Add *brisk walks* between",
       "tr": "Aralara tempolu yürüyüş ekle",
-      "npc": "npc30-mountain-hike-woman"
+      "npc": "npc79-xmas-yoga-mat-woman"
     }
   ],
   "app": {
-    "npc": "npc76-clipboard-coach-man",
+    "npc": "npc86-xmas-barbell-squat-man",
     "plan_title": "No-Equipment Starter Plan",
     "plan_meta": "Beginner · 4 days / week · 35 min · Home",
     "days": [
-      {"title": "Day 1 · Full body A", "detail": "Squats, push-ups, glute bridges · 3 × 10–15"},
-      {"title": "Day 2 · Brisk walk", "detail": "30–35 min at a pace where you can still talk"},
-      {"title": "Day 3 · Full body B", "detail": "Lunges, incline push-ups, plank · 3 rounds"},
-      {"title": "Day 4 · Cardio + core", "detail": "30 min walk or bike + dead bugs, side planks"}
+      {
+        "title": "Day 1 · Full body A",
+        "detail": "Squats, push-ups, glute bridges · 3 × 10–15"
+      },
+      {
+        "title": "Day 2 · Brisk walk",
+        "detail": "30–35 min at a pace where you can still talk"
+      },
+      {
+        "title": "Day 3 · Full body B",
+        "detail": "Lunges, incline push-ups, plank · 3 rounds"
+      },
+      {
+        "title": "Day 4 · Cardio + core",
+        "detail": "30 min walk or bike + dead bugs, side planks"
+      }
     ]
   },
   "payoff": {
     "en": "Add *reps* as it gets easy",
     "tr": "Kolaylaştıkça tekrar sayısını artır",
-    "npc": "npc75-box-stepup-woman"
+    "npc": "npc87-xmas-kettlebell-woman"
   },
   "cta": {
     "en": "Your favorite *home* exercise?",
