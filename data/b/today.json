@@ -1,77 +1,49 @@
 {
   "style": "cinema",
-  "date": "2026-12-25",
-  "topic": "No-equipment beginner home plan",
-  "format": "program",
+  "date": "2026-12-26",
+  "topic": "Sleep for muscle recovery",
+  "format": "coach",
   "hook": {
-    "en": "You don't need a *gym* to start",
-    "tr": "Başlamak için spor salonu gerekmez",
-    "npc": "npc85-xmas-rings-man"
+    "en": "Training hard but sleeping *5 hours*?",
+    "tr": "Sıkı antrenman ama 5 saat uyku mu?",
+    "npc": "npc11-box-rest-woman"
   },
   "cover": {
-    "en": "No gym? *Start here*",
-    "tr": "Spor salonu yok mu? Buradan başla"
+    "en": "Is *sleep* stealing your gains?",
+    "tr": "Uyku kazanımlarını mı çalıyor?"
   },
   "beats": [
     {
-      "en": "Your *bodyweight* is enough",
-      "tr": "Kendi vücut ağırlığın yeterli",
-      "npc": "npc82-xmas-box-stepup-woman"
+      "en": "Adults need *7+ hours* nightly",
+      "tr": "Yetişkinlerin gecede 7+ saate ihtiyacı var",
+      "npc": "npc54-water-break-man"
     },
     {
-      "en": "Strength work *twice a week*",
-      "tr": "Haftada iki gün kuvvet çalış",
-      "npc": "npc78-xmas-rack-man"
+      "en": "Muscles *recover* while you sleep",
+      "tr": "Kaslar sen uyurken toparlanır",
+      "npc": "npc34-sleep-rest-day"
     },
     {
-      "en": "Add *brisk walks* between",
-      "tr": "Aralara tempolu yürüyüş ekle",
-      "npc": "npc79-xmas-yoga-mat-woman"
+      "en": "1 in 3 adults *fall short*",
+      "tr": "Her 3 yetişkinden 1'i yetersiz uyuyor",
+      "npc": "npc48-shoulder-tape-man"
     }
   ],
   "app": {
-    "npc": "npc86-xmas-barbell-squat-man",
-    "plan_title": "No-Equipment Starter Plan",
-    "plan_meta": "Beginner · 4 days / week · 35 min · Home",
-    "days": [
-      {
-        "title": "Day 1 · Full body A",
-        "detail": "Squats, push-ups, glute bridges · 3 × 10–15"
-      },
-      {
-        "title": "Day 2 · Brisk walk",
-        "detail": "30–35 min at a pace where you can still talk"
-      },
-      {
-        "title": "Day 3 · Full body B",
-        "detail": "Lunges, incline push-ups, plank · 3 rounds"
-      },
-      {
-        "title": "Day 4 · Cardio + core",
-        "detail": "30 min walk or bike + dead bugs, side planks"
-      }
-    ]
+    "npc": "npc52-phone-bench-man",
+    "question": "How much sleep do I need to recover from training?",
+    "answer": "Most adults need at least 7 hours a night, and people who train hard often feel better with a bit more. Much of your recovery happens while you sleep.\n\nKeep the same bed and wake time, skip caffeine late in the day, and keep your room dark and cool. Treat sleep as part of your plan."
   },
   "payoff": {
-    "en": "Add *reps* as it gets easy",
-    "tr": "Kolaylaştıkça tekrar sayısını artır",
-    "npc": "npc87-xmas-kettlebell-woman"
+    "en": "Sleep is part of *training*",
+    "tr": "Uyku antrenmanın bir parçası",
+    "npc": "npc49-beach-high-five"
   },
   "cta": {
-    "en": "Your favorite *home* exercise?",
-    "tr": "Evde en sevdiğin egzersiz hangisi?"
+    "en": "How many hours do *you* sleep?",
+    "tr": "Sen kaç saat uyuyorsun?"
   },
-  "caption_en": "No gym, no gear, no problem: two full-body bodyweight days plus brisk walks is a solid start, and the WHO recommends muscle-strengthening on at least 2 days a week. What's the one move you can always do at home?",
-  "caption_tr": "Salon yok, ekipman yok, sorun yok: iki gün tüm vücut ağırlık egzersizi artı tempolu yürüyüşler sağlam bir başlangıç; DSÖ de haftada en az 2 gün kas güçlendirme öneriyor. Evde her zaman yapabildiğin hareket hangisi?",
-  "hashtags": [
-    "homeworkout",
-    "bodyweighttraining",
-    "noequipment",
-    "beginnerworkout",
-    "workoutplan",
-    "fitnessmotivation",
-    "strengthtraining",
-    "aicoach",
-    "fitnesstracker"
-  ]
+  "caption_en": "Most adults need at least 7 hours of sleep a night, yet about 1 in 3 fall short, and your training recovery pays the price. How many hours did you get last night?",
+  "caption_tr": "Çoğu yetişkinin gecede en az 7 saat uykuya ihtiyacı var, ama yaklaşık her 3 kişiden 1'i bunun altında kalıyor ve antrenman toparlanman bundan etkileniyor. Dün gece kaç saat uyudun?",
+  "hashtags": ["sleep", "recovery", "musclerecovery", "restday", "fitnesstips", "gymlife", "aicoach", "fitnesstracker"]
 }
