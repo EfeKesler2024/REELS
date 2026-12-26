@@ -1,59 +1,61 @@
 {
   "style": "cinema",
-  "date": "2026-12-25",
-  "topic": "How much fiber per day",
-  "format": "coach",
+  "date": "2026-12-26",
+  "topic": "Peanut butter oatmeal bowl calories",
+  "format": "meal",
   "hook": {
-    "en": "You're probably missing this *one nutrient*",
-    "tr": "Muhtemelen bu besini eksik alıyorsun",
-    "npc": "npc81-xmas-runner-stretch-man"
+    "en": "How many calories in *healthy oatmeal*?",
+    "tr": "Sağlıklı yulaf ezmesi kaç kalori?",
+    "npc": "npc16-cooking-woman"
   },
   "cover": {
-    "en": "How much *fiber* daily?",
-    "tr": "Günde ne kadar lif?"
+    "en": "Your oatmeal: *how many* calories?",
+    "tr": "Yulaf kasen kaç kalori?"
   },
   "beats": [
     {
-      "en": "Protein gets all the *hype*",
-      "tr": "Tüm ilgi proteine gidiyor",
-      "npc": "npc80-xmas-shaker-man"
+      "en": "Oats alone? About *150 kcal*",
+      "tr": "Sadece yulaf? Yaklaşık 150 kcal",
+      "npc": "npc13-mealprep-eat-man"
     },
     {
-      "en": "But *fiber* keeps you full",
-      "tr": "Ama lif seni tok tutar",
-      "npc": "npc84-xmas-mealprep-man"
+      "en": "Add milk and a *banana*",
+      "tr": "Süt ve bir muz ekle",
+      "npc": "npc47-smoothie-bar-woman"
     },
     {
-      "en": "Most people *fall short*",
-      "tr": "Çoğu insan yeterince almıyor",
-      "npc": "npc79-xmas-yoga-mat-woman"
+      "en": "Then *two spoons* of peanut butter",
+      "tr": "Sonra iki kaşık fıstık ezmesi",
+      "npc": "npc59-mealprep-shaker-man"
     }
   ],
   "app": {
-    "npc": "npc83-xmas-clipboard-coach",
-    "question": "How much fiber should I eat per day?",
-    "answer": "Aim for about 14 g of fiber per 1,000 kcal you eat. At 2,000 kcal that's about 28 g a day; at 2,500 kcal, about 35 g.\n\nGet it from beans, oats, whole grains, fruit and vegetables. Add it gradually and drink plenty of fluids so your gut can adjust."
+    "npc": "npc53-gym-phone-woman",
+    "meal": "Oats, milk, banana, peanut butter",
+    "kcal": 570,
+    "protein": 21,
+    "carbs": 73,
+    "fat": 24
   },
   "payoff": {
-    "en": "*14 g* per 1,000 kcal",
-    "tr": "Her 1.000 kcal için 14 g",
-    "npc": "npc77-xmas-rack-woman"
+    "en": "Toppings add *400+ kcal*",
+    "tr": "Eklemeler 400+ kcal getiriyor",
+    "npc": "npc57-shaker-rooftop-man"
   },
   "cta": {
-    "en": "What's your *top fiber* food?",
-    "tr": "En sevdiğin lifli yiyecek ne?"
+    "en": "What's in *your* oatmeal?",
+    "tr": "Senin yulafında neler var?"
   },
-  "caption_en": "Fiber is the quiet nutrient most of us under-eat: a simple guide is about 14 g for every 1,000 calories, built up slowly with plenty of fluids. Which high-fiber food is always on your plate?",
-  "caption_tr": "Lif, çoğumuzun yeterince almadığı sessiz besin: basit bir ölçü her 1.000 kalori için yaklaşık 14 gram, yavaş yavaş artırıp bol sıvıyla. Tabağından hiç eksik olmayan lifli yiyecek hangisi?",
+  "caption_en": "Half a cup of oats is about 150 kcal, but with a cup of milk, a banana and two tablespoons of peanut butter the bowl lands near 570 kcal. Still a great breakfast, just log the toppings too. What do you put in yours?",
+  "caption_tr": "Yarım su bardağı yulaf yaklaşık 150 kcal, ama bir bardak süt, bir muz ve iki yemek kaşığı fıstık ezmesiyle kase 570 kcal civarına çıkıyor. Yine harika bir kahvaltı, sadece eklemeleri de kaydet. Seninkine neler koyuyorsun?",
   "hashtags": [
-    "fiber",
-    "dietaryfiber",
-    "nutrition",
-    "healthyeating",
-    "guthealth",
-    "wholegrains",
+    "oatmeal",
+    "peanutbutter",
+    "breakfastideas",
+    "caloriecounting",
+    "healthybreakfast",
+    "macros",
     "nutritiontips",
-    "aicoach",
     "fitnesstracker"
   ]
 }
