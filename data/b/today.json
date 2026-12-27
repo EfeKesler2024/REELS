@@ -1,49 +1,52 @@
 {
   "style": "cinema",
-  "date": "2026-12-26",
-  "topic": "Sleep for muscle recovery",
-  "format": "coach",
+  "date": "2026-12-27",
+  "topic": "Avocado toast with eggs calories",
+  "format": "meal",
   "hook": {
-    "en": "Training hard but sleeping *5 hours*?",
-    "tr": "Sıkı antrenman ama 5 saat uyku mu?",
-    "npc": "npc11-box-rest-woman"
+    "en": "Avocado toast: *healthy* or calorie bomb?",
+    "tr": "Avokadolu tost: sağlıklı mı, kalori bombası mı?",
+    "npc": "npc14-shake-kitchen-woman"
   },
   "cover": {
-    "en": "Is *sleep* stealing your gains?",
-    "tr": "Uyku kazanımlarını mı çalıyor?"
+    "en": "Avocado toast: *how many* calories?",
+    "tr": "Avokadolu tost kaç kalori?"
   },
   "beats": [
     {
-      "en": "Adults need *7+ hours* nightly",
-      "tr": "Yetişkinlerin gecede 7+ saate ihtiyacı var",
-      "npc": "npc54-water-break-man"
+      "en": "Half an avocado: *~145 kcal*",
+      "tr": "Yarım avokado: yaklaşık 145 kcal",
+      "npc": "npc47-smoothie-bar-woman"
     },
     {
-      "en": "Muscles *recover* while you sleep",
-      "tr": "Kaslar sen uyurken toparlanır",
-      "npc": "npc34-sleep-rest-day"
+      "en": "Two eggs add *12 g protein*",
+      "tr": "İki yumurta 12 g protein ekler",
+      "npc": "npc59-mealprep-shaker-man"
     },
     {
-      "en": "1 in 3 adults *fall short*",
-      "tr": "Her 3 yetişkinden 1'i yetersiz uyuyor",
-      "npc": "npc48-shoulder-tape-man"
+      "en": "Two toast slices: *~140 kcal*",
+      "tr": "İki dilim tam buğday ekmeği: yaklaşık 140 kcal",
+      "npc": "npc57-shaker-rooftop-man"
     }
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "question": "How much sleep do I need to recover from training?",
-    "answer": "Most adults need at least 7 hours a night, and people who train hard often feel better with a bit more. Much of your recovery happens while you sleep.\n\nKeep the same bed and wake time, skip caffeine late in the day, and keep your room dark and cool. Treat sleep as part of your plan."
+    "npc": "npc53-gym-phone-woman",
+    "meal": "Avocado toast with 2 poached eggs",
+    "kcal": 430,
+    "protein": 20,
+    "carbs": 34,
+    "fat": 26
   },
   "payoff": {
-    "en": "Sleep is part of *training*",
-    "tr": "Uyku antrenmanın bir parçası",
+    "en": "About *430 kcal*, 20 g protein",
+    "tr": "Yaklaşık 430 kcal, 20 g protein",
     "npc": "npc49-beach-high-five"
   },
   "cta": {
-    "en": "How many hours do *you* sleep?",
-    "tr": "Sen kaç saat uyuyorsun?"
+    "en": "How do you top *yours*?",
+    "tr": "Sen seninkini neyle yapıyorsun?"
   },
-  "caption_en": "Most adults need at least 7 hours of sleep a night, yet about 1 in 3 fall short, and your training recovery pays the price. How many hours did you get last night?",
-  "caption_tr": "Çoğu yetişkinin gecede en az 7 saat uykuya ihtiyacı var, ama yaklaşık her 3 kişiden 1'i bunun altında kalıyor ve antrenman toparlanman bundan etkileniyor. Dün gece kaç saat uyudun?",
-  "hashtags": ["sleep", "recovery", "musclerecovery", "restday", "fitnesstips", "gymlife", "aicoach", "fitnesstracker"]
+  "caption_en": "Two slices of whole-wheat toast, half an avocado and two eggs land around 430 kcal with roughly 20 g of protein, a filling breakfast rather than a calorie bomb. What do you put on your avocado toast?",
+  "caption_tr": "İki dilim tam buğday ekmeği, yarım avokado ve iki yumurta yaklaşık 430 kcal ve 20 g civarı protein eder; kalori bombası değil, doyurucu bir kahvaltı. Sen avokadolu tostunun üstüne ne koyuyorsun?",
+  "hashtags": ["avocadotoast", "breakfastideas", "caloriecount", "healthybreakfast", "eggs", "macros", "nutritiontips", "fitnesstracker"]
 }
