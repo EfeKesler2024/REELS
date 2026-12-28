@@ -1,56 +1,55 @@
 {
   "style": "cinema",
-  "date": "2026-12-27",
-  "topic": "High-protein day from whole foods",
-  "format": "meal_log",
+  "date": "2026-12-28",
+  "topic": "48 hours rest per muscle group",
+  "format": "program",
   "hook": {
-    "en": "Hit *130 g protein* with no shakes?",
-    "tr": "Shake içmeden 130 g protein mümkün mü?",
-    "npc": "npc15-steak-eggs-man"
+    "en": "Training the same muscles *two days straight*?",
+    "tr": "Aynı kasları üst üste iki gün mü çalıştırıyorsun?",
+    "npc": "npc48-shoulder-tape-man"
   },
   "cover": {
-    "en": "130 g protein, *no shakes*?",
-    "tr": "Shake olmadan 130 g protein?"
+    "en": "Same muscles *two days* straight?",
+    "tr": "Aynı kaslar üst üste iki gün mü?"
   },
   "beats": [
     {
-      "en": "Breakfast: *3 eggs* and toast",
-      "tr": "Kahvaltı: 3 yumurta ve tost ekmeği",
-      "npc": "npc16-cooking-woman"
+      "en": "Muscles need *recovery* to adapt",
+      "tr": "Kasların gelişmek için toparlanmaya ihtiyacı var",
+      "npc": "npc11-box-rest-woman"
     },
     {
-      "en": "Lunch: *chicken*, rice, salad",
-      "tr": "Öğle: tavuk, pirinç, salata",
-      "npc": "npc13-mealprep-eat-man"
+      "en": "Give each muscle *48 hours*",
+      "tr": "Her kas grubuna 48 saat ver",
+      "npc": "npc41-poster-rest"
     },
     {
-      "en": "Dinner: *lentils* and Greek yogurt",
-      "tr": "Akşam: mercimek ve süzme yoğurt",
-      "npc": "npc51-green-smoothie-woman"
+      "en": "Split it: *upper*, then *lower*",
+      "tr": "Böl: önce üst vücut, sonra alt vücut",
+      "npc": "npc76-clipboard-coach-man"
     }
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "meals": [
-      {"name": "Breakfast", "items": "3 eggs, 2 whole-wheat toast, banana", "kcal": 480},
-      {"name": "Lunch", "items": "Chicken breast 150 g, rice, salad", "kcal": 660},
-      {"name": "Dinner", "items": "Lentils, Greek yogurt, 2 bread slices", "kcal": 690}
-    ],
-    "target_kcal": 2000,
-    "protein": 132,
-    "carbs": 203,
-    "fat": 53
+    "npc": "npc53-gym-phone-woman",
+    "plan_title": "Upper/lower split",
+    "plan_meta": "Intermediate · 4 days / week · 50 min · Gym",
+    "days": [
+      {"title": "Upper body A", "detail": "Monday · 6 exercises · 50 min"},
+      {"title": "Lower body A", "detail": "Tuesday · 5 exercises · 50 min"},
+      {"title": "Upper body B", "detail": "Thursday · 6 exercises · 50 min"},
+      {"title": "Lower body B", "detail": "Friday · 5 exercises · 50 min"}
+    ]
   },
   "payoff": {
-    "en": "*132 g protein*, zero shakes",
-    "tr": "132 g protein, sıfır shake",
-    "npc": "npc08-dumbbell-smile-man"
+    "en": "*48 hours* per muscle group",
+    "tr": "Her kas grubu için 48 saat",
+    "npc": "npc69-barbell-squat-man"
   },
   "cta": {
-    "en": "Your go-to *protein* food?",
-    "tr": "Senin favori protein kaynağın ne?"
+    "en": "Your *rest days* per week?",
+    "tr": "Haftada kaç gün dinleniyorsun?"
   },
-  "caption_en": "Eggs at breakfast, chicken at lunch and lentils with Greek yogurt at dinner add up to about 132 g of protein, roughly 1.6 g per kg for an 80 kg person, with no shakes needed. What's your go-to protein food?",
-  "caption_tr": "Kahvaltıda yumurta, öğlende tavuk, akşam mercimek ve süzme yoğurt: toplamda yaklaşık 132 g protein, yani 80 kg biri için kilo başına 1,6 g civarı, hem de hiç shake içmeden. Senin favori protein kaynağın ne?",
-  "hashtags": ["highprotein", "proteinday", "wholefoods", "mealplan", "macros", "fulldayofeating", "nutritiontips", "fitnesstracker"]
+  "caption_en": "Exercise guidelines suggest at least 48 hours between sessions for the same muscle group, and an upper/lower split hits every muscle twice a week while keeping that gap. How many rest days do you take each week?",
+  "caption_tr": "Egzersiz rehberleri aynı kas grubu için antrenmanlar arasında en az 48 saat öneriyor; üst/alt vücut bölünmüş program her kası haftada iki kez çalıştırırken bu arayı korur. Sen haftada kaç gün dinleniyorsun?",
+  "hashtags": ["restday", "recovery", "upperlowersplit", "workoutplan", "strengthtraining", "musclerecovery", "gymtips", "fitnesstracker"]
 }
