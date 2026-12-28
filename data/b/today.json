@@ -1,52 +1,54 @@
 {
   "style": "cinema",
-  "date": "2026-12-27",
-  "topic": "Avocado toast with eggs calories",
-  "format": "meal",
+  "date": "2026-12-28",
+  "topic": "Progressive overload: when to add weight",
+  "format": "workout_log",
   "hook": {
-    "en": "Avocado toast: *healthy* or calorie bomb?",
-    "tr": "Avokadolu tost: sağlıklı mı, kalori bombası mı?",
-    "npc": "npc14-shake-kitchen-woman"
+    "en": "Lifting the *same weight* for months?",
+    "tr": "Aylardır aynı ağırlığı mı kaldırıyorsun?",
+    "npc": "npc29-curl-veteran-gym"
   },
   "cover": {
-    "en": "Avocado toast: *how many* calories?",
-    "tr": "Avokadolu tost kaç kalori?"
+    "en": "Stuck at the *same weight*?",
+    "tr": "Hep aynı ağırlıkta mı takıldın?"
   },
   "beats": [
     {
-      "en": "Half an avocado: *~145 kcal*",
-      "tr": "Yarım avokado: yaklaşık 145 kcal",
-      "npc": "npc47-smoothie-bar-woman"
+      "en": "Same load, *same* results",
+      "tr": "Aynı yük, aynı sonuç",
+      "npc": "npc62-dumbbell-rack-hoodie-man"
     },
     {
-      "en": "Two eggs add *12 g protein*",
-      "tr": "İki yumurta 12 g protein ekler",
-      "npc": "npc59-mealprep-shaker-man"
+      "en": "Beat your reps by *1–2*?",
+      "tr": "Hedef tekrarı 1-2 tekrar mı aştın?",
+      "npc": "npc55-bench-spotter"
     },
     {
-      "en": "Two toast slices: *~140 kcal*",
-      "tr": "İki dilim tam buğday ekmeği: yaklaşık 140 kcal",
-      "npc": "npc57-shaker-rooftop-man"
+      "en": "Then add *2–10%* weight",
+      "tr": "O zaman ağırlığı yüzde 2-10 artır",
+      "npc": "npc65-overhead-press-woman"
     }
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "meal": "Avocado toast with 2 poached eggs",
-    "kcal": 430,
-    "protein": 20,
-    "carbs": 34,
-    "fat": 26
+    "npc": "npc52-phone-bench-man",
+    "workout_title": "Upper body · Week 4",
+    "exercises": [
+      {"name": "Bench press", "sets": "3 sets × 10 reps · 62.5 kg"},
+      {"name": "Dumbbell row", "sets": "3 sets × 12 reps · 24 kg"},
+      {"name": "Overhead press", "sets": "3 sets × 8 reps · 40 kg"},
+      {"name": "Lat pulldown", "sets": "3 sets × 10 reps · 55 kg"}
+    ]
   },
   "payoff": {
-    "en": "About *430 kcal*, 20 g protein",
-    "tr": "Yaklaşık 430 kcal, 20 g protein",
-    "npc": "npc49-beach-high-five"
+    "en": "*Log it* to keep progressing",
+    "tr": "İlerlemek için her seti kaydet",
+    "npc": "npc73-deadlift-man"
   },
   "cta": {
-    "en": "How do you top *yours*?",
-    "tr": "Sen seninkini neyle yapıyorsun?"
+    "en": "Which lift are you *progressing*?",
+    "tr": "Hangi harekette ilerliyorsun?"
   },
-  "caption_en": "Two slices of whole-wheat toast, half an avocado and two eggs land around 430 kcal with roughly 20 g of protein, a filling breakfast rather than a calorie bomb. What do you put on your avocado toast?",
-  "caption_tr": "İki dilim tam buğday ekmeği, yarım avokado ve iki yumurta yaklaşık 430 kcal ve 20 g civarı protein eder; kalori bombası değil, doyurucu bir kahvaltı. Sen avokadolu tostunun üstüne ne koyuyorsun?",
-  "hashtags": ["avocadotoast", "breakfastideas", "caloriecount", "healthybreakfast", "eggs", "macros", "nutritiontips", "fitnesstracker"]
+  "caption_en": "The ACSM suggests adding about 2–10% load once you can do 1–2 reps more than your target, and logging every set shows you exactly when that moment comes. Which lift are you pushing right now?",
+  "caption_tr": "ACSM, hedef tekrarının 1-2 fazlasını yapabildiğinde yükü yaklaşık yüzde 2-10 artırmayı öneriyor; her seti kaydetmek o anın ne zaman geldiğini tam olarak gösterir. Şu an hangi harekette kendini zorluyorsun?",
+  "hashtags": ["progressiveoverload", "workoutlog", "strengthtraining", "gymtips", "liftingprogress", "trainingtips", "gymlife", "fitnesstracker"]
 }
