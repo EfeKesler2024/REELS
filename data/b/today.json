@@ -1,54 +1,55 @@
 {
   "style": "cinema",
-  "date": "2026-12-28",
-  "topic": "Progressive overload: when to add weight",
-  "format": "workout_log",
+  "date": "2026-12-29",
+  "topic": "4-day upper/lower gym split",
+  "format": "program",
   "hook": {
-    "en": "Lifting the *same weight* for months?",
-    "tr": "Aylardır aynı ağırlığı mı kaldırıyorsun?",
-    "npc": "npc29-curl-veteran-gym"
+    "en": "New Year gym plan? Try *upper/lower*",
+    "tr": "Yeni yıl için spor planı mı? Üst/alt bölünmeyi dene",
+    "npc": "npc23-shoelace-woman"
   },
   "cover": {
-    "en": "Stuck at the *same weight*?",
-    "tr": "Hep aynı ağırlıkta mı takıldın?"
+    "en": "Your *4-day* New Year plan",
+    "tr": "4 günlük yeni yıl planın"
   },
   "beats": [
     {
-      "en": "Same load, *same* results",
-      "tr": "Aynı yük, aynı sonuç",
+      "en": "Every muscle trained *twice* weekly",
+      "tr": "Her kas haftada iki kez çalışır",
+      "npc": "npc76-clipboard-coach-man"
+    },
+    {
+      "en": "*8–12 reps* for most sets",
+      "tr": "Setlerin çoğunda 8–12 tekrar",
       "npc": "npc62-dumbbell-rack-hoodie-man"
     },
     {
-      "en": "Beat your reps by *1–2*?",
-      "tr": "Hedef tekrarı 1-2 tekrar mı aştın?",
-      "npc": "npc55-bench-spotter"
-    },
-    {
-      "en": "Then add *2–10%* weight",
-      "tr": "O zaman ağırlığı yüzde 2-10 artır",
-      "npc": "npc65-overhead-press-woman"
+      "en": "*48 hours* before repeating muscles",
+      "tr": "Aynı kası tekrar çalıştırmadan önce 48 saat",
+      "npc": "npc31-shake-steps-man"
     }
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "workout_title": "Upper body · Week 4",
-    "exercises": [
-      {"name": "Bench press", "sets": "3 sets × 10 reps · 62.5 kg"},
-      {"name": "Dumbbell row", "sets": "3 sets × 12 reps · 24 kg"},
-      {"name": "Overhead press", "sets": "3 sets × 8 reps · 40 kg"},
-      {"name": "Lat pulldown", "sets": "3 sets × 10 reps · 55 kg"}
+    "npc": "npc53-gym-phone-woman",
+    "plan_title": "Upper / Lower Split",
+    "plan_meta": "Beginner · 4 days / week · 50 min · Gym",
+    "days": [
+      {"title": "Mon · Upper A", "detail": "Bench press, row, shoulder press · 3 × 8–12"},
+      {"title": "Tue · Lower A", "detail": "Squat, Romanian deadlift, calf raise · 3 × 8–12"},
+      {"title": "Thu · Upper B", "detail": "Incline press, lat pulldown, curl · 3 × 8–12"},
+      {"title": "Fri · Lower B", "detail": "Leg press, lunge, hip thrust · 3 × 8–12"}
     ]
   },
   "payoff": {
-    "en": "*Log it* to keep progressing",
-    "tr": "İlerlemek için her seti kaydet",
-    "npc": "npc73-deadlift-man"
+    "en": "Four days, *every muscle* twice",
+    "tr": "Dört gün, her kas iki kez",
+    "npc": "npc49-beach-high-five"
   },
   "cta": {
-    "en": "Which lift are you *progressing*?",
-    "tr": "Hangi harekette ilerliyorsun?"
+    "en": "Upper or lower: which is *yours*?",
+    "tr": "Üst mü alt mı: senin favorin hangisi?"
   },
-  "caption_en": "The ACSM suggests adding about 2–10% load once you can do 1–2 reps more than your target, and logging every set shows you exactly when that moment comes. Which lift are you pushing right now?",
-  "caption_tr": "ACSM, hedef tekrarının 1-2 fazlasını yapabildiğinde yükü yaklaşık yüzde 2-10 artırmayı öneriyor; her seti kaydetmek o anın ne zaman geldiğini tam olarak gösterir. Şu an hangi harekette kendini zorluyorsun?",
-  "hashtags": ["progressiveoverload", "workoutlog", "strengthtraining", "gymtips", "liftingprogress", "trainingtips", "gymlife", "fitnesstracker"]
+  "caption_en": "An upper/lower split trains every major muscle twice a week with rest days in between, a simple way to start the new year in the gym. Which day would you look forward to most?",
+  "caption_tr": "Üst/alt bölünme, aradaki dinlenme günleriyle her büyük kas grubunu haftada iki kez çalıştırır; yeni yıla spor salonunda başlamanın basit bir yolu. En çok hangi günü dört gözle beklerdin?",
+  "hashtags": ["upperlowersplit", "workoutplan", "gymbeginner", "newyearfitness", "strengthtraining", "gymtips", "fitnesstips", "aicoach", "fitnesstracker"]
 }
