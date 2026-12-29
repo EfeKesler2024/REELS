@@ -1,55 +1,49 @@
 {
   "style": "cinema",
-  "date": "2026-12-28",
-  "topic": "48 hours rest per muscle group",
-  "format": "program",
+  "date": "2026-12-29",
+  "topic": "Sleep hours for recovery",
+  "format": "coach",
   "hook": {
-    "en": "Training the same muscles *two days straight*?",
-    "tr": "Aynı kasları üst üste iki gün mü çalıştırıyorsun?",
-    "npc": "npc48-shoulder-tape-man"
+    "en": "Training hard but sleeping *6 hours*?",
+    "tr": "Sıkı antrenman yapıp 6 saat mi uyuyorsun?",
+    "npc": "npc29-curl-veteran-gym"
   },
   "cover": {
-    "en": "Same muscles *two days* straight?",
-    "tr": "Aynı kaslar üst üste iki gün mü?"
+    "en": "Sleeping *6 hours* after training?",
+    "tr": "Antrenmandan sonra 6 saat mi uyuyorsun?"
   },
   "beats": [
     {
-      "en": "Muscles need *recovery* to adapt",
-      "tr": "Kasların gelişmek için toparlanmaya ihtiyacı var",
-      "npc": "npc11-box-rest-woman"
+      "en": "Muscles *repair* while you sleep",
+      "tr": "Kasların uyurken onarılır",
+      "npc": "npc34-sleep-rest-day"
     },
     {
-      "en": "Give each muscle *48 hours*",
-      "tr": "Her kas grubuna 48 saat ver",
-      "npc": "npc41-poster-rest"
+      "en": "Short sleep slows *reaction time*",
+      "tr": "Az uyku reaksiyon süreni yavaşlatır",
+      "npc": "npc54-water-break-man"
     },
     {
-      "en": "Split it: *upper*, then *lower*",
-      "tr": "Böl: önce üst vücut, sonra alt vücut",
-      "npc": "npc76-clipboard-coach-man"
+      "en": "Screens off, room *dark and cool*",
+      "tr": "Ekranları kapat, oda karanlık ve serin olsun",
+      "npc": "npc22-stretching-woman"
     }
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "plan_title": "Upper/lower split",
-    "plan_meta": "Intermediate · 4 days / week · 50 min · Gym",
-    "days": [
-      {"title": "Upper body A", "detail": "Monday · 6 exercises · 50 min"},
-      {"title": "Lower body A", "detail": "Tuesday · 5 exercises · 50 min"},
-      {"title": "Upper body B", "detail": "Thursday · 6 exercises · 50 min"},
-      {"title": "Lower body B", "detail": "Friday · 5 exercises · 50 min"}
-    ]
+    "npc": "npc52-phone-bench-man",
+    "question": "How much sleep do I need to recover from training?",
+    "answer": "Most adults need at least 7 hours a night, and active people are often advised 7–9 hours. Sleep is when your body repairs tissue.\n\nExample: alarm at 6:30 am? Aim for lights out by 10:30–11:30 pm. Keep the room dark and cool, and skip caffeine and screens before bed."
   },
   "payoff": {
-    "en": "*48 hours* per muscle group",
-    "tr": "Her kas grubu için 48 saat",
-    "npc": "npc69-barbell-squat-man"
+    "en": "Aim for *7–9 hours* nightly",
+    "tr": "Her gece 7–9 saat uykuyu hedefle",
+    "npc": "npc65-overhead-press-woman"
   },
   "cta": {
-    "en": "Your *rest days* per week?",
-    "tr": "Haftada kaç gün dinleniyorsun?"
+    "en": "How many hours do *you* sleep?",
+    "tr": "Sen kaç saat uyuyorsun?"
   },
-  "caption_en": "Exercise guidelines suggest at least 48 hours between sessions for the same muscle group, and an upper/lower split hits every muscle twice a week while keeping that gap. How many rest days do you take each week?",
-  "caption_tr": "Egzersiz rehberleri aynı kas grubu için antrenmanlar arasında en az 48 saat öneriyor; üst/alt vücut bölünmüş program her kası haftada iki kez çalıştırırken bu arayı korur. Sen haftada kaç gün dinleniyorsun?",
-  "hashtags": ["restday", "recovery", "upperlowersplit", "workoutplan", "strengthtraining", "musclerecovery", "gymtips", "fitnesstracker"]
+  "caption_en": "Sleep guidelines recommend at least 7 hours a night for adults, and active people are often advised 7–9 hours so the body can recover. How many hours did you sleep last night?",
+  "caption_tr": "Uyku rehberleri yetişkinler için gecede en az 7 saat öneriyor; aktif kişilere ise vücudun toparlanması için genellikle 7–9 saat tavsiye ediliyor. Dün gece kaç saat uyudun?",
+  "hashtags": ["sleep", "recovery", "musclerecovery", "sleephygiene", "restandrecover", "gymtips", "fitnesstips", "aicoach", "fitnesstracker"]
 }
