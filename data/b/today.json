@@ -1,55 +1,19 @@
 {
   "style": "cinema",
-  "date": "2026-12-29",
-  "topic": "4-day upper/lower gym split",
-  "format": "program",
-  "hook": {
-    "en": "New Year gym plan? Try *upper/lower*",
-    "tr": "Yeni yıl için spor planı mı? Üst/alt bölünmeyi dene",
-    "npc": "npc23-shoelace-woman"
-  },
-  "cover": {
-    "en": "Your *4-day* New Year plan",
-    "tr": "4 günlük yeni yıl planın"
-  },
+  "date": "2026-12-30",
+  "topic": "How much water you need daily",
+  "format": "stats",
+  "hook": {"en": "Do you *really* need 8 glasses?", "tr": "Gerçekten günde 8 bardak mı gerekli?", "npc": "npc21-water-break-man"},
+  "cover": {"en": "8 glasses a day: *myth*?", "tr": "Günde 8 bardak: efsane mi?"},
   "beats": [
-    {
-      "en": "Every muscle trained *twice* weekly",
-      "tr": "Her kas haftada iki kez çalışır",
-      "npc": "npc76-clipboard-coach-man"
-    },
-    {
-      "en": "*8–12 reps* for most sets",
-      "tr": "Setlerin çoğunda 8–12 tekrar",
-      "npc": "npc62-dumbbell-rack-hoodie-man"
-    },
-    {
-      "en": "*48 hours* before repeating muscles",
-      "tr": "Aynı kası tekrar çalıştırmadan önce 48 saat",
-      "npc": "npc31-shake-steps-man"
-    }
+    {"en": "Women: about *2 L* total", "tr": "Kadınlar: toplam yaklaşık 2 litre", "npc": "npc09-bars-water-woman"},
+    {"en": "Men: about *2.5 L* total", "tr": "Erkekler: toplam yaklaşık 2,5 litre", "npc": "npc54-water-break-man"},
+    {"en": "Food covers about *20%*", "tr": "Bunun yaklaşık %20'si yiyeceklerden gelir", "npc": "npc50-ice-shoulder-man"}
   ],
-  "app": {
-    "npc": "npc53-gym-phone-woman",
-    "plan_title": "Upper / Lower Split",
-    "plan_meta": "Beginner · 4 days / week · 50 min · Gym",
-    "days": [
-      {"title": "Mon · Upper A", "detail": "Bench press, row, shoulder press · 3 × 8–12"},
-      {"title": "Tue · Lower A", "detail": "Squat, Romanian deadlift, calf raise · 3 × 8–12"},
-      {"title": "Thu · Upper B", "detail": "Incline press, lat pulldown, curl · 3 × 8–12"},
-      {"title": "Fri · Lower B", "detail": "Leg press, lunge, hip thrust · 3 × 8–12"}
-    ]
-  },
-  "payoff": {
-    "en": "Four days, *every muscle* twice",
-    "tr": "Dört gün, her kas iki kez",
-    "npc": "npc49-beach-high-five"
-  },
-  "cta": {
-    "en": "Upper or lower: which is *yours*?",
-    "tr": "Üst mü alt mı: senin favorin hangisi?"
-  },
-  "caption_en": "An upper/lower split trains every major muscle twice a week with rest days in between, a simple way to start the new year in the gym. Which day would you look forward to most?",
-  "caption_tr": "Üst/alt bölünme, aradaki dinlenme günleriyle her büyük kas grubunu haftada iki kez çalıştırır; yeni yıla spor salonunda başlamanın basit bir yolu. En çok hangi günü dört gözle beklerdin?",
-  "hashtags": ["upperlowersplit", "workoutplan", "gymbeginner", "newyearfitness", "strengthtraining", "gymtips", "fitnesstips", "aicoach", "fitnesstracker"]
+  "app": {"npc": "npc52-phone-bench-man"},
+  "payoff": {"en": "Sweat more? *Drink* more.", "tr": "Çok terlersen daha çok iç.", "npc": "npc28-beach-run-woman"},
+  "cta": {"en": "How much do *you* drink?", "tr": "Sen günde ne kadar su içiyorsun?"},
+  "caption_en": "EFSA sets adequate total water intake at about 2 L a day for women and 2.5 L for men, counting water from food too, and you need more when it's hot or you sweat a lot. How much water do you drink on a normal day?",
+  "caption_tr": "EFSA'ya göre yeterli toplam su alımı kadınlar için günde yaklaşık 2 litre, erkekler için 2,5 litre; buna yiyeceklerden gelen su da dahil. Sıcakta ya da çok terlediğinde daha fazlası gerekir. Sen normal bir günde ne kadar su içiyorsun?",
+  "hashtags": ["hydration", "water", "drinkwater", "healthyhabits", "fitnesstips", "wellness", "fitnesstracker", "fitness"]
 }
