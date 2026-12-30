@@ -1,49 +1,19 @@
 {
   "style": "cinema",
-  "date": "2026-12-29",
-  "topic": "Sleep hours for recovery",
-  "format": "coach",
-  "hook": {
-    "en": "Training hard but sleeping *6 hours*?",
-    "tr": "Sıkı antrenman yapıp 6 saat mi uyuyorsun?",
-    "npc": "npc29-curl-veteran-gym"
-  },
-  "cover": {
-    "en": "Sleeping *6 hours* after training?",
-    "tr": "Antrenmandan sonra 6 saat mi uyuyorsun?"
-  },
+  "date": "2026-12-30",
+  "topic": "Avocado toast with eggs calories",
+  "format": "meal",
+  "hook": {"en": "Is avocado toast *really* a light breakfast?", "tr": "Avokadolu tost gerçekten hafif bir kahvaltı mı?", "npc": "npc51-green-smoothie-woman"},
+  "cover": {"en": "Avocado toast: *how many* calories?", "tr": "Avokadolu tost kaç kalori?"},
   "beats": [
-    {
-      "en": "Muscles *repair* while you sleep",
-      "tr": "Kasların uyurken onarılır",
-      "npc": "npc34-sleep-rest-day"
-    },
-    {
-      "en": "Short sleep slows *reaction time*",
-      "tr": "Az uyku reaksiyon süreni yavaşlatır",
-      "npc": "npc54-water-break-man"
-    },
-    {
-      "en": "Screens off, room *dark and cool*",
-      "tr": "Ekranları kapat, oda karanlık ve serin olsun",
-      "npc": "npc22-stretching-woman"
-    }
+    {"en": "Half an avocado: ~*160* kcal", "tr": "Yarım avokado: yaklaşık 160 kcal", "npc": "npc16-cooking-woman"},
+    {"en": "Two eggs add *12g* protein", "tr": "İki yumurta 12 g protein ekler", "npc": "npc15-steak-eggs-man"},
+    {"en": "Two slices: another ~*170* kcal", "tr": "İki dilim ekmek: 170 kcal daha", "npc": "npc13-mealprep-eat-man"}
   ],
-  "app": {
-    "npc": "npc52-phone-bench-man",
-    "question": "How much sleep do I need to recover from training?",
-    "answer": "Most adults need at least 7 hours a night, and active people are often advised 7–9 hours. Sleep is when your body repairs tissue.\n\nExample: alarm at 6:30 am? Aim for lights out by 10:30–11:30 pm. Keep the room dark and cool, and skip caffeine and screens before bed."
-  },
-  "payoff": {
-    "en": "Aim for *7–9 hours* nightly",
-    "tr": "Her gece 7–9 saat uykuyu hedefle",
-    "npc": "npc65-overhead-press-woman"
-  },
-  "cta": {
-    "en": "How many hours do *you* sleep?",
-    "tr": "Sen kaç saat uyuyorsun?"
-  },
-  "caption_en": "Sleep guidelines recommend at least 7 hours a night for adults, and active people are often advised 7–9 hours so the body can recover. How many hours did you sleep last night?",
-  "caption_tr": "Uyku rehberleri yetişkinler için gecede en az 7 saat öneriyor; aktif kişilere ise vücudun toparlanması için genellikle 7–9 saat tavsiye ediliyor. Dün gece kaç saat uyudun?",
-  "hashtags": ["sleep", "recovery", "musclerecovery", "sleephygiene", "restandrecover", "gymtips", "fitnesstips", "aicoach", "fitnesstracker"]
+  "app": {"npc": "npc59-mealprep-shaker-man", "meal": "Avocado toast with 2 eggs", "kcal": 480, "protein": 23, "carbs": 37, "fat": 27},
+  "payoff": {"en": "~480 kcal of *real* fuel", "tr": "Yaklaşık 480 kcal gerçek enerji", "npc": "npc47-smoothie-bar-woman"},
+  "cta": {"en": "What's on *your* toast?", "tr": "Senin tostunda ne var?"},
+  "caption_en": "Two slices of whole-grain toast, half an avocado and two eggs land around 480 kcal with 23 g protein: not tiny, but a filling, balanced breakfast. What do you put on your toast?",
+  "caption_tr": "İki dilim tam tahıllı ekmek, yarım avokado ve iki yumurta yaklaşık 480 kcal ve 23 g protein eder: küçük değil ama doyurucu ve dengeli bir kahvaltı. Sen tostuna ne koyuyorsun?",
+  "hashtags": ["avocadotoast", "breakfastideas", "calories", "highprotein", "eggs", "healthybreakfast", "macros", "caloriecounting", "fitnesstracker", "fitness"]
 }
