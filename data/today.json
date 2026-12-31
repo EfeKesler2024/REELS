@@ -1,19 +1,28 @@
 {
   "style": "cinema",
-  "date": "2026-12-30",
-  "topic": "Avocado toast with eggs calories",
-  "format": "meal",
-  "hook": {"en": "Is avocado toast *really* a light breakfast?", "tr": "Avokadolu tost gerçekten hafif bir kahvaltı mı?", "npc": "npc51-green-smoothie-woman"},
-  "cover": {"en": "Avocado toast: *how many* calories?", "tr": "Avokadolu tost kaç kalori?"},
+  "date": "2026-12-31",
+  "topic": "Progressive overload by logging sets",
+  "format": "workout_log",
+  "hook": {"en": "Lifting the *same* weight every week?", "tr": "Her hafta aynı ağırlığı mı kaldırıyorsun?", "npc": "npc62-dumbbell-rack-hoodie-man"},
+  "cover": {"en": "Stuck at the *same* weight?", "tr": "Aynı ağırlıkta mı takıldın?"},
   "beats": [
-    {"en": "Half an avocado: ~*160* kcal", "tr": "Yarım avokado: yaklaşık 160 kcal", "npc": "npc16-cooking-woman"},
-    {"en": "Two eggs add *12g* protein", "tr": "İki yumurta 12 g protein ekler", "npc": "npc15-steak-eggs-man"},
-    {"en": "Two slices: another ~*170* kcal", "tr": "İki dilim ekmek: 170 kcal daha", "npc": "npc13-mealprep-eat-man"}
+    {"en": "You *forget* last week's numbers", "tr": "Geçen haftanın rakamlarını unutuyorsun", "npc": "npc11-box-rest-woman"},
+    {"en": "Hit *2 extra reps*, twice?", "tr": "İki antrenman üst üste 2 tekrar fazla mı?", "npc": "npc29-curl-veteran-gym"},
+    {"en": "Then add *2–10%* more weight", "tr": "O zaman ağırlığı %2–10 artır", "npc": "npc69-barbell-squat-man"}
   ],
-  "app": {"npc": "npc59-mealprep-shaker-man", "meal": "Avocado toast with 2 eggs", "kcal": 480, "protein": 23, "carbs": 37, "fat": 27},
-  "payoff": {"en": "~480 kcal of *real* fuel", "tr": "Yaklaşık 480 kcal gerçek enerji", "npc": "npc47-smoothie-bar-woman"},
-  "cta": {"en": "What's on *your* toast?", "tr": "Senin tostunda ne var?"},
-  "caption_en": "Two slices of whole-grain toast, half an avocado and two eggs land around 480 kcal with 23 g protein: not tiny, but a filling, balanced breakfast. What do you put on your toast?",
-  "caption_tr": "İki dilim tam tahıllı ekmek, yarım avokado ve iki yumurta yaklaşık 480 kcal ve 23 g protein eder: küçük değil ama doyurucu ve dengeli bir kahvaltı. Sen tostuna ne koyuyorsun?",
-  "hashtags": ["avocadotoast", "breakfastideas", "calories", "highprotein", "eggs", "healthybreakfast", "macros", "caloriecounting", "fitnesstracker", "fitness"]
+  "app": {
+    "npc": "npc53-gym-phone-woman",
+    "workout_title": "Full body A",
+    "exercises": [
+      {"name": "Goblet squat", "sets": "3 sets × 12 reps · 20 kg"},
+      {"name": "Dumbbell bench press", "sets": "3 sets × 10 reps · 16 kg"},
+      {"name": "Seated cable row", "sets": "3 sets × 12 reps · 40 kg"},
+      {"name": "Romanian deadlift", "sets": "3 sets × 10 reps · 50 kg"}
+    ]
+  },
+  "payoff": {"en": "Small jumps, *logged*, add up", "tr": "Kayıtlı küçük artışlar birikir", "npc": "npc55-bench-spotter"},
+  "cta": {"en": "Your lift *goal* for 2027?", "tr": "2027 için kaldırış hedefin ne?"},
+  "caption_en": "Progressive overload made simple: when you beat your target reps by 1–2 on two sessions in a row, add about 2–10% load (less for small lifts, more for big ones), and log every set so you know what to beat. What lift are you chasing in 2027?",
+  "caption_tr": "Progresif yüklenme basitçe: hedef tekrarını iki antrenman üst üste 1–2 tekrar geçince ağırlığı yaklaşık %2–10 artır (küçük hareketlerde az, büyüklerde fazla) ve neyi geçeceğini bilmek için her seti kaydet. 2027'de hangi kaldırışın peşindesin?",
+  "hashtags": ["progressiveoverload", "strengthtraining", "workoutlog", "gymtips", "fullbodyworkout", "newyeargoals", "liftingtips", "beginnerworkout", "fitnesstracker", "fitness"]
 }
