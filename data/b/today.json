@@ -1,19 +1,23 @@
 {
   "style": "cinema",
-  "date": "2026-12-30",
-  "topic": "How much water you need daily",
-  "format": "stats",
-  "hook": {"en": "Do you *really* need 8 glasses?", "tr": "Gerçekten günde 8 bardak mı gerekli?", "npc": "npc21-water-break-man"},
-  "cover": {"en": "8 glasses a day: *myth*?", "tr": "Günde 8 bardak: efsane mi?"},
+  "date": "2026-12-31",
+  "topic": "Rest time between sets",
+  "format": "coach",
+  "hook": {"en": "How long should you *rest* between sets?", "tr": "Setler arasında ne kadar dinlenmelisin?", "npc": "npc54-water-break-man"},
+  "cover": {"en": "Resting *too short* between sets?", "tr": "Setler arasında çok mu az dinleniyorsun?"},
   "beats": [
-    {"en": "Women: about *2 L* total", "tr": "Kadınlar: toplam yaklaşık 2 litre", "npc": "npc09-bars-water-woman"},
-    {"en": "Men: about *2.5 L* total", "tr": "Erkekler: toplam yaklaşık 2,5 litre", "npc": "npc54-water-break-man"},
-    {"en": "Food covers about *20%*", "tr": "Bunun yaklaşık %20'si yiyeceklerden gelir", "npc": "npc50-ice-shoulder-man"}
+    {"en": "Heavy lifts? Rest *3–5 min*", "tr": "Ağır kaldırışlarda 3–5 dakika dinlen", "npc": "npc73-deadlift-man"},
+    {"en": "Building muscle? About *1–2 min*", "tr": "Kas yapımı için yaklaşık 1–2 dakika", "npc": "npc67-dumbbell-row-man"},
+    {"en": "Light, high reps? *Under 90 s*", "tr": "Hafif ve yüksek tekrarda 90 saniyeden az", "npc": "npc70-kettlebell-swing-woman"}
   ],
-  "app": {"npc": "npc52-phone-bench-man"},
-  "payoff": {"en": "Sweat more? *Drink* more.", "tr": "Çok terlersen daha çok iç.", "npc": "npc28-beach-run-woman"},
-  "cta": {"en": "How much do *you* drink?", "tr": "Sen günde ne kadar su içiyorsun?"},
-  "caption_en": "EFSA sets adequate total water intake at about 2 L a day for women and 2.5 L for men, counting water from food too, and you need more when it's hot or you sweat a lot. How much water do you drink on a normal day?",
-  "caption_tr": "EFSA'ya göre yeterli toplam su alımı kadınlar için günde yaklaşık 2 litre, erkekler için 2,5 litre; buna yiyeceklerden gelen su da dahil. Sıcakta ya da çok terlediğinde daha fazlası gerekir. Sen normal bir günde ne kadar su içiyorsun?",
-  "hashtags": ["hydration", "water", "drinkwater", "healthyhabits", "fitnesstips", "wellness", "fitnesstracker", "fitness"]
+  "app": {
+    "npc": "npc52-phone-bench-man",
+    "question": "How long should I rest between sets?",
+    "answer": "Match rest to your goal. Heavy sets of 1–6 reps: rest 3–5 min. Muscle-building sets of 6–12 reps: about 1–2 min. Light, high-rep endurance work: under 90 s.\n\nTime your rest so every set is repeatable, then log it to see real progress."
+  },
+  "payoff": {"en": "Match your rest to your *goal*", "tr": "Dinlenmeni hedefine göre ayarla", "npc": "npc10-chalk-rack-veteran"},
+  "cta": {"en": "How long do *you* rest?", "tr": "Sen setler arasında ne kadar dinleniyorsun?"},
+  "caption_en": "Rest isn't wasted time: heavy strength sets work best with about 3–5 minutes, muscle-building sets with 1–2 minutes, and light high-rep work with under 90 seconds (ACSM guidelines). How long do you rest between sets?",
+  "caption_tr": "Dinlenme boşa geçen zaman değil: ağır kuvvet setlerinde yaklaşık 3–5 dakika, kas yapımı setlerinde 1–2 dakika, hafif ve yüksek tekrarlı çalışmada 90 saniyeden az dinlenmek önerilir (ACSM). Sen setler arasında ne kadar dinleniyorsun?",
+  "hashtags": ["restbetweensets", "strengthtraining", "hypertrophy", "gymtips", "workouttips", "musclebuilding", "liftingtips", "aicoach", "fitnesstracker", "fitness"]
 }
