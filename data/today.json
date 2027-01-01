@@ -1,28 +1,29 @@
 {
   "style": "cinema",
-  "date": "2026-12-31",
-  "topic": "Progressive overload by logging sets",
-  "format": "workout_log",
-  "hook": {"en": "Lifting the *same* weight every week?", "tr": "Her hafta aynı ağırlığı mı kaldırıyorsun?", "npc": "npc62-dumbbell-rack-hoodie-man"},
-  "cover": {"en": "Stuck at the *same* weight?", "tr": "Aynı ağırlıkta mı takıldın?"},
+  "date": "2027-01-01",
+  "topic": "Train each muscle twice a week",
+  "format": "program",
+  "hook": {"en": "Training each muscle only *once* weekly?", "tr": "Her kası haftada sadece bir kez mi çalıştırıyorsun?", "npc": "npc07-rack-veteran"},
+  "cover": {"en": "Is *once* a week enough?", "tr": "Haftada bir yeterli mi?"},
   "beats": [
-    {"en": "You *forget* last week's numbers", "tr": "Geçen haftanın rakamlarını unutuyorsun", "npc": "npc11-box-rest-woman"},
-    {"en": "Hit *2 extra reps*, twice?", "tr": "İki antrenman üst üste 2 tekrar fazla mı?", "npc": "npc29-curl-veteran-gym"},
-    {"en": "Then add *2–10%* more weight", "tr": "O zaman ağırlığı %2–10 artır", "npc": "npc69-barbell-squat-man"}
+    {"en": "Chest day Monday, then *nothing*", "tr": "Pazartesi göğüs, sonra hiçbir şey", "npc": "npc55-bench-spotter"},
+    {"en": "Research backs *2x a week*", "tr": "Araştırmalar haftada iki kezi destekliyor", "npc": "npc76-clipboard-coach-man"},
+    {"en": "Same sets, *split* in two", "tr": "Aynı setler, ikiye bölünmüş", "npc": "npc67-dumbbell-row-man"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "workout_title": "Full body A",
-    "exercises": [
-      {"name": "Goblet squat", "sets": "3 sets × 12 reps · 20 kg"},
-      {"name": "Dumbbell bench press", "sets": "3 sets × 10 reps · 16 kg"},
-      {"name": "Seated cable row", "sets": "3 sets × 12 reps · 40 kg"},
-      {"name": "Romanian deadlift", "sets": "3 sets × 10 reps · 50 kg"}
+    "npc": "npc25-coach-squat",
+    "plan_title": "Upper / lower split",
+    "plan_meta": "Beginner · 4 days / week · 45 min · Gym",
+    "days": [
+      {"title": "Upper body A", "detail": "Gym · 5 exercises · 45 min"},
+      {"title": "Lower body A", "detail": "Gym · 5 exercises · 45 min"},
+      {"title": "Upper body B", "detail": "Gym · 5 exercises · 45 min"},
+      {"title": "Lower body B", "detail": "Gym · 5 exercises · 45 min"}
     ]
   },
-  "payoff": {"en": "Small jumps, *logged*, add up", "tr": "Kayıtlı küçük artışlar birikir", "npc": "npc55-bench-spotter"},
-  "cta": {"en": "Your lift *goal* for 2027?", "tr": "2027 için kaldırış hedefin ne?"},
-  "caption_en": "Progressive overload made simple: when you beat your target reps by 1–2 on two sessions in a row, add about 2–10% load (less for small lifts, more for big ones), and log every set so you know what to beat. What lift are you chasing in 2027?",
-  "caption_tr": "Progresif yüklenme basitçe: hedef tekrarını iki antrenman üst üste 1–2 tekrar geçince ağırlığı yaklaşık %2–10 artır (küçük hareketlerde az, büyüklerde fazla) ve neyi geçeceğini bilmek için her seti kaydet. 2027'de hangi kaldırışın peşindesin?",
-  "hashtags": ["progressiveoverload", "strengthtraining", "workoutlog", "gymtips", "fullbodyworkout", "newyeargoals", "liftingtips", "beginnerworkout", "fitnesstracker", "fitness"]
+  "payoff": {"en": "Every muscle, *twice* a week", "tr": "Her kas, haftada iki kez", "npc": "npc08-dumbbell-smile-man"},
+  "cta": {"en": "Full body or *split*?", "tr": "Full body mi, split mi?"},
+  "caption_en": "Studies comparing training frequencies found that hitting each muscle at least twice a week tends to beat once a week for growth, and an upper/lower split makes that easy by spreading the same weekly sets over two sessions. Which setup are you running in 2027: full body or split?",
+  "caption_tr": "Antrenman sıklığını karşılaştıran çalışmalar, her kası haftada en az iki kez çalıştırmanın gelişim için genelde haftada bir kezden daha iyi olduğunu gösteriyor; üst/alt split de aynı haftalık setleri iki seansa yayarak bunu kolaylaştırıyor. 2027'de hangisiyle devam ediyorsun: full body mi, split mi?",
+  "hashtags": ["trainingfrequency", "upperlowersplit", "musclegain", "workoutplan", "strengthtraining", "gymtips", "newyearfitness", "beginnerworkout", "aicoach", "fitnesstracker"]
 }
