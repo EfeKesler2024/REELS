@@ -1,23 +1,26 @@
 {
   "style": "cinema",
-  "date": "2026-12-31",
-  "topic": "Rest time between sets",
-  "format": "coach",
-  "hook": {"en": "How long should you *rest* between sets?", "tr": "Setler arasında ne kadar dinlenmelisin?", "npc": "npc54-water-break-man"},
-  "cover": {"en": "Resting *too short* between sets?", "tr": "Setler arasında çok mu az dinleniyorsun?"},
+  "date": "2027-01-01",
+  "topic": "Chicken, rice and broccoli plate calories",
+  "format": "meal",
+  "hook": {"en": "Is chicken and rice *really* that light?", "tr": "Tavuk ve pilav gerçekten o kadar hafif mi?", "npc": "npc13-mealprep-eat-man"},
+  "cover": {"en": "Is chicken and rice *light*?", "tr": "Tavuk ve pilav hafif mi?"},
   "beats": [
-    {"en": "Heavy lifts? Rest *3–5 min*", "tr": "Ağır kaldırışlarda 3–5 dakika dinlen", "npc": "npc73-deadlift-man"},
-    {"en": "Building muscle? About *1–2 min*", "tr": "Kas yapımı için yaklaşık 1–2 dakika", "npc": "npc67-dumbbell-row-man"},
-    {"en": "Light, high reps? *Under 90 s*", "tr": "Hafif ve yüksek tekrarda 90 saniyeden az", "npc": "npc70-kettlebell-swing-woman"}
+    {"en": "150 g chicken: *~250* kcal", "tr": "150 g tavuk: yaklaşık 250 kcal", "npc": "npc15-steak-eggs-man"},
+    {"en": "One cup rice: *~200* kcal", "tr": "Bir kase pilav: yaklaşık 200 kcal", "npc": "npc16-cooking-woman"},
+    {"en": "One spoon oil: *120* more", "tr": "Bir kaşık yağ: 120 kcal daha", "npc": "npc59-mealprep-shaker-man"}
   ],
   "app": {
-    "npc": "npc52-phone-bench-man",
-    "question": "How long should I rest between sets?",
-    "answer": "Match rest to your goal. Heavy sets of 1–6 reps: rest 3–5 min. Muscle-building sets of 6–12 reps: about 1–2 min. Light, high-rep endurance work: under 90 s.\n\nTime your rest so every set is repeatable, then log it to see real progress."
+    "npc": "npc53-gym-phone-woman",
+    "meal": "Chicken breast, white rice, broccoli",
+    "kcal": 605,
+    "protein": 53,
+    "carbs": 52,
+    "fat": 20
   },
-  "payoff": {"en": "Match your rest to your *goal*", "tr": "Dinlenmeni hedefine göre ayarla", "npc": "npc10-chalk-rack-veteran"},
-  "cta": {"en": "How long do *you* rest?", "tr": "Sen setler arasında ne kadar dinleniyorsun?"},
-  "caption_en": "Rest isn't wasted time: heavy strength sets work best with about 3–5 minutes, muscle-building sets with 1–2 minutes, and light high-rep work with under 90 seconds (ACSM guidelines). How long do you rest between sets?",
-  "caption_tr": "Dinlenme boşa geçen zaman değil: ağır kuvvet setlerinde yaklaşık 3–5 dakika, kas yapımı setlerinde 1–2 dakika, hafif ve yüksek tekrarlı çalışmada 90 saniyeden az dinlenmek önerilir (ACSM). Sen setler arasında ne kadar dinleniyorsun?",
-  "hashtags": ["restbetweensets", "strengthtraining", "hypertrophy", "gymtips", "workouttips", "musclebuilding", "liftingtips", "aicoach", "fitnesstracker", "fitness"]
+  "payoff": {"en": "About *600* kcal, 53 g protein", "tr": "Yaklaşık 600 kcal, 53 g protein", "npc": "npc57-shaker-rooftop-man"},
+  "cta": {"en": "Do you *weigh* your rice?", "tr": "Sen pilavını tartıyor musun?"},
+  "caption_en": "A classic meal-prep plate of 150 g roasted chicken breast, a cup of cooked white rice, broccoli and one tablespoon of olive oil lands around 600 kcal with about 53 g of protein, and the oil alone adds roughly 120. Do you count the cooking oil in your meals?",
+  "caption_tr": "150 g fırın tavuk göğsü, bir kase pişmiş beyaz pirinç, brokoli ve bir yemek kaşığı zeytinyağından oluşan klasik meal-prep tabağı yaklaşık 600 kcal ve 53 g protein ediyor; sadece yağ bile yaklaşık 120 kcal ekliyor. Sen yemeklerinde pişirme yağını da sayıyor musun?",
+  "hashtags": ["mealprep", "chickenandrice", "calories", "highprotein", "macros", "nutritiontips", "caloriecounting", "fitnessfood", "aicalorie", "fitnesstracker"]
 }
