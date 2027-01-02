@@ -1,26 +1,30 @@
 {
   "style": "cinema",
-  "date": "2027-01-01",
-  "topic": "Chicken, rice and broccoli plate calories",
-  "format": "meal",
-  "hook": {"en": "Is chicken and rice *really* that light?", "tr": "Tavuk ve pilav gerçekten o kadar hafif mi?", "npc": "npc13-mealprep-eat-man"},
-  "cover": {"en": "Is chicken and rice *light*?", "tr": "Tavuk ve pilav hafif mi?"},
+  "date": "2027-01-02",
+  "topic": "Spreading protein across meals",
+  "format": "meal_log",
+  "hook": {"en": "Saving all your protein for *dinner*?", "tr": "Tüm proteinini akşam yemeğine mi saklıyorsun?", "npc": "npc15-steak-eggs-man"},
+  "cover": {"en": "Is *one* protein meal enough?", "tr": "Tek bir proteinli öğün yeterli mi?"},
   "beats": [
-    {"en": "150 g chicken: *~250* kcal", "tr": "150 g tavuk: yaklaşık 250 kcal", "npc": "npc15-steak-eggs-man"},
-    {"en": "One cup rice: *~200* kcal", "tr": "Bir kase pilav: yaklaşık 200 kcal", "npc": "npc16-cooking-woman"},
-    {"en": "One spoon oil: *120* more", "tr": "Bir kaşık yağ: 120 kcal daha", "npc": "npc59-mealprep-shaker-man"}
+    {"en": "Aim for *20–40 g* per meal", "tr": "Öğün başına 20–40 g hedefle", "npc": "npc13-mealprep-eat-man"},
+    {"en": "Spread it every *3–4 hours*", "tr": "Her 3–4 saatte bir dağıt", "npc": "npc59-mealprep-shaker-man"},
+    {"en": "Yogurt, tuna, salmon: *easy* wins", "tr": "Yoğurt, ton balığı, somon: kolay çözümler", "npc": "npc16-cooking-woman"}
   ],
   "app": {
-    "npc": "npc53-gym-phone-woman",
-    "meal": "Chicken breast, white rice, broccoli",
-    "kcal": 605,
-    "protein": 53,
-    "carbs": 52,
-    "fat": 20
+    "npc": "npc52-phone-bench-man",
+    "meals": [
+      {"name": "Breakfast", "items": "Greek yogurt, oats, berries", "kcal": 310},
+      {"name": "Lunch", "items": "Tuna wrap with salad", "kcal": 375},
+      {"name": "Dinner", "items": "Salmon, potatoes, green beans", "kcal": 515}
+    ],
+    "target_kcal": 2000,
+    "protein": 101,
+    "carbs": 125,
+    "fat": 33
   },
-  "payoff": {"en": "About *600* kcal, 53 g protein", "tr": "Yaklaşık 600 kcal, 53 g protein", "npc": "npc57-shaker-rooftop-man"},
-  "cta": {"en": "Do you *weigh* your rice?", "tr": "Sen pilavını tartıyor musun?"},
-  "caption_en": "A classic meal-prep plate of 150 g roasted chicken breast, a cup of cooked white rice, broccoli and one tablespoon of olive oil lands around 600 kcal with about 53 g of protein, and the oil alone adds roughly 120. Do you count the cooking oil in your meals?",
-  "caption_tr": "150 g fırın tavuk göğsü, bir kase pişmiş beyaz pirinç, brokoli ve bir yemek kaşığı zeytinyağından oluşan klasik meal-prep tabağı yaklaşık 600 kcal ve 53 g protein ediyor; sadece yağ bile yaklaşık 120 kcal ekliyor. Sen yemeklerinde pişirme yağını da sayıyor musun?",
-  "hashtags": ["mealprep", "chickenandrice", "calories", "highprotein", "macros", "nutritiontips", "caloriecounting", "fitnessfood", "aicalorie", "fitnesstracker"]
+  "payoff": {"en": "*Spread* it, don't stack it", "tr": "Yığma, gün içine yay", "npc": "npc57-shaker-rooftop-man"},
+  "cta": {"en": "Which meal *lacks* protein for you?", "tr": "Senin hangi öğününde protein eksik?"},
+  "caption_en": "The ISSN suggests about 20–40 g of quality protein per meal, spread every 3–4 hours, instead of one huge protein dinner. Three simple meals here already land around 100 g. Which of your meals is running low on protein?",
+  "caption_tr": "ISSN, tek bir dev proteinli akşam yemeği yerine öğün başına yaklaşık 20–40 g kaliteli proteini 3–4 saatte bir dağıtmayı öneriyor. Buradaki üç basit öğün bile yaklaşık 100 g'a ulaşıyor. Senin hangi öğününde protein eksik kalıyor?",
+  "hashtags": ["protein", "proteintiming", "mealplanning", "highprotein", "sportsnutrition", "musclebuilding", "healthyeating", "macros", "fitnesstracker", "fitnessapp"]
 }
