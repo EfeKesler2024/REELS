@@ -1,29 +1,19 @@
 {
   "style": "cinema",
-  "date": "2027-01-01",
-  "topic": "Train each muscle twice a week",
-  "format": "program",
-  "hook": {"en": "Training each muscle only *once* weekly?", "tr": "Her kası haftada sadece bir kez mi çalıştırıyorsun?", "npc": "npc07-rack-veteran"},
-  "cover": {"en": "Is *once* a week enough?", "tr": "Haftada bir yeterli mi?"},
+  "date": "2027-01-02",
+  "topic": "7,000 daily steps target",
+  "format": "stats",
+  "hook": {"en": "Still chasing *10,000* steps a day?", "tr": "Hâlâ günde 10.000 adımın peşinde misin?", "npc": "npc23-shoelace-woman"},
+  "cover": {"en": "Do you need *10,000* steps?", "tr": "10.000 adım gerçekten şart mı?"},
   "beats": [
-    {"en": "Chest day Monday, then *nothing*", "tr": "Pazartesi göğüs, sonra hiçbir şey", "npc": "npc55-bench-spotter"},
-    {"en": "Research backs *2x a week*", "tr": "Araştırmalar haftada iki kezi destekliyor", "npc": "npc76-clipboard-coach-man"},
-    {"en": "Same sets, *split* in two", "tr": "Aynı setler, ikiye bölünmüş", "npc": "npc67-dumbbell-row-man"}
+    {"en": "Big review: *57* studies", "tr": "Büyük derleme: 57 çalışma", "npc": "npc76-clipboard-coach-man"},
+    {"en": "Around *7,000* steps a day", "tr": "Günde yaklaşık 7.000 adım", "npc": "npc30-mountain-hike-woman"},
+    {"en": "Linked to *major* health benefits", "tr": "Önemli sağlık faydalarıyla bağlantılı", "npc": "npc28-beach-run-woman"}
   ],
-  "app": {
-    "npc": "npc25-coach-squat",
-    "plan_title": "Upper / lower split",
-    "plan_meta": "Beginner · 4 days / week · 45 min · Gym",
-    "days": [
-      {"title": "Upper body A", "detail": "Gym · 5 exercises · 45 min"},
-      {"title": "Lower body A", "detail": "Gym · 5 exercises · 45 min"},
-      {"title": "Upper body B", "detail": "Gym · 5 exercises · 45 min"},
-      {"title": "Lower body B", "detail": "Gym · 5 exercises · 45 min"}
-    ]
-  },
-  "payoff": {"en": "Every muscle, *twice* a week", "tr": "Her kas, haftada iki kez", "npc": "npc08-dumbbell-smile-man"},
-  "cta": {"en": "Full body or *split*?", "tr": "Full body mi, split mi?"},
-  "caption_en": "Studies comparing training frequencies found that hitting each muscle at least twice a week tends to beat once a week for growth, and an upper/lower split makes that easy by spreading the same weekly sets over two sessions. Which setup are you running in 2027: full body or split?",
-  "caption_tr": "Antrenman sıklığını karşılaştıran çalışmalar, her kası haftada en az iki kez çalıştırmanın gelişim için genelde haftada bir kezden daha iyi olduğunu gösteriyor; üst/alt split de aynı haftalık setleri iki seansa yayarak bunu kolaylaştırıyor. 2027'de hangisiyle devam ediyorsun: full body mi, split mi?",
-  "hashtags": ["trainingfrequency", "upperlowersplit", "musclegain", "workoutplan", "strengthtraining", "gymtips", "newyearfitness", "beginnerworkout", "aicoach", "fitnesstracker"]
+  "app": {"npc": "npc18-smartwatch-gym-man"},
+  "payoff": {"en": "*7,000* is a realistic goal", "tr": "7.000 gerçekçi bir hedef", "npc": "npc49-beach-high-five"},
+  "cta": {"en": "What's your *daily* average?", "tr": "Senin günlük ortalaman kaç?"},
+  "caption_en": "A 2025 Lancet Public Health review of 57 studies linked about 7,000 steps a day with major health benefits, calling it a more realistic target than 10,000, especially if you're less active now. Check your weekly average, not one day: how many steps are you averaging?",
+  "caption_tr": "57 çalışmayı inceleyen 2025 tarihli bir Lancet Public Health derlemesi, günde yaklaşık 7.000 adımı önemli sağlık faydalarıyla ilişkilendirdi ve özellikle şu an az hareketliysen bunu 10.000'den daha gerçekçi bir hedef olarak gösterdi. Tek bir güne değil, haftalık ortalamana bak: sen günde ortalama kaç adım atıyorsun?",
+  "hashtags": ["dailysteps", "7000steps", "walking", "stepcount", "walkingforhealth", "activelifestyle", "fitnessgoals", "healthyhabits", "fitnesstracker", "fitnessapp"]
 }
